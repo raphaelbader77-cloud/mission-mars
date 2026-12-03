@@ -79,18 +79,27 @@ class GameState:
     intro_seen: bool = False
     tour_seen: bool = False
 
+    intro_frame: int = 0
+    pending_film: int = 0
+    volume: int = 40
+
     def pack(self):
-        return {"format": "mission-mars", "version": 2, "roster": "ares-13-v1",
+        return {"format": "mission-mars", "version": 3, "roster": "ares-13-v1",
                 "state": {f.name: getattr(self, f.name) for f in fields(self)}}
 
     @classmethod
     def restore(cls, payload, total):
-        if not isinstance(payload, dict) or payload.get("format") != "mission-mars" or type(payload.get("version")) is not int or payload["version"] not in (1, 2) or payload.get("roster") != "ares-13-v1":
+        if not isinstance(payload, dict) or payload.get("format") != "mission-mars" or type(payload.get("version")) is not int or payload["version"] not in (1, 2, 3) or payload.get("roster") != "ares-13-v1":
             raise ValueError("This file is not a supported Mission Mars save.")
         raw = payload.get("state")
         legacy = payload["version"] == 1
         if legacy and isinstance(raw, dict):
             raw = dict(raw, tour_seen=raw.get("intro_seen", False))
+        if payload["version"] < 3 and isinstance(raw, dict):
+            raw = dict(raw, intro_frame=0, pending_film=0, volume=40)
+            # Older games could inherit a tutorial flag from a previous playthrough.
+            if raw.get("intro_seen") is False and "tour_seen" in raw:
+                raw["tour_seen"] = False
         defaults = cls()
         if not isinstance(raw, dict) or set(raw) != {f.name for f in fields(cls)}:
             raise ValueError("The save is incomplete.")
@@ -98,6 +107,10 @@ class GameState:
             if type(raw[f.name]) is not type(getattr(defaults, f.name)):
                 raise ValueError("The save contains an invalid field.")
         state = cls(**raw)
+        if not 0 <= state.intro_frame <= 6 or not 0 <= state.volume <= 100:
+            raise ValueError("Invalid cinematic settings.")
+        if state.pending_film and (state.pending_film not in (3, 6, total) or state.pending_film != state.completed or state.current > state.pending_film):
+            raise ValueError("Invalid pending transmission.")
         if legacy:
             if not (0 <= state.completed <= total+1 and 1 <= state.current <= min(total+1,state.completed+1)):
                 raise ValueError("Invalid legacy mission sequence.")
@@ -105,7 +118,7 @@ class GameState:
             state.completed = max(0,state.completed-1)
         if not (0 <= state.completed <= total and 1 <= state.current <= min(total, state.completed + 1)):
             raise ValueError("The save contains an invalid mission sequence.")
-        if not state.started and (state.completed or state.intro_seen):
+        if not state.started and (state.completed or state.intro_seen or state.intro_frame):
             raise ValueError("The save contains inconsistent progress.")
         if state.completed and not state.intro_seen:
             raise ValueError("The briefing flag is inconsistent.")

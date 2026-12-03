@@ -710,7 +710,7 @@ footer .status-led {
 }
 .cm-editor .cm-content {
   padding: 14px 5px;
-  caret-color: #ffab78;
+  caret-color: white;
 }
 .cm-editor .cm-gutters {
   background: #101923;
@@ -1233,3 +1233,33 @@ dialog.nova-tour{position:fixed;inset:auto 12px auto auto;margin:0;width:min(400
 .nova-tour::backdrop{background:transparent}.nova-tour h3{margin:5px 0}.nova-tour p{margin-bottom:8px}.tour-head{display:flex;align-items:center;gap:10px;font:13px var(--mono);color:var(--mint)}.tour-head img{width:38px}
 .lesson mark,.guide-entry mark,.hintbox mark{background:#473124;color:#ffd09d;font-weight:bold;text-decoration:underline;text-underline-offset:3px}
 .focus-label{color:var(--orange);font:13px var(--mono);margin:12px 0}.breadcrumb [data-act=tour]{margin-left:auto}.objective:first-child{border:0;margin:0;padding:0}.story{margin-top:14px}.story summary{color:var(--muted);cursor:pointer}.story[open] summary{margin-bottom:10px}
+
+.film { overflow: hidden; max-width: 960px; margin-inline: auto; background: #101b26; }
+.film-image { background: #070e19; }
+.film-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  animation: archive-in .4s ease-out;
+}
+.film-copy { padding: clamp(16px, 2vw, 28px); border-top: 1px solid #496175; }
+.film-source { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 14px; }
+.film-source .micro { color: var(--muted); }
+@media (min-width: 760px) and (max-height: 800px) {
+  .film { max-width: min(960px, max(680px, 118vh)); }
+}
+.film-copy h2 { margin:8px 0;font-size:clamp(21px,3vw,40px) }
+.film-copy p { white-space:pre-line;line-height:1.52;max-width:74ch;margin:12px 0 20px }
+.film-controls { display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px }
+.film-controls .buttons { margin:0 }
+.film-controls label { display:flex;align-items:center;gap:8px;font:12px var(--mono);color:var(--muted) }
+.score-volume { width:90px;accent-color:var(--orange) }
+.title-card .film-copy { text-align:center }
+.title-card .film-copy p { margin:16px auto }
+.title-card h2 { font-family:var(--pixel);color:#ffd9a6 }
+.briefing-panel .speech { margin:0 0 14px }
+#editor .cm-cursor, #editor .cm-dropCursor { border-left:2px solid white }
+#editor .cm-focused .cm-selectionBackground { background-color: #35546b }
+@keyframes archive-in { from {opacity:.4} to {opacity:1} }
+@media(prefers-reduced-motion:reduce){.film-image img{animation:none}}

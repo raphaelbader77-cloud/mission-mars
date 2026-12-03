@@ -1,11 +1,11 @@
 # Mission Mars
 
-Mission Mars ist ein englischsprachiges SQL-Adventure für den Informatikunterricht und ein Projekt von zwei Schülern eines Schweizer Gymnasiums. Im Jahr 2084 hat die Marsstation Outpost Nine den Kontakt zur Erde verloren. Am ARES Space Center untersucht der Commander die Flugakten, prüft medizinische Freigaben und stellt ein vierköpfiges Team zusammen. Kapitel 1 enthält eine interaktive Einführung und neun Aufgaben mit echten PostgreSQL-Abfragen.
+Mission Mars ist ein englischsprachiges SQL-Adventure für den Informatikunterricht und ein Projekt von zwei Schülern eines Schweizer Gymnasiums. Im Jahr 2187 sind grosse Teile der Erde durch Umweltverschmutzung unbewohnbar geworden. Als Mission Systems Officer wählst du mit NOVA die vierköpfige Besatzung für die erste dauerhafte Marskolonie von Project ARES aus. Kapitel 1 enthält eine interaktive Einführung und neun Aufgaben mit echten PostgreSQL-Abfragen.
 
 ## Sofort spielen
 
 1. Die GitHub-Pages-Adresse des Projekts öffnen. [Mission Mars auf GitHub Pages](https://raphaelbader77-cloud.github.io/mission-mars/)
-2. **New Game** wählen. Nach Morgans Briefing zeigt NOVA, wie sich eine Person und ein Attribut in der Tabelle finden lassen.
+2. **New Game** wählen. Fünf illustrierte Szenen führen in Project ARES ein. Nach der Begrüssung zeigt NOVA die sieben Stationen der Konsole. Mit **Skip Intro** und **Skip Tutorial** erreichst du direkt die erste SQL-Aufgabe.
 3. Für spätere Sitzungen dasselbe Browserprofil und dieselbe Adresse verwenden. **Continue** setzt den lokalen Flug fort.
 
 Zum lokalen Spielen zuerst `npm ci` und `npm run build` im Projektordner ausführen. `python3 play.py` öffnet den fertigen Build unter `http://127.0.0.1:8084/`. Unter Windows lautet der Befehl `py -3 play.py`. Mit **Ctrl+C** endet der lokale Dateiserver. Die Browser-Laufzeit benötigt HTTPS oder localhost für Web Locks und den Zugriff auf den Spielstand.
@@ -16,11 +16,12 @@ Zum lokalen Spielen zuerst `npm ci` und `npm run build` im Projektordner ausfüh
 |---|---|
 | SQL ausführen | **Run Query** oder **Ctrl+Enter** bzw. **⌘+Enter** |
 | Leeren oder neu beginnen | **Clear** leert den Editor. **Reset Query** setzt zusätzlich Hinweise und Rückmeldung der Aufgabe zurück. |
+| Filmszenen | **Next** und **Back** blättern durch die Einleitung. **Settings** bietet Wiederholungen der Einleitung, der Tour und bereits gesehener Übertragungen. Die Musiklautstärke ist separat regelbar. |
 | Hinweise | Nacheinander Konzept, Syntax und vollständige Beispielantwort einblenden |
 | Tabelle untersuchen | **Inspect table** zeigt Schema, Schlüssel, Feldtypen und alle 13 Datensätze |
 | Themen nachschlagen | **SQL Guide** durchsucht Erklärungen, Beispiele und typische Fehler |
 | Aufgabe wiederholen | **Chapter Selection** bzw. **Mission directory**, danach eine abgeschlossene Aufgabe auswählen |
-| Besatzung | Nach Mission 10 sind alle vier Rollen besetzt. Der Pilot lässt sich im Abschlussbildschirm wechseln. |
+| Besatzung | Nach Mission 9 sind alle vier Rollen besetzt. Der Pilot lässt sich im Abschlussbildschirm wechseln. |
 | Sicherung | **Settings → Export Save** speichert JSON. **Import Save** prüft die Datei vor Übernahme. |
 | Ton und Bewegung | Im Einstellungsfenster schaltbar. Die Systemeinstellung für reduzierte Bewegung hat Vorrang. |
 
@@ -57,8 +58,8 @@ Auf Linux lassen sich fehlende Systembibliotheken mit `npx playwright install --
 | `src/js/runtime*.js` | Nachrichten zwischen Oberfläche und Worker, Start der WebAssembly-Laufzeiten |
 | `src/js/database.js`, `query-policy.js` | PostgreSQL-Schema, Lesezugriff, SQL-Analyse und Speicherung |
 | `src/js/editor.js`, `screens.js`, `panels.js`, `main.js` | SQL-Editor, Szenen, Dialogfenster und Eingaben |
-| `content/` | Missionen, Lehrtexte, Kapitelplan und Astronautendaten in JSON |
-| `public/art/`, `tools/generate_art.py` | Originalgrafiken und ihr optionaler Generator mit Pillow und NumPy |
+| `content/` | Missionen, Lehrtexte, Kapitelplan und Astronautendaten. In `cinematics.json` stehen Bildreferenzen, Alternativtexte und Dialoge für Intro, Übertragungen und Finale. |
+| `public/art/`, `tools/generate_art.py` | Originalgrafiken. Der optionale Generator erzeugt die ursprünglichen Landschaften und Figuren. |
 | `public/licenses/`, `scripts/vendor.mjs` | Lizenzhinweise und Kopieren der WebAssembly-Laufzeitdateien aus npm-Paketen |
 | `src/js/ui-kit.js` | Pixel-Icons, Tabellen und per Web Audio erzeugte Klangeffekte |
 | `tests/`, `prototype/` | Automatisierte Tests, Machbarkeitsversuch und Messungen |
@@ -68,7 +69,7 @@ Auf Linux lassen sich fehlende Systembibliotheken mit `npx playwright install --
 
 Python erhält die sichtbare Abfrage, fordert über eine asynchrone JavaScript-Funktion zwei Ergebnispaare von PGlite an und vergleicht sie. Pro Datensatz laufen Kandidatenabfrage und Referenzabfrage. Der Vergleich berücksichtigt die ausgewählten Quellspalten, PostgreSQL-Typen, Werte und Häufigkeiten. Aliasse und eine andere Zeilenreihenfolge sind in Kapitel 1 zulässig. Die DISTINCT-Mission prüft zusätzlich das entsprechende Merkmal im Syntaxbaum. In der zweiten Datenmenge sind Kandidaten und Grenzfälle anders kombiniert.
 
-Ein Beispiel aus Mission 7 zeigt den Unterschied zwischen einer passenden Person und einer passenden Regel. Ines Costa bringt neun Jahre als Ingenieurin mit und ist bereits anderweitig eingeteilt. Eine Abfrage ohne Verfügbarkeitsbedingung findet sie fälschlich. Das Spiel lässt die Abfrage laufen, zeigt das Ergebnis und erklärt die Abweichung.
+Ein Beispiel aus Mission 6 zeigt den Unterschied zwischen einer passenden Person und einer passenden Regel. Ines Costa bringt neun Jahre als Ingenieurin mit und ist bereits anderweitig eingeteilt. Eine Abfrage ohne Verfügbarkeitsbedingung findet sie fälschlich. Das Spiel lässt die Abfrage laufen, zeigt das Ergebnis und erklärt die Abweichung.
 
 ## Missionen und Kapitel ergänzen
 
@@ -98,10 +99,10 @@ Entwickelt auf einem Branch und öffnet einen Pull Request gegen `main`. Der Wor
 
 ## Grenzen und nächster Meilenstein
 
-Kapitel 2 bis 8 sind geplante Kapitel. Kapitel 1 unterstützt eine einzelne lesende SELECT-Abfrage mit Spalten, Vergleichen und Filtern. Komplexere PostgreSQL-Ausdrücke können ausserhalb dieser Lernsprache liegen. Zwei Testdatenmengen erkennen viele zufällige Treffer, sind aber kein mathematischer Beweis für beliebige SQL-Abfragen. Pro Spielstand kann ein Tab gleichzeitig schreiben. Löschen der Browserdaten entfernt die lokale Datenbank.
+Kapitel 2 bis 5 sind geplante Kapitel. Kapitel 1 unterstützt eine einzelne lesende SELECT-Abfrage mit Spalten, Vergleichen und Filtern. Komplexere PostgreSQL-Ausdrücke können ausserhalb dieser Lernsprache liegen. Zwei Testdatenmengen erkennen viele zufällige Treffer, sind aber kein mathematischer Beweis für beliebige SQL-Abfragen. Pro Spielstand kann ein Tab gleichzeitig schreiben. Löschen der Browserdaten entfernt die lokale Datenbank.
 
 Die beiden WASM-Laufzeiten benötigen auf schwächeren Geräten Zeit und Speicher. [Tests](docs/TESTS.md) · [Prototyp und Messwerte](prototype/README.md)
 
 Eigene Grafiken und Klänge, Paketlizenzen und Quellen sind in [Assets und Bibliotheken](docs/ASSETS.md) dokumentiert.
 
-**Interface tour** im Missionsbildschirm startet NOVAs Rundgang erneut. Die letzte Station erklärt anhand der Flugliste Datenbank, Tabelle, Zeile, Spalte und SQL. Die erste gewertete Aufgabe ist eine eigene SELECT-Abfrage.
+**Interface tour** im Missionsbildschirm startet NOVAs Rundgang erneut. Am Database Explorer erklärt NOVA Zeilen und Spalten anhand echter Beispieldaten. Die erste gewertete Aufgabe ist eine eigene SELECT-Abfrage.
