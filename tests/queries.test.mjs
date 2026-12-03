@@ -74,7 +74,13 @@ test("Chapter 1 through the production Python–PostgreSQL bridge", async (t) =>
           ],
         ])
           assert.equal((await tryQuery(query)).status, status, query);
-        assert.equal((await call("status")).state.completed, m.id);
+        const { state } = await call("status");
+        assert.equal(state.completed, m.id);
+        if ([3, 6, 9].includes(m.id)) {
+          assert.equal(state.pending_film, m.id);
+          if (m.id < 9) await assert.rejects(call("select", m.id + 1), /pending transmission/);
+          await call("film-done");
+        }
       });
     }
     await t.test(

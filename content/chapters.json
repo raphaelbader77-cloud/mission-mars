@@ -1,42 +1,27 @@
 [
   [
-    "Project ARES",
+    "The Chosen Few",
     "Earth · ARES Space Center",
-    "Recruit your flight crew."
+    "Select the expedition crew."
   ],
   [
     "Building the Future",
-    "Earth · Engineering facility",
-    "Source materials and assemble flight hardware."
+    "Earth · Engineering Division",
+    "Gather resources and construct the spacecraft."
   ],
   [
-    "Liftoff",
-    "Earth · Launch complex",
-    "Balance the payload and clear the tower."
-  ],
-  [
-    "Into the Void",
+    "Into the Unknown",
     "Transit · ARES spacecraft",
-    "Monitor the systems that keep the crew alive."
-  ],
-  [
-    "Critical Failure",
-    "Transit · Engineering deck",
-    "Trace a fault before it reaches life support."
+    "Navigate the journey to Mars."
   ],
   [
     "The Red Planet",
-    "Mars · Landing zone",
-    "Scout a safe landing site and survey local resources."
+    "Mars · Landing site",
+    "Land and establish the first base."
   ],
   [
-    "The Lost Outpost",
-    "Mars · Outpost Nine",
-    "Reconstruct the final hours of the silent station."
-  ],
-  [
-    "A New World",
+    "A New Beginning",
     "Mars · Colony site",
-    "Establish a permanent home on the surface."
+    "Expand a self-sustaining colony."
   ]
 ]

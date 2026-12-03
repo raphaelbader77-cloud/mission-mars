@@ -23,15 +23,32 @@ class Game:
     async def command(self, action, value=None):
         s = self.state
         if action in ("new","reset"):
-            self.state = GameState(started=action == "new", sound=s.sound, motion=s.motion, tour_seen=s.tour_seen)
+            self.state = GameState(started=action == "new", sound=s.sound, motion=s.motion, volume=s.volume)
         elif action == "intro":
             if not s.started:
                 raise ValueError("Start a game first.")
             s.intro_seen = True
-            s.tour_seen = True
+        elif action == "tour-done":
+            if s.intro_seen:
+                s.tour_seen = True
+        elif action == "frame":
+            if not s.started or s.intro_seen or type(value) != int or not 0 <= value <= 6:
+                raise ValueError("Invalid archive frame.")
+            s.intro_frame = value
+        elif action == "film-done":
+            if not s.pending_film:
+                raise ValueError("No transmission is pending.")
+            s.current = min(self.total, s.pending_film + 1)
+            s.pending_film = 0
+        elif action == "volume":
+            if type(value) != int or not 0 <= value <= 100:
+                raise ValueError("Invalid music volume.")
+            s.volume = value
         elif action == "select":
             if type(value) != int or not s.started or not 1 <= value <= min(self.total, s.completed + 1):
                 raise ValueError("Complete the preceding assignment to open this mission.")
+            if s.pending_film and value > s.pending_film:
+                raise ValueError("Open the pending transmission before the next operation.")
             s.current = value
         elif action == "attempt":
             if not s.started or not s.intro_seen:
@@ -39,6 +56,8 @@ class Game:
             answer = await self.chapter.missions[s.current].attempt(value)
             if answer["status"] == "pass" and s.current == s.completed + 1:
                 s.completed += 1
+                if s.completed in (3, 6, self.total):
+                    s.pending_film = s.completed
                 if s.completed == self.total:
                     names = {row[0] for row in answer["preview"]["rows"]}
                     required = {"Alex Chen","Maya Reyes","Daniel Kim","James Wilson","Oliver Brown"}

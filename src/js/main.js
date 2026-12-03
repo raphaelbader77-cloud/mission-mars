@@ -1,13 +1,13 @@
+import { cinematic, welcomeFrame, score } from "./cinematic.js";
 import { startTour } from "./tour.js";
 import { teachingCode } from "./learning.js";
 import guideEntries from "../../content/guide.json";
 import "../style.css";
-import { $, esc, icon, btn, tone, notify } from "./ui-kit.js";
+import { $, esc, btn, tone, notify } from "./ui-kit.js";
 import {
   header,
   menu,
   foot,
-  briefing,
   missionScreen,
   missions,
 } from "./screens.js";
@@ -32,7 +32,7 @@ let state = {
   motion: true,
 };
 let screen = "menu",
-  introStep = 0,
+  replay = null,
   editor = null,
   hints = 0,
   output = null,
@@ -40,6 +40,7 @@ let screen = "menu",
 let databaseCache, bootError, pendingImport;
 const drafts = new Map();
 const mission = () => missions[state.current - 1];
+const inFilm = () => ["brief", "film", "replay"].includes(screen);
 let ready;
 function toolbar() {
   document.body.classList.toggle("still", !state.motion);
@@ -60,8 +61,8 @@ function paint() {
   const content =
     screen === "menu"
       ? menu(state)
-      : screen === "brief"
-        ? briefing(introStep)
+      : inFilm()
+        ? cinematic(state, replay?.frame ?? state.intro_frame, replay?.milestone ?? (screen === "film" ? state.pending_film : 0), Boolean(replay))
         : screen === "final"
           ? completed(state)
           : missionScreen(state, mission());
@@ -72,29 +73,30 @@ function paint() {
     foot() +
     "</main>";
   toolbar();
+  score(inFilm(), state.volume);
   window.scrollTo(0, 0);
+  document.querySelector("#frame-title")?.focus({ preventScroll:true });
   if (screen === "mission") {
-    {
-      const m = mission();
-      const target = $("editor");
-      import("./editor.js")
-        .then(({ buildEditor }) => {
-          if (!target.isConnected) return;
-          editor = buildEditor(
-            target,
-            drafts.get(m.id) ?? "",
-            () => dispatch("run"),
-            (val) => drafts.set(m.id, val),
-          );
-        })
-        .catch((e) => notify(e.message));
-      renderHints();
-    }
+    const m = mission();
+    const target = $("editor");
+    import("./editor.js")
+      .then(({ buildEditor }) => {
+        if (!target.isConnected) return;
+        editor = buildEditor(
+          target,
+          drafts.get(m.id) ?? "",
+          () => dispatch("run"),
+          (val) => drafts.set(m.id, val),
+        );
+      })
+      .catch((e) => notify(e.message));
+    renderHints();
     renderResult();
   }
 }
 function enter(next) {
   closeModal();
+  replay = null;
   screen = next;
   output = null;
   hints = 0;
@@ -111,6 +113,7 @@ function renderResult() {
         "secondary",
       ) +
       "</div>";
+  else $("result").innerHTML = '<div class="panel"><strong>Query results</strong><small> · Awaiting transmission</small></div>';
 }
 function renderHints() {
   $("hint-log").innerHTML = mission()
@@ -150,16 +153,31 @@ function confirmPanel(title, text, action, label) {
 async function startNew() {
   await send("new");
   drafts.clear();
-  introStep = 0;
   enter("brief");
+}
+function launchTour() {
+  startTour({ save: () => send("tour-done") });
+}
+function resume() {
+  if (!state.intro_seen) enter("brief");
+  else if (state.pending_film === state.current) enter("film");
+  else if (state.completed === missions.length && state.current === missions.length) enter("final");
+  else {
+    enter("mission");
+    if (!state.tour_seen) launchTour();
+  }
 }
 async function attempt(value) {
   output = await send("attempt", value);
   renderResult();
   tone(output.status === "pass" ? "ok" : "bad", state.sound);
   if (output.status === "pass") {
+    document.querySelector(".segments").setAttribute("aria-label", state.completed + " missions completed");
     const bars = document.querySelectorAll(".segments i");
-    bars.forEach((el, i) => el.classList.toggle("done", i < state.completed));
+    bars.forEach((el, i) => {
+      el.classList.toggle("done", i < state.completed);
+      if (i < state.completed) el.classList.remove("active");
+    });
   }
 }
 async function handler(action, el) {
@@ -200,30 +218,55 @@ async function handler(action, el) {
       break;
     case "continue":
       await ensure();
-      if (state.started)
-        enter(
-          !state.intro_seen
-            ? "brief"
-            : state.completed === missions.length && state.current === missions.length
-              ? "final"
-              : "mission",
-        );
+      if (state.started) resume();
       break;
-    case "brief-next":
-      if (introStep === 0) {
-        introStep = 1;
-        tone("radio", state.sound);
+    case "film-back":
+    case "film-next":
+    case "film-skip": {
+      const frame = replay?.frame ?? state.intro_frame;
+      if (replay && (replay.milestone || (frame === welcomeFrame && action === "film-next"))) {
+        screen = replay.origin;
+        replay = null;
         paint();
-        break;
+      } else if (screen === "film") {
+        await send("film-done");
+        resume();
+      } else if (frame === welcomeFrame && action === "film-next") {
+        await send("intro");
+        resume();
+      } else {
+        const next = action === "film-skip" ? welcomeFrame : frame + (action === "film-back" ? -1 : 1);
+        if (replay) replay.frame = next;
+        else await send("frame", next);
+        paint();
       }
-    case "brief-skip":
-      const firstTour = !state.tour_seen;
-      await send("intro");
-      enter("mission");
-      if(firstTour) startTour();
+      break;
+    }
+    case "replay-intro":
+    case "replay-film":
+      closeModal();
+      replay = { origin: replay?.origin ?? screen, frame: 0, milestone: Number(el.dataset.id ?? 0) };
+      screen = "replay";
+      paint();
       break;
     case "tour":
-      startTour();break;
+    case "replay-tour": {
+      closeModal();
+      const origin = screen;
+      if (origin !== "mission") {
+        screen = "mission";
+        paint();
+      }
+      startTour({
+        onClose() {
+          if (origin !== "mission") {
+            screen = origin;
+            paint();
+          }
+        },
+      });
+      break;
+    }
     case "explore":
       databaseCache ??= await send("inspect");
       explorer(databaseCache);
@@ -244,7 +287,6 @@ async function handler(action, el) {
       hints = 0;
       renderHints();
       output = null;
-      $("result").replaceChildren();
       renderResult();
       break;
     case "mission-select":
@@ -252,10 +294,16 @@ async function handler(action, el) {
         await startNew();
         break;
       }
+      if (state.pending_film && Number(el.dataset.id) > state.pending_film) {
+        enter("film");
+        break;
+      }
       await send("select", Number(el.dataset.id));
-      enter(state.intro_seen ? "mission" : "brief");
+      if (!state.intro_seen || !state.tour_seen) resume();
+      else enter("mission");
       break;
     case "next":
+      if (state.pending_film === state.current) { enter("film"); break; }
       if (state.current === missions.length) {
         enter("final");
         break;
@@ -264,7 +312,7 @@ async function handler(action, el) {
       enter("mission");
       break;
     case "summary":
-      enter("final");
+      enter(state.pending_film === missions.length ? "film" : "final");
       break;
     case "sound":
     case "motion": {
@@ -310,7 +358,6 @@ async function handler(action, el) {
     case "confirm-reset":
       await send("reset");
       drafts.clear();
-      introStep = 0;
       enter("menu");
       notify("Local progress reset.");
       break;
@@ -356,8 +403,15 @@ document.addEventListener("click", (e) => {
   }
   dispatch(el.dataset.act, el);
 });
+document.addEventListener("input", e => {
+  if (e.target.matches(".score-volume") && inFilm()) score(true, Number(e.target.value));
+});
 document.addEventListener("change", async (e) => {
   try {
+    if (e.target.matches(".score-volume")) {
+      await send("volume", Number(e.target.value));
+      document.querySelectorAll(".score-volume").forEach(input => input.value = state.volume);
+    }
     if (e.target.id === "pilot") {
       await send("pilot", e.target.value);
       paint();

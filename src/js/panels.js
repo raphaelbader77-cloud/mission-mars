@@ -1,3 +1,4 @@
+import { milestones } from "./cinematic.js";
 import { teachingCode } from "./learning.js";
 import { $, esc, icon, btn, num, table } from "./ui-kit.js";
 import { guide, missions, chapters } from "./screens.js";
@@ -35,7 +36,7 @@ export function guidePanel(s) {
 export function directory(s) {
   modal(
     "Chapter Selection",
-    `<div class="chapterfirst"><span class="eyebrow">CHAPTER 01 &nbsp; · &nbsp; ${s.completed}/${missions.length} COMPLETE</span><h3>Project ARES</h3><p>Earth · ARES Space Center</p>
+    `<div class="chapterfirst"><span class="eyebrow">CHAPTER 01 &nbsp; · &nbsp; ${s.completed}/${missions.length} COMPLETE</span><h3>The Chosen Few</h3><p>Earth · ARES Space Center</p>
  ${missions.map((m) => btn("mission-select", `<span class="idx">${num(m.id)}</span><span>${esc(m.title)}</span><small>${m.id <= s.completed ? "REPLAY" : m.id === s.completed + 1 ? "OPEN" : "LOCKED"}</small>`, "directory-row", `data-id="${m.id}" ${m.id > s.completed + 1 ? "disabled" : ""}`)).join("")}
  ${s.completed === missions.length ? btn("summary", "View flight crew", "primary") : ""}</div><div class="cap">PLANNED CHAPTERS</div>${chapters
    .slice(1)
@@ -51,6 +52,9 @@ export function settings(s) {
     "Settings",
     `<div class="setting"><div><strong>Sound effects</strong><small>Terminal tones and mission signals</small></div>${btn("sound", s.sound ? "On" : "Off", "switch", 'aria-pressed="' + s.sound + '"')}</div>
  <div class="setting"><div><strong>Motion effects</strong><small>System reduced-motion preference takes priority.</small></div>${btn("motion", s.motion ? "On" : "Off", "switch", 'aria-pressed="' + s.motion + '"')}</div>
+ <div class="setting"><label>Cinematic music volume <input class="score-volume" aria-label="Music volume" type="range" min="0" max="100" value="${s.volume}"></label></div>
+ <div class="buttons">${btn("replay-intro","Replay introduction","secondary")}${btn("replay-tour","Replay tutorial","secondary")}</div>
+ ${Object.entries(milestones).filter(([id]) => Number(id) <= s.completed && Number(id) !== s.pending_film).map(([id, scene]) => btn("replay-film", "Replay · " + esc(scene.title), "linkbutton", 'data-id="' + id + '"')).join("")}
  <div class="cap">LOCAL SAVE</div><p>Clearing browser data can erase your flight record. Keep an export to move your crew to another device.</p>
  <div class="buttons">${btn("export", "Export Save", "secondary", s.started ? "" : "disabled")}${btn("import", "Import Save", "secondary")}<input hidden type="file" id="file" accept=".json,application/json"></div><hr>${btn("reset", "Reset Progress", "danger", s.started ? "" : "disabled")}`,
   );
@@ -71,6 +75,6 @@ export function explorer(schema) {
 export function credits() {
   modal(
     "Credits",
-    `<span class="eyebrow">PROJECT ARES / FLIGHT SYSTEMS</span><h3>Mission Mars</h3><p>A Swiss Gymnasium computer science project for two students. Original story, training missions and pixel artwork created for Project ARES with AI assistance.</p><div class="cap">FLIGHT COMPUTER</div><p>Python in Pyodide · PostgreSQL in PGlite · CodeMirror 6 · Vite.</p><div class="cap">ART & AUDIO</div><p>Original pixel landscapes, crew sprites and portraits. Terminal sounds are synthesized on your device. Press Start 2P, Barlow and IBM Plex Mono are bundled under the SIL Open Font License.</p><div class="cap">FIELD REFERENCE</div><p>Lessons include optional further reading from W3Schools. SQL Island inspired the learn-by-playing format.</p>`,
+    `<span class="eyebrow">PROJECT ARES / FLIGHT SYSTEMS</span><h3>Mission Mars</h3><p>A Swiss Gymnasium computer science project for two students. Original story, training missions and pixel artwork created for Project ARES with AI assistance.</p><div class="cap">FLIGHT COMPUTER</div><p>Python in Pyodide · PostgreSQL in PGlite · CodeMirror 6 · Vite.</p><div class="cap">ART & AUDIO</div><p>Original pixel landscapes, crew sprites and portraits. The eight story illustrations were created for this chapter. The cinematic score and terminal sounds are synthesized on your device. Press Start 2P, Barlow and IBM Plex Mono are bundled under the SIL Open Font License.</p><div class="cap">FIELD REFERENCE</div><p>Lessons include optional further reading from W3Schools. SQL Island inspired the learn-by-playing format.</p>`,
   );
 }

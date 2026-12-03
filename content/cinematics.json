@@ -1,0 +1,76 @@
+{
+  "intro": [
+    {
+      "art": "film-home-earth",
+      "title": "Our Home",
+      "alt": "Earth’s blue oceans and green continents in sunlight.",
+      "text": "Earth. Once a beautiful world, full of life. For thousands of years, it was our only home.",
+      "voice": "Archive"
+    },
+    {
+      "art": "film-our-mistakes",
+      "title": "Our Mistakes",
+      "alt": "Industrial smoke rising above a polluted waterway.",
+      "text": "But humanity took too much and gave too little. We poisoned our oceans, destroyed our forests and polluted our atmosphere.",
+      "voice": "Archive"
+    },
+    {
+      "art": "film-time",
+      "title": "Running Out of Time",
+      "alt": "A broken viaduct crosses the dry riverbed of an abandoned city.",
+      "text": "By 2187, much of Earth had become uninhabitable. Humanity was running out of time.",
+      "voice": "Archive"
+    },
+    {
+      "art": "film-chance",
+      "title": "A Second Chance",
+      "alt": "Sunlight reaches the rust-coloured limb of Mars.",
+      "text": "But beyond our dying world, another planet offered us a second chance.\n\nMars.",
+      "voice": "Archive"
+    },
+    {
+      "art": "film-hq",
+      "title": "Project ARES",
+      "alt": "The international flight team at the spacecraft construction facility.",
+      "text": "The remaining nations united under one final project.\nOne mission. One chance to secure the future of humanity.\nProject ARES.",
+      "voice": "Archive"
+    },
+    {
+      "art": "film-chance",
+      "title": "MISSION MARS",
+      "alt": "Mars at first light.",
+      "text": "The future of humanity is in your hands.",
+      "voice": "THE LAST HOPE"
+    },
+    {
+      "art": "film-hq",
+      "title": "Welcome, Officer.",
+      "alt": "Project ARES headquarters.",
+      "text": "I’m NOVA, the Neural Operations and Virtual Assistant of Project ARES. You are our Mission Systems Officer.\n\nThousands have applied to join humanity’s first permanent colony on Mars. We cannot take everyone. Our first objective is to assemble a crew capable of surviving on another planet.\n\nBefore we begin, let me show you your workstation.",
+      "voice": "NOVA"
+    }
+  ],
+  "milestones": {
+    "3": {
+      "art": "film-blueprint",
+      "title": "A Colony Needs More Than Courage",
+      "alt": "Scientists and engineers study a luminous Mars habitat blueprint.",
+      "text": "A colony cannot survive on courage alone. It needs people who can build, repair, heal and adapt.\n\nNOVA · Every specialist we select will have a critical role in keeping the colony alive. We must choose carefully.",
+      "voice": "Habitat planning"
+    },
+    "6": {
+      "art": "film-command",
+      "title": "Time Is Running Out",
+      "alt": "Emergency lights flash in mission control as a dust storm closes over the city.",
+      "text": "Attention, Project ARES personnel. Environmental conditions are deteriorating faster than predicted. Several remaining settlements have reported critical failures. We cannot delay the expedition any longer.\n\nNOVA · Our timeline has changed, Officer. We need to complete the crew selection immediately.",
+      "voice": "Earth Command"
+    },
+    "9": {
+      "art": "film-hangar",
+      "title": "The Engineering Division",
+      "alt": "Four crew members enter a hangar beneath the exposed ribs of an unfinished spacecraft.",
+      "text": "Congratulations, Officer. Our crew has been assembled.\n\n{count} operations. One extraordinary team. But there’s still one problem. We have the people. We have the destination. We don’t have a spacecraft.\n\nWelcome to the Engineering Division.",
+      "voice": "NOVA"
+    }
+  }
+}

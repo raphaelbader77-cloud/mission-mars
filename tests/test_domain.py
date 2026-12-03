@@ -29,11 +29,30 @@ class DomainTests(unittest.IsolatedAsyncioTestCase):
                               intro_seen=True,pilot="wilson" if completed == 10 else "")
             payload = state.pack()
             payload["version"] = 1
-            del payload["state"]["tour_seen"]
+            for key in ("tour_seen", "intro_frame", "pending_film", "volume"):
+                del payload["state"][key]
             new = GameState.restore(payload,9)
             self.assertEqual((new.completed,new.current,new.pilot),
                              (max(0,completed-1),max(1,current-1),state.pilot))
             self.assertEqual(GameState.restore(new.pack(),9),new)
+
+    def test_version_two_and_cinematic_saves(self):
+        state = GameState(started=True, current=4, completed=3, intro_seen=True, tour_seen=True)
+        old = state.pack()
+        old["version"] = 2
+        for key in ("intro_frame", "pending_film", "volume"):
+            del old["state"][key]
+        self.assertEqual(GameState.restore(old, 9), state)
+        unfinished = copy.deepcopy(old)
+        unfinished["state"].update(current=1, completed=0, intro_seen=False)
+        self.assertFalse(GameState.restore(unfinished, 9).tour_seen)
+        state.current, state.pending_film = 3, 3
+        self.assertEqual(GameState.restore(state.pack(), 9), state)
+        for changes in ({"pending_film": 6}, {"intro_frame": 7}, {"volume": 101}):
+            bad = state.pack()
+            bad["state"].update(changes)
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                GameState.restore(bad, 9)
 
     async def test_locked_missions_and_invalid_import(self):
         game = Game(MISSIONS,None)

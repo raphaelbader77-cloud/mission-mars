@@ -23,52 +23,29 @@ export function menu(s) {
  <img class="orbital" src="${art("orbit")}" alt="An ARES spacecraft flies above the cratered orange surface of Mars.">
  <div class="hero-top"><span class="tag"><i></i> PROJECT ARES</span><span class="micro orbit-label">ORBITAL VIEW &nbsp; / &nbsp; 01</span></div>
  <div class="hero-main"><h1><span>MISSION</span><em>MARS</em></h1>
- <p class="subtitle"><span></span> A SQL LEARNING ADVENTURE</p>
- <p class="premise">Command a crewed mission to Mars.<br>Write SQL to bring your crew together.</p>
+ <p class="subtitle"><span></span> THE LAST HOPE</p>
+ <p class="premise">Earth, 2187. Our future is on Mars.<br>Take the systems console. Assemble the expedition.</p>
  <div class="hero-actions">${btn("new", icon("play", 15) + "New Game", "primary")}${btn("continue", icon("disk", 16) + "Continue", "secondary", s.started ? "" : 'disabled title="Start a new game to create a save"')}</div></div>
  <div class="orbit-foot"><span class="micro">ARES–01 &nbsp; / &nbsp; FLIGHT PATH</span><span class="route"><i></i>EARTH<span class="line"></span><i></i>MARS</span></div>
  </section><nav class="tiles" aria-label="Flight terminal tools">${entry("chapters", "globe", "Chapter Selection", "Mission directory")}${entry("guide", "book", "SQL Guide", "Field reference")}${entry("credits", "crew", "Credits", "Project personnel")}</nav>`;
 }
 export const foot = () =>
-  '<footer><span><b class="status-led"></b> ARES TERMINAL <i>/</i> V1.0</span><span>EARTH CONTROL <i>//</i> 2084</span></footer>';
-export function briefing(step) {
-  const data = [
-    [
-      "launchpad",
-      "morgan",
-      "Dr. Elena Morgan",
-      "Mission Director",
-      "Earth, 2084",
-      "Welcome, Commander. Outpost Nine on Mars has gone silent. Project ARES will send a crew to investigate and establish a permanent colony. Your first assignment is here on Earth.",
-    ],
-    [
-      "control",
-      "nova",
-      "NOVA",
-      "Onboard Intelligence",
-      "A signal from Mission Control",
-      "The last packet from the outpost contained just a timestamp. I have kept the channel open. While we wait, let’s find the people who can take us there. Your flight roster is ready.",
-    ],
-  ][step];
-  return `<section class="brief framed"><div class="cinema" style="background-image:url('${art(data[0])}')"><span class="tag">EARTH / ARES SPACE CENTER</span></div>
- <div class="briefbody"><span class="eyebrow">CHAPTER 01 &nbsp; / &nbsp; ARRIVAL</span><h2>${data[4]}</h2>${speech(data[1], data[2], data[3], data[5])}
- <div class="buttons">${btn("brief-next", step ? "Open crew roster" : "Continue briefing", "primary")}${btn("brief-skip", "Skip briefing", "linkbutton")}</div></div></section>`;
-}
+  '<footer><span><b class="status-led"></b> ARES TERMINAL <i>/</i> V1.0</span><span>EARTH CONTROL <i>//</i> 2187</span></footer>';
 function speech(key, name, role, text) {
   return `<div class="speech"><img src="${art(key)}" alt=""><div><strong>${esc(name)}</strong> <small>${esc(role)}</small><p>${esc(text)}</p></div></div>`;
 }
 export function missionScreen(s, m) {
   const g = guide[m.guide - 1],
     p = s.characters[m.speaker];
-  return `<div class="breadcrumb">${btn("chapters", "Mission directory", "linkbutton")} <span>/</span> CHAPTER 01 · PROJECT ARES ${btn("tour","Interface tour","linkbutton")}</div>
- <section class="mission-head framed"><div class="scene" style="background-image:url('${art(m.scene)}')"></div><div class="mission-heading"><span class="eyebrow">ASSIGNMENT ${num(m.id)} / ${num(s.total)} &nbsp; · &nbsp; ${m.kind.toUpperCase()}</span><h2>${esc(m.title)}</h2><div class="segments" aria-label="${s.completed} missions completed">${missions.map((x) => '<i class="' + (x.id <= s.completed ? "done" : x.id === m.id ? "active" : "") + '"></i>').join("")}</div></div></section>
- <div class="workarea"><section class="left-pane"><div class="panel"><div class="objective"><span class="eyebrow">MISSION OBJECTIVE</span><h3>${esc(m.task)}</h3></div><details class="story"><summary>Transmission · ${esc(p.name)}</summary>${speech(m.speaker,p.name,p.role,m.dialogue)}</details></div>
- <details class="panel lesson" ${m.kind === "Tutorial" || m.kind === "Orientation" ? "open" : ""}><summary>${icon("book", 16)} Learning · ${esc(g.name)}</summary><div class="focus-label">${g.focus.length ? "NEW SYNTAX · "+esc(g.focus.join("  ")) : "REVIEW · Combine your filters"}</div><p>${esc(g.explanation)}</p>
+  return `<div class="breadcrumb">${btn("chapters", "Mission directory", "linkbutton")} <span>/</span> CHAPTER 01 · THE CHOSEN FEW ${btn("tour","Interface tour","linkbutton")}</div>
+ <section class="mission-head framed"><div class="scene" style="background-image:url('${art(m.scene)}')"></div><div class="mission-heading"><span class="eyebrow">ACT ${["I · THE CANDIDATES","II · FINDING THE RIGHT PEOPLE","III · THE FINAL SELECTION"][Math.floor((m.id-1)/3)]} &nbsp; / &nbsp; OPERATION ${num(m.id)} OF ${num(s.total)}</span><h2>${esc(m.title)}</h2><div class="segments" aria-label="${s.completed} missions completed">${missions.map((x) => '<i class="' + (x.id <= s.completed ? "done" : x.id === m.id ? "active" : "") + '"></i>').join("")}</div></div></section>
+ <div class="workarea"><section class="left-pane"><div class="panel briefing-panel">${speech(m.speaker,p.name,p.role,m.dialogue)}<div class="objective"><span class="eyebrow">MISSION OBJECTIVE</span><h3>${esc(m.task)}</h3></div></div>
+ <details class="panel lesson" ${g.focus.length ? "open" : ""}><summary>${icon("book", 16)} Learning · ${esc(g.name)}</summary><div class="focus-label">${g.focus.length ? "NEW SYNTAX · "+esc(g.focus.join("  ")) : "REVIEW · Combine your filters"}</div><p>${esc(g.explanation)}</p>
  ${'<div class="cap">GENERAL SYNTAX</div><pre>' + teachingCode(g.syntax,g.focus) + '</pre><div class="cap">FIELD EXAMPLE</div><pre>' + teachingCode(g.example,g.focus) + "</pre>"}
  <a target="_blank" rel="noopener" href="${g.url}">Read on W3Schools ↗</a></details>
  ${'<div class="panel hintbox"><span class="eyebrow">NOVA ASSISTANCE</span><div id="hint-log"></div>' + btn("hint", "Reveal hint 1 of 3", "secondary", 'id="hint-btn"') + "</div>"}</section>
  <section class="right-pane"><section class="panel editorpanel"><div class="paneltitle"><span>${icon("terminal", 17)} SQL console</span><span class="micro">POSTGRESQL</span></div><div id="editor"></div><div class="editorbar">${btn("run", icon("play", 13) + "Run Query", "primary", 'id="run"')}${btn("reset-query", "Reset Query", "linkbutton")}${btn("clear", "Clear", "linkbutton")}<span class="micro key">CTRL / ⌘ ↵</span></div></section>
- <div id="result" aria-live="polite"><div class="panel"><strong>Query results</strong><small> · Awaiting transmission</small></div></div><div class="panel explorer-short"><div><strong>Database Explorer</strong><small>astronauts &nbsp;·&nbsp; 6 fields</small></div>${btn("explore", "Inspect table", "secondary")}</div>
+ <div id="result" aria-live="polite"></div><div class="panel explorer-short"><div><strong>Database Explorer</strong><small>astronauts &nbsp;·&nbsp; 6 fields</small></div>${btn("explore", "Inspect table", "secondary")}</div>
  </section></div>`;
 }
 export function feedback(result, m) {
@@ -99,7 +76,7 @@ export function feedback(result, m) {
  ${good ? btn("next", m.id === missions.length ? "View flight crew" : "Next mission", "primary") : ""}</section>`;
 }
 export function completed(s) {
-  return `<section class="framed finale"><div class="crewscene" style="background-image:url('${art("launchpad")}')"><span class="tag">FLIGHT MANIFEST / APPROVED</span><div class="sprites">${s.crew.map((p) => '<img src="' + art(p.key + "-sprite") + '" alt="' + esc(p.name) + '">').join("")}</div></div><div class="briefbody"><span class="eyebrow">CHAPTER 01 COMPLETE · ${s.completed}/${s.total} ASSIGNMENTS</span><h2>Your crew is ready.</h2>${speech("morgan", "Dr. Elena Morgan", "Mission Director", "Excellent work, Commander. Your crew is ready. Our spacecraft is still missing critical components, and supplies are running low. Engineering is our next stop.")}
+  return `<section class="framed finale"><div class="crewscene" style="background-image:url('${art("film-hangar")}')"><span class="tag">FLIGHT MANIFEST / APPROVED</span><div class="sprites">${s.crew.map((p) => '<img src="' + art(p.key + "-sprite") + '" alt="' + esc(p.name) + '">').join("")}</div></div><div class="briefbody"><span class="eyebrow">CHAPTER 01 COMPLETE</span><h2>The Chosen Few</h2><p>Crew selection: Complete · Database operations: ${s.completed}/${s.total} · Spacecraft construction: Pending</p>
  <div class="crewgrid">${s.crew.map((p) => '<div><img src="' + art(p.key) + '" alt=""><strong>' + esc(p.name) + "</strong><small>" + esc(p.role) + "</small></div>").join("")}</div>
  <label>Flight pilot <select id="pilot"><option value="brown" ${s.pilot === "brown" ? "selected" : ""}>Oliver Brown · 15 years</option><option value="wilson" ${s.pilot === "wilson" ? "selected" : ""}>James Wilson · 6 years</option></select></label>
  <h3>SQL flight record</h3><p>SELECT · FROM · DISTINCT · WHERE · comparison operators · AND · OR · NOT</p><div class="nextchapter"><span class="eyebrow">COMING IN CHAPTER 02</span><h3>Building the Future</h3><p>Source materials and assemble the spacecraft at the engineering facility.</p></div>

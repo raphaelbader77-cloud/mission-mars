@@ -12,7 +12,7 @@ Die Anwendung besteht aus statischen Dateien. Der Browser lädt das Menü und in
 |---|---|---|
 | `Game` | Erlaubte Zustandsübergänge und Spielregeln | Eine abgeschlossene Mission lässt sich wiederholen, eine gesperrte noch nicht starten. |
 | `Chapter` | Baut Missionsobjekte aus denselben JSON-Feldern auf und findet sie über die ID | Die neun SQL-Aufgaben verwenden dieselbe Bewertungslogik. |
-| `Mission` | Holt über eine übergebene Funktion Ist- und Soll-Ergebnisse ein; gibt die Prüfung an den Validator weiter | Mission 5 fordert Ingenieure an. |
+| `Mission` | Holt über eine übergebene Funktion Ist- und Soll-Ergebnisse ein; gibt die Prüfung an den Validator weiter | Mission 4 fordert Ingenieure an. |
 | `Character` | Hält Identität, Anzeigename und Rolle einer Person zusammen | Alex Chens Schlüssel verbindet Dialogporträt und Crew-Sprite. |
 | `SolutionValidator` | Vergleicht strukturierte Ergebnisse und erzeugt Lernfeedback | Vertauschte Zeilen dürfen richtig sein, fehlende Dubletten können falsch sein. |
 | `GameState` | Speichert typisierte Daten und prüft das versionierte Austauschformat | Ein negativer Missionsstand oder ein unbekannter Pilot wird zurückgewiesen. |
@@ -34,7 +34,7 @@ Die Referenzabfrage und die Schülerabfrage lesen denselben Datenstand. Die ausg
 
 ## Warum zwei Datenmengen?
 
-Mission 6 verlangt mindestens acht Jahre Erfahrung. Wer die IDs der passenden Personen kennt, könnte auf der sichtbaren Tabelle dieselben Zeilen auswählen. Die zweite, separat benannte Tabelle hat denselben Aufbau, andere IDs sowie gezielte Grenzwerte. Eine korrekte Regel funktioniert auf beiden Tabellen.
+Mission 5 verlangt mindestens acht Jahre Erfahrung. Wer die IDs der passenden Personen kennt, könnte auf der sichtbaren Tabelle dieselben Zeilen auswählen. Die zweite, separat benannte Tabelle hat denselben Aufbau, andere IDs sowie gezielte Grenzwerte. Eine korrekte Regel funktioniert auf beiden Tabellen.
 
 Spalten müssen in der geforderten Reihenfolge erscheinen. Der Prüfer verfolgt die ursprünglichen Spalten, sodass eine umbenannte Ausgabe zulässig bleibt. Für jede Zeile entsteht eine typgetreue Darstellung. `Counter` vergleicht ihre Häufigkeit. Für eine Mission mit `ordered: true` vergleicht der Prüfer die Listen in ihrer ursprünglichen Reihenfolge. Die DISTINCT-Lektion verlangt das Schlüsselwort über ein Merkmal im Syntaxbaum.
 
@@ -48,13 +48,15 @@ Der Export enthält alle veränderlichen Kapitel-1-Daten. Die Version `ares-13-v
 
 ## Erweiterung um Kapitel 2
 
-Der Kapitelplan in `content/chapters.json` enthält alle acht Schauplätze. Sieben sind aktuell nur im Verzeichnis sichtbar. Für die erste schreibende Mission sollten Inventar, Zutaten und Rezeptmengen als relationale Tabellen modelliert werden. Die neue Mission kann dieselbe Oberfläche sowie die Übergabe von Befehlen an Python verwenden.
+Der Kapitelplan in `content/chapters.json` enthält die fünf geplanten Kapitel. Vier sind aktuell nur im Verzeichnis sichtbar. Für die erste schreibende Mission sollten Inventar, Zutaten und Rezeptmengen als relationale Tabellen modelliert werden. Die neue Mission kann dieselbe Oberfläche sowie die Übergabe von Befehlen an Python verwenden.
 
 Eine Schreibmission benötigt eine eigene Ausführungsstrategie. Sie führt die erlaubte Änderung in einer Transaktion aus, prüft vorherigen und neuen Zustand und übernimmt Materialien, Ergebnis und Missionsfortschritt gemeinsam. Bei einem Fehlversuch rollt sie die Transaktion zurück. Das Kapitel-1-Lesemodell dient weiterhin allen SELECT-Aufgaben. Für veränderliche Inventardaten braucht das Austauschformat eine neue Version mit einer Migration alter Spielstände.
 
 ## Vorschlag für eine Klassendemonstration
 
-Die erste Person zeigt eine gültige, aber unvollständige Abfrage in Mission 7. Die zweite Person zeigt Ines Costas Datensatz im Explorer und ergänzt die fehlende Bedingung. Danach lässt sich am Python-Code zeigen, wie dasselbe Missionsobjekt erneut bewertet wird und erst beim Erfolg den Spielstand verändert. Zum Schluss das Crew-Manifest zeigen, als JSON exportieren und den Fortschritt aus dem Export wiederherstellen.
+Die erste Person zeigt eine gültige, aber unvollständige Abfrage in Mission 6. Die zweite Person zeigt Ines Costas Datensatz im Explorer und ergänzt die fehlende Bedingung. Danach lässt sich am Python-Code zeigen, wie dasselbe Missionsobjekt erneut bewertet wird und erst beim Erfolg den Spielstand verändert. Zum Schluss das Crew-Manifest zeigen, als JSON exportieren und den Fortschritt aus dem Export wiederherstellen.
 
+
+Nach den Missionen 3, 6 und 9 speichert Python die ausstehende Übertragung zusammen mit dem Missionsfortschritt. **Continue** setzt die Einleitung oder die Übertragung an der gespeicherten Position fort. Das Bestätigen einer Übertragung öffnet die nächste Mission oder den Abschlussbericht. Beim Wiederholen einer Szene liest die Oberfläche den Film ohne Fortschrittsänderung.
 
 Die Orientierung ist eine unabhängige UI-Tour in `src/js/tour.js`. Schritte verbinden jeweils ein Bedienelement mit einer Erklärung. Das Python-Modell erzeugt ausschliesslich SQL-Missionen.

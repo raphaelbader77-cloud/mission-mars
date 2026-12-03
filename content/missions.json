@@ -1,10 +1,10 @@
 [
   {
     "id": 1,
-    "title": "Access the Database",
+    "title": "The Candidate Database",
     "kind": "Tutorial",
-    "speaker": "morgan",
-    "dialogue": "Before we assign a single seat, I want to see the complete flight roster.",
+    "speaker": "nova",
+    "dialogue": "Thousands applied. These are the finalists whose records reached our terminal. Before we assign a single seat, retrieve the whole roster.",
     "task": "Display all columns and records from the astronauts table.",
     "solution": "SELECT *\nFROM astronauts;",
     "hints": [
@@ -12,7 +12,7 @@
       "SELECT * FROM …",
       "SELECT *\nFROM astronauts;"
     ],
-    "reward": "Full roster received.",
+    "reward": "Roster received. Mission Control can see every file. Now they need a shorter report for the selection board.",
     "guide": 2,
     "scene": "control",
     "ordered": false,
@@ -23,7 +23,7 @@
     "title": "Know Your Candidates",
     "kind": "Practice",
     "speaker": "nova",
-    "dialogue": "The flight badges have room for two fields. Send me a name and a role for each candidate.",
+    "dialogue": "The board has one line per candidate on its display. Send their names and roles so the director can call each specialist by name.",
     "task": "Display the name and role of every astronaut, in that column order.",
     "solution": "SELECT name, role\nFROM astronauts;",
     "hints": [
@@ -31,7 +31,7 @@
       "SELECT name, … FROM astronauts;",
       "SELECT name, role\nFROM astronauts;"
     ],
-    "reward": "Candidate badges printed.",
+    "reward": "The selection board has its manifest. Let’s see which jobs the expedition can actually cover.",
     "guide": 3,
     "scene": "control",
     "ordered": false,
@@ -39,10 +39,10 @@
   },
   {
     "id": 3,
-    "title": "Available Specialists",
+    "title": "Skills for Survival",
     "kind": "Tutorial",
-    "speaker": "morgan",
-    "dialogue": "Which specialties can this mission draw on? One entry per profession will do.",
+    "speaker": "nova",
+    "dialogue": "A pilot can get us to Mars. Someone still has to repair a water pump and treat an injury. Tell me which professions are represented.",
     "task": "Display all unique astronaut roles. Use DISTINCT.",
     "solution": "SELECT DISTINCT role\nFROM astronauts;",
     "hints": [
@@ -50,7 +50,7 @@
       "SELECT DISTINCT … FROM astronauts;",
       "SELECT DISTINCT role\nFROM astronauts;"
     ],
-    "reward": "Specialist directory online.",
+    "reward": "Specialist directory received. Engineering has plotted those roles against the first habitat plans.",
     "guide": 4,
     "scene": "control",
     "ordered": false,
@@ -60,8 +60,8 @@
     "id": 4,
     "title": "Finding an Engineer",
     "kind": "Tutorial",
-    "speaker": "chen",
-    "dialogue": "The survey lander needs someone who can rebuild a power bus in gloves. Pull up our engineers.",
+    "speaker": "nova",
+    "dialogue": "The first habitat will recycle the same water for months. If its pump stops, someone aboard must be able to rebuild it. Pull the engineering files.",
     "task": "Find all astronauts whose role is Engineer. Return every column.",
     "solution": "SELECT * FROM astronauts\nWHERE role = 'Engineer';",
     "hints": [
@@ -69,7 +69,7 @@
       "WHERE role = '…'",
       "SELECT * FROM astronauts\nWHERE role = 'Engineer';"
     ],
-    "reward": "Engineering candidates located.",
+    "reward": "Engineering files received. The selection board also needs to know who has spent years doing this work.",
     "guide": 5,
     "scene": "control",
     "ordered": false,
@@ -77,10 +77,10 @@
   },
   {
     "id": 5,
-    "title": "Experienced Astronauts",
+    "title": "Experience Matters",
     "kind": "Tutorial",
-    "speaker": "morgan",
-    "dialogue": "Outpost Nine stopped transmitting mid-shift. We need people who can recognise trouble early.",
+    "speaker": "nova",
+    "dialogue": "Earth can talk a crew through a repair, but the reply will take minutes. Find the candidates with the field experience to make that first call themselves.",
     "task": "Find all astronauts with at least 8 years of experience. Return every column.",
     "solution": "SELECT * FROM astronauts\nWHERE experience >= 8;",
     "hints": [
@@ -88,7 +88,7 @@
       "WHERE experience >= …",
       "SELECT * FROM astronauts\nWHERE experience >= 8;"
     ],
-    "reward": "Experience records verified.",
+    "reward": "The experienced candidates are on the board. Now check which engineers can report for departure.",
     "guide": 6,
     "scene": "control",
     "ordered": false,
@@ -98,8 +98,8 @@
     "id": 6,
     "title": "The Perfect Candidate",
     "kind": "Tutorial",
-    "speaker": "chen",
-    "dialogue": "An experienced engineer on another assignment cannot fly with us. Check all three criteria.",
+    "speaker": "nova",
+    "dialogue": "Engineering needs a shortlist for the departure shift. Check the trade, time in the field and availability together.",
     "task": "Find available engineers with at least 5 years of experience. Return every column.",
     "solution": "SELECT * FROM astronauts\nWHERE role = 'Engineer'\n  AND experience >= 5\n  AND available = TRUE;",
     "hints": [
@@ -107,7 +107,7 @@
       "WHERE role = 'Engineer' AND … AND available",
       "SELECT * FROM astronauts\nWHERE role = 'Engineer'\n  AND experience >= 5\n  AND available = TRUE;"
     ],
-    "reward": "Engineering watch confirmed.",
+    "reward": "The shortlist is on the director’s desk. Stand by, Officer. Earth Command is breaking into our channel.",
     "guide": 7,
     "scene": "control",
     "ordered": false,
@@ -115,10 +115,10 @@
   },
   {
     "id": 7,
-    "title": "Scientific Expertise",
+    "title": "Alternative Specialists",
     "kind": "Tutorial",
-    "speaker": "reyes",
-    "dialogue": "We will need two kinds of expertise on the surface. Show me everyone from science or medicine.",
+    "speaker": "nova",
+    "dialogue": "The launch window has moved. The sample lab can share its workspace with the infirmary. Send both teams’ files for the revised staffing plan.",
     "task": "Find all astronauts who are scientists or doctors. Return every column.",
     "solution": "SELECT * FROM astronauts\nWHERE role = 'Scientist'\n   OR role = 'Doctor';",
     "hints": [
@@ -126,7 +126,7 @@
       "WHERE role = 'Scientist' OR role = …",
       "SELECT * FROM astronauts\nWHERE role = 'Scientist'\n   OR role = 'Doctor';"
     ],
-    "reward": "Science and medical teams briefed.",
+    "reward": "Science and medical files received. There is one review left before the director can sign the manifest.",
     "guide": 8,
     "scene": "control",
     "ordered": false,
@@ -137,7 +137,7 @@
     "title": "Medical Clearance",
     "kind": "Tutorial",
     "speaker": "nova",
-    "dialogue": "Medical review is still open for some candidates. Exclude their files from this transmission.",
+    "dialogue": "The medical desk is still reviewing some files. Keep pending cases out of the report until their assessments come through.",
     "task": "Find all astronauts whose medical status is not pending. Return every column.",
     "solution": "SELECT * FROM astronauts\nWHERE NOT (medical_status = 'pending');",
     "hints": [
@@ -145,7 +145,7 @@
       "WHERE NOT (medical_status = …)",
       "SELECT * FROM astronauts\nWHERE NOT (medical_status = 'pending');"
     ],
-    "reward": "Medical review complete.",
+    "reward": "Medical review transmitted. The director is ready for the final shortlist.",
     "guide": 9,
     "scene": "control",
     "ordered": false,
@@ -153,10 +153,10 @@
   },
   {
     "id": 9,
-    "title": "Assemble Your Crew",
+    "title": "Humanity’s Last Hope",
     "kind": "Challenge",
-    "speaker": "morgan",
-    "dialogue": "The manifest is yours, Commander. Give me the qualified candidates and we will assign four flight seats.",
+    "speaker": "nova",
+    "dialogue": "The seats are ready to be assigned. Send the names and roles of everyone who meets the flight criteria. We will draw our crew from that list.",
     "task": "Display the names and roles of available, medically cleared astronauts with at least 6 years of experience.",
     "solution": "SELECT name, role FROM astronauts\nWHERE available = TRUE\n  AND medical_status = 'cleared'\n  AND experience >= 6;",
     "hints": [
@@ -164,7 +164,7 @@
       "WHERE available AND medical_status = … AND experience >= …",
       "SELECT name, role FROM astronauts\nWHERE available = TRUE\n  AND medical_status = 'cleared'\n  AND experience >= 6;"
     ],
-    "reward": "Flight roster authorised.",
+    "reward": "Final selection confirmed. Project ARES has its expedition crew. You did it, Officer.",
     "guide": 10,
     "scene": "launchpad",
     "ordered": false,

@@ -2,6 +2,10 @@
 
 Die Weltraumszene, das Space Center, der Kontrollraum, die Kolonievorschau, sieben Porträts und sechs Figuren-Sprites wurden eigens für Mission Mars erzeugt. Der Generator liegt in `tools/generate_art.py`. Zum Ausführen aus dem Projektordner Python, Pillow und NumPy installieren. Die fertigen PNGs liegen in `public/art`; zum Spielen werden die Zeichenbibliotheken nicht benötigt. Die drei vorgegebenen Bilder dienten als Stilreferenz und werden nicht mit dem Spiel ausgeliefert.
 
+Die acht Pixel-Art-Illustrationen für die Handlung wurden mit Bildgenerierung eigens für dieses Kapitel erstellt. Die Spielgrafiken liegen mit 512 × 288 Pixeln als lokale PNG-Dateien in `public/art/film-*.png`. Sie zeigen die Erde, das Industriegebiet, die verlassene Stadt, Mars, die ARES-Zentrale, die Habitatplanung, die Notfallmeldung und den Hangar. Erzähltexte und Bildbeschreibungen liegen in `content/cinematics.json`. Der Renderer zeigt das vollständige Bild im Seitenverhältnis 16:9.
+
+Die Filmmusik in `src/js/cinematic.js` spielt eine Folge von vier Akkorden mit drei Oszillatoren. Ihre Lautstärke lässt sich bis auf null regeln. Beim Verlassen der Szene endet die Wiedergabe.
+
 Die kurzen Klangeffekte entstehen im Browser mit einfachen Wellenformen. Der vollständige Synthesecode steht in `src/js/ui-kit.js`. Es gibt keine aufgenommenen Samples und keine Musikdateien.
 
 | Bestandteil | Herkunft und Lizenzhinweis |

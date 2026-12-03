@@ -2,52 +2,86 @@ import { art, esc, table } from "./ui-kit.js";
 import roster from "../../content/roster.json";
 
 const steps = [
-  [".objective", "Current mission", "This is the transmission you need to produce. Check which columns and which people the director asks for."],
-  [".lesson", "SQL learning area", "The underlined orange tokens are the new syntax. The example shows how to use them."],
-  [".explorer-short", "Database Explorer", "Inspect table opens the live roster. Check field names, data types and candidate records here."],
-  ["#editor", "SQL editor", "Write your own query in this console. You can edit and retry as often as you like."],
-  ["#run", "Run Query", "Send your query to PostgreSQL here, or press Ctrl+Enter (⌘+Enter on Mac)."],
-  ["#result", "Query results", "Read your returned rows here. NOVA explains errors and tells you when the transmission meets its objective."],
-  [".hintbox", "Hints", "Ask for a concept first, then a syntax hint. The third hint reveals a complete solution."],
-  [".explorer-short", "Inside the flight database", "A database stores related information. This table is called astronauts. Each row is one person; each column holds one attribute. SQL lets you ask this table a question."]
+  [".breadcrumb", "Mission overview", "Open Mission directory here to see completed operations, your next assignment and the chapters ahead."],
+  [".briefing-panel", "Mission briefing", "My transmission explains why the crew needs this report. Mission objective specifies the exact fields and records to return."],
+  ["#editor", "SQL editor", "Write your own query in this console. SQL is the language we use to ask the flight database questions."],
+  [".explorer-short", "Database explorer", "A database holds related information in tables. In astronauts, each row is one person. Each column holds one attribute. Inspect table opens the full roster."],
+  ["#run", "Run Query", "Transmit your query to PostgreSQL here, or press Ctrl+Enter (⌘+Enter on Mac)."],
+  ["#result", "Query results", "Look here for returned rows, error messages and confirmation that the report meets the flight requirements."],
+  [".lesson summary", "SQL learning support", "Open Learning for explanations and underlined new syntax. NOVA Assistance just below it offers three optional hints, from a concept to the full solution."]
 ];
 
-export function startTour(sequence = steps) {
+export function startTour({ save, onClose } = {}) {
   const dialog = document.createElement("dialog");
   dialog.className = "nova-tour";
-  dialog.setAttribute("aria-label","NOVA interface tour");
-  document.body.append(dialog);
+  dialog.setAttribute("aria-labelledby","tour-title");
   const ring = document.createElement("div");
   ring.className = "spotlight-ring";
-  document.body.append(ring);
+  document.body.append(ring, dialog);
   let index = 0, target;
+  const observer = new ResizeObserver(position);
   function position() {
+    if (!target || !dialog.open) return;
     const r = target.getBoundingClientRect();
-    Object.assign(ring.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
-    dialog.style.top = (r.top + r.height/2 < innerHeight/2 ? innerHeight-dialog.offsetHeight-12 : 12)+'px';
+    Object.assign(ring.style,{left:r.left+"px",top:r.top+"px",width:r.width+"px",height:r.height+"px"});
+    const below = innerHeight - r.bottom, above = r.top;
+    const top = below >= dialog.offsetHeight + 20 ? r.bottom + 10 :
+      above >= dialog.offsetHeight + 20 ? r.top - dialog.offsetHeight - 10 :
+      below > above ? innerHeight-dialog.offsetHeight-8 : 8;
+    dialog.style.top = Math.max(8,top)+"px";
   }
   function show() {
-    const [selector,title,copy] = sequence[index];
+    const [selector,title,copy] = steps[index];
+    if (target) observer.unobserve(target);
     target = document.querySelector(selector);
-    if(target.tagName === "DETAILS") target.open = true;
-    const last = index === sequence.length-1;
-    dialog.innerHTML = '<div class="tour-head"><img src="'+art('nova')+'" alt=""><span>NOVA · '+(index+1)+' / '+sequence.length+'</span></div><h3>'+esc(title)+'</h3><p>'+esc(copy)+'</p>'+
-      (last ? table(["id","name","role"],roster.slice(0,2).map(r=>r.slice(0,3))) : '')+
-      '<div class="buttons"><button class="linkbutton" value="skip">Skip tour</button><button class="secondary" value="back" '+(!index?'disabled':'')+'>Back</button><button class="primary" value="next">'+(last?'Start writing':'Next')+'</button></div>';
-    target.scrollIntoView({block:'center',behavior:'instant'});
+    observer.observe(target);
+    ring.dataset.target = selector;
+    dialog.innerHTML = `<div class="tour-head"><img src="${art("nova")}" alt=""><span>NOVA · ${index+1} / ${steps.length}</span></div>
+    <h3 id="tour-title">${esc(title)}</h3><p>${esc(copy)}</p>
+    ${selector === ".explorer-short" ? table(["id","name","role"], roster.slice(0,2).map(r=>r.slice(0,3))) : ""}
+    <div class="buttons"><button class="linkbutton" value="skip">Skip Tutorial</button><button class="secondary" value="back" ${index ? "" : "disabled"}>Back</button>
+    <button class="primary" value="next">${index === steps.length-1 ? "Start writing" : "Next"}</button></div>`;
+    target.scrollIntoView({block:"center",behavior:"instant"});
     position();
     dialog.querySelector('[value=next]').focus({preventScroll:true});
   }
+  let finishing = false;
+  async function finish() {
+    if (finishing) return;
+    finishing = true;
+    for (const button of dialog.querySelectorAll("button")) button.disabled = true;
+    try {
+      await save?.();
+      dialog.close();
+    } catch (error) {
+      finishing = false;
+      show();
+      const notice = document.createElement("p");
+      notice.setAttribute("role", "alert");
+      notice.textContent = error.message;
+      dialog.append(notice);
+    }
+  }
+  dialog.oncancel = e => { e.preventDefault(); finish(); };
   dialog.onclick = e => {
-    const value=e.target.closest('button')?.value;
-    if(value==='skip'||(value==='next' && index===sequence.length-1)) dialog.close();
-    else if(value==='back'||value==='next'){ index += value==='back'?-1:1; show(); }
+    const value = e.target.closest("button")?.value;
+    if (value === "skip" || (value === "next" && index === steps.length-1)) finish();
+    else if (value === "back" || value === "next") {
+      index += value === "back" ? -1 : 1;
+      show();
+    }
   };
-  dialog.onclose=()=>{
-    removeEventListener('resize',position);removeEventListener('scroll',position,true);
-    ring.remove();dialog.remove();
-    document.querySelector('.cm-content')?.focus();
+  dialog.onclose = () => {
+    observer.disconnect();
+    removeEventListener("resize",position);
+    removeEventListener("scroll",position,true);
+    ring.remove(); dialog.remove();
+    document.querySelector(".cm-content")?.focus();
+    onClose?.();
   };
-  dialog.showModal();show();
-  addEventListener('resize',position);addEventListener('scroll',position,true);
+  dialog.showModal();
+  observer.observe(dialog);
+  show();
+  addEventListener("resize",position);
+  addEventListener("scroll",position,true);
 }
