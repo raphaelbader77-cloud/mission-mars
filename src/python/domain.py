@@ -28,20 +28,11 @@ class Mission:
         return SolutionValidator().assess(self, report)
 
 
-class Orientation(Mission):
-    async def attempt(self, touches):
-        # An actual row inspection and field selection precede the tour completion.
-        if not isinstance(touches, dict) or touches.get("row") != 1 or touches.get("column") != "role":
-            return {"status": "review", "message": "Select the first row, then click its role column header."}
-        return {"status": "pass", "message": self.data["reward"]}
-
-
 class Chapter:
     def __init__(self, definitions, reader):
         self.missions = {}
         for item in definitions:
-            mission_type = Orientation if item["kind"] == "Orientation" else Mission
-            self.missions[item["id"]] = mission_type(item, reader)
+            self.missions[item["id"]] = Mission(item, reader)
 
 
 class SolutionValidator:
@@ -86,16 +77,20 @@ class GameState:
     sound: bool = True
     motion: bool = True
     intro_seen: bool = False
+    tour_seen: bool = False
 
     def pack(self):
-        return {"format": "mission-mars", "version": 1, "roster": "ares-13-v1",
+        return {"format": "mission-mars", "version": 2, "roster": "ares-13-v1",
                 "state": {f.name: getattr(self, f.name) for f in fields(self)}}
 
     @classmethod
     def restore(cls, payload, total):
-        if not isinstance(payload, dict) or payload.get("format") != "mission-mars" or type(payload.get("version")) is not int or payload["version"] != 1 or payload.get("roster") != "ares-13-v1":
+        if not isinstance(payload, dict) or payload.get("format") != "mission-mars" or type(payload.get("version")) is not int or payload["version"] not in (1, 2) or payload.get("roster") != "ares-13-v1":
             raise ValueError("This file is not a supported Mission Mars save.")
         raw = payload.get("state")
+        legacy = payload["version"] == 1
+        if legacy and isinstance(raw, dict):
+            raw = dict(raw, tour_seen=raw.get("intro_seen", False))
         defaults = cls()
         if not isinstance(raw, dict) or set(raw) != {f.name for f in fields(cls)}:
             raise ValueError("The save is incomplete.")
@@ -103,6 +98,11 @@ class GameState:
             if type(raw[f.name]) is not type(getattr(defaults, f.name)):
                 raise ValueError("The save contains an invalid field.")
         state = cls(**raw)
+        if legacy:
+            if not (0 <= state.completed <= total+1 and 1 <= state.current <= min(total+1,state.completed+1)):
+                raise ValueError("Invalid legacy mission sequence.")
+            state.current = max(1,state.current-1)
+            state.completed = max(0,state.completed-1)
         if not (0 <= state.completed <= total and 1 <= state.current <= min(total, state.completed + 1)):
             raise ValueError("The save contains an invalid mission sequence.")
         if not state.started and (state.completed or state.intro_seen):

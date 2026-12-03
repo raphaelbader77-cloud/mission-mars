@@ -1,21 +1,6 @@
 [
   {
     "id": 1,
-    "title": "Welcome, Commander",
-    "kind": "Orientation",
-    "speaker": "nova",
-    "dialogue": "I am NOVA, your onboard computer. This roster is our first link to the people who will fly with you.",
-    "task": "Inspect one candidate and one attribute in the crew roster.",
-    "solution": null,
-    "hints": [],
-    "reward": "Roster link established.",
-    "guide": 1,
-    "scene": "launchpad",
-    "ordered": false,
-    "requiresDistinct": false
-  },
-  {
-    "id": 2,
     "title": "Access the Database",
     "kind": "Tutorial",
     "speaker": "morgan",
@@ -34,7 +19,7 @@
     "requiresDistinct": false
   },
   {
-    "id": 3,
+    "id": 2,
     "title": "Know Your Candidates",
     "kind": "Practice",
     "speaker": "nova",
@@ -53,7 +38,7 @@
     "requiresDistinct": false
   },
   {
-    "id": 4,
+    "id": 3,
     "title": "Available Specialists",
     "kind": "Tutorial",
     "speaker": "morgan",
@@ -72,7 +57,7 @@
     "requiresDistinct": true
   },
   {
-    "id": 5,
+    "id": 4,
     "title": "Finding an Engineer",
     "kind": "Tutorial",
     "speaker": "chen",
@@ -91,7 +76,7 @@
     "requiresDistinct": false
   },
   {
-    "id": 6,
+    "id": 5,
     "title": "Experienced Astronauts",
     "kind": "Tutorial",
     "speaker": "morgan",
@@ -110,7 +95,7 @@
     "requiresDistinct": false
   },
   {
-    "id": 7,
+    "id": 6,
     "title": "The Perfect Candidate",
     "kind": "Tutorial",
     "speaker": "chen",
@@ -129,7 +114,7 @@
     "requiresDistinct": false
   },
   {
-    "id": 8,
+    "id": 7,
     "title": "Scientific Expertise",
     "kind": "Tutorial",
     "speaker": "reyes",
@@ -148,7 +133,7 @@
     "requiresDistinct": false
   },
   {
-    "id": 9,
+    "id": 8,
     "title": "Medical Clearance",
     "kind": "Tutorial",
     "speaker": "nova",
@@ -167,7 +152,7 @@
     "requiresDistinct": false
   },
   {
-    "id": 10,
+    "id": 9,
     "title": "Assemble Your Crew",
     "kind": "Challenge",
     "speaker": "morgan",

@@ -52,7 +52,7 @@ Auf Linux lassen sich fehlende Systembibliotheken mit `npx playwright install --
 | Pfad | Inhalt |
 |---|---|
 | `src/python/game.py` | Spielaktionen, Freischaltungen, Crew-Auswahl und Zustandsansicht |
-| `src/python/domain.py` | Chapter, Mission, Orientation, Character, GameState, SolutionValidator |
+| `src/python/domain.py` | Chapter, Mission, Character, GameState, SolutionValidator |
 | `src/python/bridge.py` | Python-Einstieg für asynchrone SQL-Anfragen und Spielbefehle |
 | `src/js/runtime*.js` | Nachrichten zwischen Oberfläche und Worker, Start der WebAssembly-Laufzeiten |
 | `src/js/database.js`, `query-policy.js` | PostgreSQL-Schema, Lesezugriff, SQL-Analyse und Speicherung |
@@ -74,7 +74,7 @@ Ein Beispiel aus Mission 7 zeigt den Unterschied zwischen einer passenden Person
 
 1. Für eine zusätzliche Mission in Kapitel 1 in `content/missions.json` eine Definition mit einer fortlaufenden ID anlegen. `guide` verweist auf einen Eintrag in `content/guide.json`, `speaker` auf einen registrierten Charakter und `scene` auf eine Grafik in `public/art/`.
 2. Ziel, Dialog, Referenzabfrage, drei Hinweise und eine Erfolgsmeldung ergänzen. Bei reinen Leseaufgaben übernimmt `Mission` die bestehende Prüfung. `ordered` aktivieren, wenn die Reihenfolge ausdrücklich Teil der Aufgabe ist.
-3. Für neue Lernziele einen Guide-Eintrag, eine alternative Lösung und einen bewusst falschen Grenzfall ergänzen. Die Tests für die ursprünglichen zehn Aufgaben dokumentieren die bisherige Reihenfolge.
+3. Für neue Lernziele einen Guide-Eintrag, eine alternative Lösung und einen bewusst falschen Grenzfall ergänzen. Die Tests für die neun SQL-Aufgaben dokumentieren die bisherige Reihenfolge.
 4. Für ein weiteres Kapitel den Eintrag in `content/chapters.json` mit einem eigenen Missionssatz verknüpfen. Die Kapitelwahl in `src/js/panels.js`, den Worker in `src/js/runtime-worker.js` und die Kapitelzuordnung in `src/python/game.py` erweitern. Kapitel 1 hat heute einen gemeinsamen Missionssatz mit fortlaufenden IDs. Seine IDs, Freischaltungen und Crew-Zuordnung müssen für bestehende Spielstände stabil bleiben.
 5. Für Schreibmissionen eine eigene transaktionale Ausführungsstrategie hinzufügen. Wenn sich das Speicherformat ändert, die Versionsnummer erhöhen und den Import alter Spielstände mit einer Migration abdecken. In Python- und Browsertests Übergang zwischen Kapiteln, Wiederaufnahme und bestehende Kapitel-1-Spielstände prüfen. [Architektur und Erweiterung um Kapitel 2](docs/ARCHITEKTUR.md#erweiterung-um-kapitel-2)
 
@@ -103,3 +103,5 @@ Kapitel 2 bis 8 sind geplante Kapitel. Kapitel 1 unterstützt eine einzelne lese
 Die beiden WASM-Laufzeiten benötigen auf schwächeren Geräten Zeit und Speicher. [Tests](docs/TESTS.md) · [Prototyp und Messwerte](prototype/README.md)
 
 Eigene Grafiken und Klänge, Paketlizenzen und Quellen sind in [Assets und Bibliotheken](docs/ASSETS.md) dokumentiert.
+
+**Interface tour** im Missionsbildschirm startet NOVAs Rundgang erneut. Die letzte Station erklärt anhand der Flugliste Datenbank, Tabelle, Zeile, Spalte und SQL. Die erste gewertete Aufgabe ist eine eigene SELECT-Abfrage.

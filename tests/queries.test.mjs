@@ -51,17 +51,7 @@ test("Chapter 1 through the production Python–PostgreSQL bridge", async (t) =>
   try {
     await call("new");
     await call("intro");
-    await t.test(
-      "orientation validates an inspected row and attribute",
-      async () => {
-        assert.equal((await call("attempt", {})).answer.status, "review");
-        assert.equal(
-          (await call("attempt", { row: 1, column: "role" })).answer.status,
-          "pass",
-        );
-      },
-    );
-    for (const m of missions.slice(1)) {
+    for (const m of missions) {
       await t.test("M" + m.id + " " + m.title, async () => {
         await call("select", m.id);
         const tryQuery = async (sql) => (await call("attempt", sql)).answer;
@@ -71,9 +61,9 @@ test("Chapter 1 through the production Python–PostgreSQL bridge", async (t) =>
           ["UPDATE astronauts SET experience=0", "restricted"],
           ["SELECT id FROM astronauts", "review"],
           ["SELECT unknown_field FROM astronauts", "database"],
-          [incomplete[m.id - 2], "review"],
+          [incomplete[m.id - 1], "review"],
           [m.solution, "pass"],
-          [alternatives[m.id - 2], "pass"],
+          [alternatives[m.id - 1], "pass"],
           [
             " \n " +
               m.solution
@@ -90,7 +80,7 @@ test("Chapter 1 through the production Python–PostgreSQL bridge", async (t) =>
     await t.test(
       "a roster-specific shortcut fails the second dataset",
       async () => {
-        await call("select", 6);
+        await call("select", 5);
         const report = (
           await call(
             "attempt",
@@ -132,10 +122,10 @@ test("Chapter 1 through the production Python–PostgreSQL bridge", async (t) =>
         await db.save(exported);
         await call("reset");
         const restored = await call("import", await db.readSave());
-        assert.equal(restored.state.completed, 10);
+        assert.equal(restored.state.completed, 9);
         assert.equal(restored.state.crew[3].name, "James Wilson");
         assert.equal(restored.state.sound, false);
-        assert.equal(restored.state.current, 6);
+        assert.equal(restored.state.current, 5);
       },
     );
   } finally {

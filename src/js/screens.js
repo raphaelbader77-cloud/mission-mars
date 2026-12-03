@@ -1,3 +1,4 @@
+import { teachingCode } from "./learning.js";
 import { art, esc, icon, btn, num, table } from "./ui-kit.js";
 import guide from "../../content/guide.json";
 import missions from "../../content/missions.json";
@@ -59,22 +60,16 @@ function speech(key, name, role, text) {
 export function missionScreen(s, m) {
   const g = guide[m.guide - 1],
     p = s.characters[m.speaker];
-  return `<div class="breadcrumb">${btn("chapters", "Mission directory", "linkbutton")} <span>/</span> CHAPTER 01 · PROJECT ARES</div>
+  return `<div class="breadcrumb">${btn("chapters", "Mission directory", "linkbutton")} <span>/</span> CHAPTER 01 · PROJECT ARES ${btn("tour","Interface tour","linkbutton")}</div>
  <section class="mission-head framed"><div class="scene" style="background-image:url('${art(m.scene)}')"></div><div class="mission-heading"><span class="eyebrow">ASSIGNMENT ${num(m.id)} / ${num(s.total)} &nbsp; · &nbsp; ${m.kind.toUpperCase()}</span><h2>${esc(m.title)}</h2><div class="segments" aria-label="${s.completed} missions completed">${missions.map((x) => '<i class="' + (x.id <= s.completed ? "done" : x.id === m.id ? "active" : "") + '"></i>').join("")}</div></div></section>
- <div class="workarea"><section class="left-pane"><div class="panel">${speech(m.speaker, p.name, p.role, m.dialogue)}<div class="objective"><span class="eyebrow">MISSION OBJECTIVE</span><h3>${esc(m.task)}</h3></div></div>
- <details class="panel lesson" ${m.kind === "Tutorial" || m.kind === "Orientation" ? "open" : ""}><summary>${icon("book", 16)} NOVA’s field notes</summary><p>${esc(g.explanation)}</p>
- ${m.id > 1 ? '<div class="cap">GENERAL SYNTAX</div><pre>' + esc(g.syntax) + '</pre><div class="cap">FIELD EXAMPLE</div><pre>' + esc(g.example) + "</pre>" : ""}
+ <div class="workarea"><section class="left-pane"><div class="panel"><div class="objective"><span class="eyebrow">MISSION OBJECTIVE</span><h3>${esc(m.task)}</h3></div><details class="story"><summary>Transmission · ${esc(p.name)}</summary>${speech(m.speaker,p.name,p.role,m.dialogue)}</details></div>
+ <details class="panel lesson" ${m.kind === "Tutorial" || m.kind === "Orientation" ? "open" : ""}><summary>${icon("book", 16)} Learning · ${esc(g.name)}</summary><div class="focus-label">${g.focus.length ? "NEW SYNTAX · "+esc(g.focus.join("  ")) : "REVIEW · Combine your filters"}</div><p>${esc(g.explanation)}</p>
+ ${'<div class="cap">GENERAL SYNTAX</div><pre>' + teachingCode(g.syntax,g.focus) + '</pre><div class="cap">FIELD EXAMPLE</div><pre>' + teachingCode(g.example,g.focus) + "</pre>"}
  <a target="_blank" rel="noopener" href="${g.url}">Read on W3Schools ↗</a></details>
- ${m.id > 1 ? '<div class="panel hintbox"><span class="eyebrow">NOVA ASSISTANCE</span><div id="hint-log"></div>' + btn("hint", "Reveal hint 1 of 3", "secondary", 'id="hint-btn"') + "</div>" : ""}</section>
- <section class="right-pane">${m.id === 1 ? orientation() : `<section class="panel editorpanel"><div class="paneltitle"><span>${icon("terminal", 17)} SQL console</span><span class="micro">POSTGRESQL</span></div><div id="editor"></div><div class="editorbar">${btn("run", icon("play", 13) + "Run Query", "primary", 'id="run"')}${btn("reset-query", "Reset Query", "linkbutton")}${btn("clear", "Clear", "linkbutton")}<span class="micro key">CTRL / ⌘ ↵</span></div></section>`}
- <div id="result" aria-live="polite"></div><div class="panel explorer-short"><div><strong>Database Explorer</strong><small>astronauts &nbsp;·&nbsp; 6 fields</small></div>${btn("explore", "Inspect table", "secondary")}</div>
+ ${'<div class="panel hintbox"><span class="eyebrow">NOVA ASSISTANCE</span><div id="hint-log"></div>' + btn("hint", "Reveal hint 1 of 3", "secondary", 'id="hint-btn"') + "</div>"}</section>
+ <section class="right-pane"><section class="panel editorpanel"><div class="paneltitle"><span>${icon("terminal", 17)} SQL console</span><span class="micro">POSTGRESQL</span></div><div id="editor"></div><div class="editorbar">${btn("run", icon("play", 13) + "Run Query", "primary", 'id="run"')}${btn("reset-query", "Reset Query", "linkbutton")}${btn("clear", "Clear", "linkbutton")}<span class="micro key">CTRL / ⌘ ↵</span></div></section>
+ <div id="result" aria-live="polite"><div class="panel"><strong>Query results</strong><small> · Awaiting transmission</small></div></div><div class="panel explorer-short"><div><strong>Database Explorer</strong><small>astronauts &nbsp;·&nbsp; 6 fields</small></div>${btn("explore", "Inspect table", "secondary")}</div>
  </section></div>`;
-}
-function orientation() {
-  return `<div class="panel"><div class="paneltitle"><span>${icon("terminal", 16)} Roster orientation</span></div>
- <p id="tour-tip">Select Alex Chen’s row to inspect one astronaut record.</p>
- <div class="scrolltable"><table class="tour"><thead><tr><th>id</th><th>name</th><th>${btn("tour-col", "role", "cellbtn", 'id="tour-col" disabled')}</th></tr></thead>
- <tbody><tr id="tour-row"><td>1</td><td>${btn("tour-row", "Alex Chen", "cellbtn")}</td><td>Engineer</td></tr><tr><td>2</td><td>Sarah Miller</td><td>Engineer</td></tr><tr><td>3</td><td>James Wilson</td><td>Pilot</td></tr></tbody></table></div></div>`;
 }
 export function feedback(result, m) {
   const good = result.status === "pass";

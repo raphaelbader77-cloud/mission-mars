@@ -13,7 +13,6 @@ Die Anwendung besteht aus statischen Dateien. Der Browser lädt das Menü und in
 | `Game` | Erlaubte Zustandsübergänge und Spielregeln | Eine abgeschlossene Mission lässt sich wiederholen, eine gesperrte noch nicht starten. |
 | `Chapter` | Baut Missionsobjekte aus denselben JSON-Feldern auf und findet sie über die ID | Die neun SQL-Aufgaben verwenden dieselbe Bewertungslogik. |
 | `Mission` | Holt über eine übergebene Funktion Ist- und Soll-Ergebnisse ein; gibt die Prüfung an den Validator weiter | Mission 5 fordert Ingenieure an. |
-| `Orientation(Mission)` | Überschreibt die Methode `attempt` für einen anderen Aufgabentyp | Die Einführung prüft die Inspektion einer Zeile und einer Spalte. |
 | `Character` | Hält Identität, Anzeigename und Rolle einer Person zusammen | Alex Chens Schlüssel verbindet Dialogporträt und Crew-Sprite. |
 | `SolutionValidator` | Vergleicht strukturierte Ergebnisse und erzeugt Lernfeedback | Vertauschte Zeilen dürfen richtig sein, fehlende Dubletten können falsch sein. |
 | `GameState` | Speichert typisierte Daten und prüft das versionierte Austauschformat | Ein negativer Missionsstand oder ein unbekannter Pilot wird zurückgewiesen. |
@@ -21,7 +20,6 @@ Die Anwendung besteht aus statischen Dateien. Der Browser lädt das Menü und in
 
 **Komposition.** Ein Game besitzt ein Chapter und einen GameState. Ein Chapter enthält mehrere Mission-Instanzen, die unterschiedliche Aufgaben, Texte und Referenzabfragen tragen. Character-Objekte werden in mehreren Dialogen und am Kapitelende wiederverwendet.
 
-**Polymorphie.** Game ruft für jede Aufgabe dieselbe Methode `attempt` auf. Abhängig vom konkreten Objekt prüft sie eine Tabelleninteraktion oder eine SQL-Abfrage. Tutorial-, Practice- und Challenge-Missionen unterscheiden sich in Inhalt und Hilfen. Dafür genügt ein Datenfeld. Eine Unterklasse wird dort eingesetzt, wo sich das Verhalten tatsächlich ändert.
 
 ## Weg einer Abfrage
 
@@ -58,3 +56,5 @@ Eine Schreibmission benötigt eine eigene Ausführungsstrategie. Sie führt die 
 
 Die erste Person zeigt eine gültige, aber unvollständige Abfrage in Mission 7. Die zweite Person zeigt Ines Costas Datensatz im Explorer und ergänzt die fehlende Bedingung. Danach lässt sich am Python-Code zeigen, wie dasselbe Missionsobjekt erneut bewertet wird und erst beim Erfolg den Spielstand verändert. Zum Schluss das Crew-Manifest zeigen, als JSON exportieren und den Fortschritt aus dem Export wiederherstellen.
 
+
+Die Orientierung ist eine unabhängige UI-Tour in `src/js/tour.js`. Schritte verbinden jeweils ein Bedienelement mit einer Erklärung. Das Python-Modell erzeugt ausschliesslich SQL-Missionen.

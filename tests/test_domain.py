@@ -14,13 +14,26 @@ MISSIONS = json.loads((ROOT / "content/missions.json").read_text())
 
 class DomainTests(unittest.IsolatedAsyncioTestCase):
     def test_save_contract(self):
-        state = GameState(started=True, completed=10, current=4, pilot="wilson", intro_seen=True)
-        self.assertEqual(GameState.restore(state.pack(), 10), state)
+        state = GameState(started=True, completed=9, current=4, pilot="wilson", intro_seen=True)
+        self.assertEqual(GameState.restore(state.pack(), 9), state)
         for changes in [{"completed": 11}, {"current": False}, {"pilot":"chen"}, {"started":False}, {"intro_seen":False}]:
             changed = state.pack()
             changed["state"].update(changes)
             with self.subTest(changes=changes), self.assertRaises(ValueError):
-                GameState.restore(changed,10)
+                GameState.restore(changed,9)
+
+    def test_migrate_legacy_saves(self):
+        for completed in range(11):
+            current = min(completed + 1, 10)
+            state = GameState(started=True, completed=completed,current=current,
+                              intro_seen=True,pilot="wilson" if completed == 10 else "")
+            payload = state.pack()
+            payload["version"] = 1
+            del payload["state"]["tour_seen"]
+            new = GameState.restore(payload,9)
+            self.assertEqual((new.completed,new.current,new.pilot),
+                             (max(0,completed-1),max(1,current-1),state.pilot))
+            self.assertEqual(GameState.restore(new.pack(),9),new)
 
     async def test_locked_missions_and_invalid_import(self):
         game = Game(MISSIONS,None)
@@ -52,7 +65,7 @@ class DomainTests(unittest.IsolatedAsyncioTestCase):
 
     def test_content_references(self):
         guide = json.loads((ROOT / "content/guide.json").read_text())
-        self.assertEqual([m["id"] for m in MISSIONS],list(range(1,11)))
+        self.assertEqual([m["id"] for m in MISSIONS],list(range(1,10)))
         for m in MISSIONS:
             self.assertTrue((ROOT / "public/art" / (m["scene"]+".png")).is_file())
             self.assertTrue((ROOT / "public/art" / (m["speaker"]+".png")).is_file())

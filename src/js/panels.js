@@ -1,3 +1,4 @@
+import { teachingCode } from "./learning.js";
 import { $, esc, icon, btn, num, table } from "./ui-kit.js";
 import { guide, missions, chapters } from "./screens.js";
 const dialog = () => $("dialog");
@@ -24,7 +25,7 @@ export function guidePanel(s) {
       found
         .map(
           (g) =>
-            `<details class="guide-entry" ${found.length === 1 ? "open" : ""}><summary><span>${esc(g.name)}</span><small>${s.completed >= g.id ? "LEARNED" : "FIELD NOTE"}</small></summary><p>${esc(g.explanation)}</p><div class="cap">SYNTAX</div><pre>${esc(g.syntax)}</pre><div class="cap">EXAMPLE</div><pre>${esc(g.example)}</pre><p><b>Common mistake.</b> ${esc(g.mistake)}</p><a href="${g.url}" target="_blank" rel="noopener">W3Schools reference ↗</a></details>`,
+            `<details class="guide-entry" ${found.length === 1 ? "open" : ""}><summary><span>${esc(g.name)}</span><small>${s.started && s.completed >= g.id-1 ? "LEARNED" : "FIELD NOTE"}</small></summary><p>${esc(g.explanation)}</p><div class="cap">SYNTAX</div><pre>${teachingCode(g.syntax,g.focus)}</pre><div class="cap">EXAMPLE</div><pre>${teachingCode(g.example,g.focus)}</pre><p><b>Common mistake.</b> ${esc(g.mistake)}</p><a href="${g.url}" target="_blank" rel="noopener">W3Schools reference ↗</a></details>`,
         )
         .join("") || "<p>No entries match this search.</p>";
   }

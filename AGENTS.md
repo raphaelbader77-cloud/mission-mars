@@ -17,3 +17,9 @@ Mission Mars ist ein statisches SQL-Lernspiel für den Browser. Kapitel 1 umfass
 - Assets relativ zum Eintrag auflösen. Der Produktionsbuild muss unter `/mission-mars/` laufen. Playwright prüft diesen Unterpfad und beobachtet Browserfehler sowie fehlgeschlagene Anfragen.
 - Abhängigkeiten, Schriften und WebAssembly-Dateien lokal ausliefern. Der Betrieb erfolgt über GitHub Pages ohne eigenes Backend, Tracking oder kostenpflichtige Dienste.
 - `dist/`, `public/vendor/`, `node_modules/` und Testausgaben sind generiert. Änderungen an Quellen vornehmen und den Build daraus erzeugen. Den Veröffentlichungsworkflow unter `.github/workflows/pages.yml` pflegen.
+
+## Lernprinzipien
+
+Reguläre Missionen verlangen eine selbst geschriebene SQL-Abfrage. Neue Befehle und Operatoren werden pro Thema in `content/guide.json` über `focus` gekennzeichnet. Der Editor behält sein normales Syntax-Highlighting. Reine Wiederholungen erhalten eine leere Fokusliste. Neue Bedienelemente werden erst bei ihrer ersten Verwendung erklärt. Spotlight-Touren sind kurz, überspringbar und erneut aufrufbar. Jede Mission führt nur so viel neue Syntax ein, wie ihr Lernziel erfordert.
+
+Die Einführung vergibt keinen Missionsfortschritt. Beim Lesen von Spielständen der Version 1 zieht Python die ehemalige Orientierung einmalig von Position und Abschlusszahl ab (Mindestposition 1). Die Speicheradresse und der Personalbestand bleiben gleich. Neue Exporte verwenden Version 2.

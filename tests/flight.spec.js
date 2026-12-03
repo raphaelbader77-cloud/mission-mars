@@ -62,15 +62,23 @@ test("entire flight log survives export, reset, import and reload", async ({
     expect.arrayContaining([622, 466]),
   );
   await button("Open crew roster").click();
-  await button("Alex Chen").click();
-  await button("role").click();
-  await button("Next mission").click();
-  for (const m of missions.slice(1)) {
+  await button("Next").click();
+  await button("Back").click();
+  await page.screenshot({path:info.outputPath("nova-tour.png")});
+  for(let i=1;i<8;i++) await button("Next").click();
+  await expect(page.getByRole("dialog")).toContainText("Alex Chen");
+  await button("Start writing").click();
+  await button("Interface tour").click();
+  await button("Skip tour").click();
+  for (const m of missions) {
+    await expect(page.locator(".focus-label")).toContainText(m.id===9?"REVIEW":"NEW SYNTAX");
+    if(m.id<9) expect(await page.locator(".lesson mark").count()).toBeGreaterThan(0);
+    if(m.id===4) await page.screenshot({path:info.outputPath("where-console.png")});
     await expect(
       page.getByRole("heading", { name: m.title, exact: true }),
     ).toBeVisible();
     const editor = page.getByRole("textbox", { name: "SQL query" });
-    if (m.id === 2) {
+    if (m.id === 1) {
       await button("Inspect table").click();
       await expect(
         page.getByRole("heading", { name: "Database Explorer" }),
@@ -87,7 +95,7 @@ test("entire flight log survives export, reset, import and reload", async ({
     }
     await editor.fill(m.solution);
     await editor.press("Control+Enter");
-    await button(m.id === 10 ? "View flight crew" : "Next mission").click();
+    await button(m.id === 9 ? "View flight crew" : "Next mission").click();
   }
   await expect(
     page.getByRole("heading", { name: "Your crew is ready." }),
@@ -127,7 +135,7 @@ test("entire flight log survives export, reset, import and reload", async ({
   await button("Close dialog").click();
   await button("Replay missions").click();
   await page
-    .getByRole("button", { name: /02 Access the Database REPLAY/ })
+    .getByRole("button", { name: /01 Access the Database REPLAY/ })
     .click();
   await expect(
     page.getByRole("heading", { name: "Access the Database" }),

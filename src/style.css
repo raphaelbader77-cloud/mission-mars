@@ -1227,3 +1227,9 @@ dialog::backdrop {
 
 .modal-notice { color:var(--mint); margin:12px 0 0 }
 .modal-notice:empty { display:none }
+
+.spotlight-ring{position:fixed;z-index:50;pointer-events:none;border:2px solid var(--orange);box-shadow:0 0 0 120vmax #020812a8}
+dialog.nova-tour{position:fixed;inset:auto 12px auto auto;margin:0;width:min(400px,calc(100vw - 24px));max-height:48dvh;overflow:auto;padding:18px;border:2px solid var(--orange)}
+.nova-tour::backdrop{background:transparent}.nova-tour h3{margin:5px 0}.nova-tour p{margin-bottom:8px}.tour-head{display:flex;align-items:center;gap:10px;font:13px var(--mono);color:var(--mint)}.tour-head img{width:38px}
+.lesson mark,.guide-entry mark,.hintbox mark{background:#473124;color:#ffd09d;font-weight:bold;text-decoration:underline;text-underline-offset:3px}
+.focus-label{color:var(--orange);font:13px var(--mono);margin:12px 0}.breadcrumb [data-act=tour]{margin-left:auto}.objective:first-child{border:0;margin:0;padding:0}.story{margin-top:14px}.story summary{color:var(--muted);cursor:pointer}.story[open] summary{margin-bottom:10px}
