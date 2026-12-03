@@ -23,11 +23,12 @@ class Game:
     async def command(self, action, value=None):
         s = self.state
         if action in ("new","reset"):
-            self.state = GameState(started=action == "new", sound=s.sound, motion=s.motion)
+            self.state = GameState(started=action == "new", sound=s.sound, motion=s.motion, tour_seen=s.tour_seen)
         elif action == "intro":
             if not s.started:
                 raise ValueError("Start a game first.")
             s.intro_seen = True
+            s.tour_seen = True
         elif action == "select":
             if type(value) != int or not s.started or not 1 <= value <= min(self.total, s.completed + 1):
                 raise ValueError("Complete the preceding assignment to open this mission.")

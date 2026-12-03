@@ -6,16 +6,22 @@
     "syntax": "table → row → column",
     "example": "SELECT name FROM astronauts;",
     "mistake": "A row is one candidate. A column such as role describes every candidate.",
-    "url": "https://www.w3schools.com/sql/sql_intro.asp"
+    "url": "https://www.w3schools.com/sql/sql_intro.asp",
+    "focus": []
   },
   {
     "id": 2,
     "name": "SELECT · FROM",
     "explanation": "SELECT chooses what to display. FROM tells PostgreSQL which table to read. An asterisk means every column.",
     "syntax": "SELECT * FROM table_name;",
-    "example": "SELECT * FROM astronauts WHERE id = 1;",
+    "example": "SELECT name FROM astronauts;",
     "mistake": "Spell the table name exactly. An asterisk belongs after SELECT.",
-    "url": "https://www.w3schools.com/sql/sql_select.asp"
+    "url": "https://www.w3schools.com/sql/sql_select.asp",
+    "focus": [
+      "SELECT",
+      "*",
+      "FROM"
+    ]
   },
   {
     "id": 3,
@@ -24,7 +30,10 @@
     "syntax": "SELECT column_a, column_b FROM table_name;",
     "example": "SELECT id, experience FROM astronauts;",
     "mistake": "A comma goes between columns. A trailing comma before FROM is unnecessary.",
-    "url": "https://www.w3schools.com/sql/sql_select.asp"
+    "url": "https://www.w3schools.com/sql/sql_select.asp",
+    "focus": [
+      ","
+    ]
   },
   {
     "id": 4,
@@ -33,7 +42,10 @@
     "syntax": "SELECT DISTINCT column_name FROM table_name;",
     "example": "SELECT DISTINCT medical_status FROM astronauts;",
     "mistake": "DISTINCT applies to the entire selected row. Choose only the columns you want to deduplicate.",
-    "url": "https://www.w3schools.com/sql/sql_distinct.asp"
+    "url": "https://www.w3schools.com/sql/sql_distinct.asp",
+    "focus": [
+      "DISTINCT"
+    ]
   },
   {
     "id": 5,
@@ -42,7 +54,10 @@
     "syntax": "SELECT * FROM table_name WHERE column_name = 'value';",
     "example": "SELECT * FROM astronauts WHERE role = 'Pilot';",
     "mistake": "Use 'Pilot' for text. Double quotes identify a column or table in PostgreSQL.",
-    "url": "https://www.w3schools.com/sql/sql_where.asp"
+    "url": "https://www.w3schools.com/sql/sql_where.asp",
+    "focus": [
+      "WHERE"
+    ]
   },
   {
     "id": 6,
@@ -51,7 +66,16 @@
     "syntax": "SELECT * FROM table_name WHERE number_column >= number;",
     "example": "SELECT name FROM astronauts WHERE experience < 5;",
     "mistake": "At least includes the number itself. A strict > would drop candidates at the boundary.",
-    "url": "https://www.w3schools.com/sql/sql_operators.asp"
+    "url": "https://www.w3schools.com/sql/sql_operators.asp",
+    "focus": [
+      ">=",
+      "<=",
+      ">",
+      "<",
+      "=",
+      "<>",
+      "!="
+    ]
   },
   {
     "id": 7,
@@ -60,7 +84,10 @@
     "syntax": "SELECT * FROM table_name WHERE condition_a AND condition_b;",
     "example": "SELECT * FROM astronauts WHERE role = 'Pilot' AND available = TRUE;",
     "mistake": "Every condition needs its own comparison or Boolean expression.",
-    "url": "https://www.w3schools.com/sql/sql_and.asp"
+    "url": "https://www.w3schools.com/sql/sql_and.asp",
+    "focus": [
+      "AND"
+    ]
   },
   {
     "id": 8,
@@ -69,7 +96,10 @@
     "syntax": "SELECT * FROM table_name WHERE condition_a OR condition_b;",
     "example": "SELECT name FROM astronauts WHERE role = 'Pilot' OR role = 'Engineer';",
     "mistake": "Writing role = 'Pilot' OR 'Doctor' leaves the second condition incomplete.",
-    "url": "https://www.w3schools.com/sql/sql_or.asp"
+    "url": "https://www.w3schools.com/sql/sql_or.asp",
+    "focus": [
+      "OR"
+    ]
   },
   {
     "id": 9,
@@ -78,7 +108,10 @@
     "syntax": "SELECT * FROM table_name WHERE NOT (condition);",
     "example": "SELECT name FROM astronauts WHERE NOT (available = TRUE);",
     "mistake": "NOT around a whole pair of conditions reverses the pair. Use parentheses to show your intention.",
-    "url": "https://www.w3schools.com/sql/sql_not.asp"
+    "url": "https://www.w3schools.com/sql/sql_not.asp",
+    "focus": [
+      "NOT"
+    ]
   },
   {
     "id": 10,
@@ -87,6 +120,7 @@
     "syntax": "SELECT a, b FROM table_name WHERE (test_a OR test_b) AND test_c;",
     "example": "SELECT name FROM astronauts WHERE (role = 'Pilot' OR role = 'Doctor') AND available;",
     "mistake": "Check the requested columns, availability, clearance and the experience boundary separately.",
-    "url": "https://www.w3schools.com/sql/sql_operators.asp"
+    "url": "https://www.w3schools.com/sql/sql_operators.asp",
+    "focus": []
   }
 ]

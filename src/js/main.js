@@ -1,3 +1,6 @@
+import { startTour } from "./tour.js";
+import { teachingCode } from "./learning.js";
+import guideEntries from "../../content/guide.json";
 import "../style.css";
 import { $, esc, icon, btn, tone, notify } from "./ui-kit.js";
 import {
@@ -32,7 +35,6 @@ let screen = "menu",
   introStep = 0,
   editor = null,
   hints = 0,
-  touches = {},
   output = null,
   busy = false;
 let databaseCache, bootError, pendingImport;
@@ -72,7 +74,7 @@ function paint() {
   toolbar();
   window.scrollTo(0, 0);
   if (screen === "mission") {
-    if (state.current > 1) {
+    {
       const m = mission();
       const target = $("editor");
       import("./editor.js")
@@ -96,7 +98,6 @@ function enter(next) {
   screen = next;
   output = null;
   hints = 0;
-  touches = {};
   paint();
 }
 function renderResult() {
@@ -119,7 +120,7 @@ function renderHints() {
         "<div><small>" +
         ["1 · CONCEPT", "2 · SYNTAX", "3 · SOLUTION"][i] +
         "</small>" +
-        (i === 2 ? "<pre>" + esc(h) + "</pre>" : "<p>" + esc(h) + "</p>") +
+        (i === 2 ? "<pre>" + teachingCode(h,guideEntries[mission().guide-1].focus) + "</pre>" : "<p>" + esc(h) + "</p>") +
         "</div>",
     )
     .join("");
@@ -216,23 +217,13 @@ async function handler(action, el) {
         break;
       }
     case "brief-skip":
+      const firstTour = !state.tour_seen;
       await send("intro");
       enter("mission");
+      if(firstTour) startTour();
       break;
-    case "tour-row":
-      touches.row = 1;
-      $("tour-row").classList.add("selected");
-      $("tour-col").disabled = false;
-      $("tour-tip").textContent =
-        "This row contains Alex’s record. Now select the role column header to inspect one attribute across candidates.";
-      break;
-    case "tour-col":
-      touches.column = "role";
-      $("tour-col").classList.add("selected");
-      $("tour-tip").textContent =
-        "The role column stores one attribute for every astronaut. Alex’s role is Engineer.";
-      await attempt(touches);
-      break;
+    case "tour":
+      startTour();break;
     case "explore":
       databaseCache ??= await send("inspect");
       explorer(databaseCache);
@@ -339,7 +330,7 @@ async function dispatch(action, el) {
   if (busy) return;
   busy = true;
   try {
-    if (!["run", "sound", "tour-col"].includes(action))
+    if (!["run", "sound"].includes(action))
       tone("click", state.sound);
     await handler(action, el);
   } catch (e) {
