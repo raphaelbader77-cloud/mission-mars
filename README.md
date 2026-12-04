@@ -14,7 +14,7 @@ Zum lokalen Spielen zuerst `npm ci` und `npm run build` im Projektordner ausfüh
 
 Nach der letzten Übertragung von Kapitel 1 öffnet **Enter Chapter 2** die Werft. Eine bereits gespeicherte Crew kann direkt weiterfliegen. Die ersten fünf Missionen erkunden Lager und Inventar. Auf die letzte Lieferung folgen Bestandskorrektur und Ausschuss. In den Missionen 9–11 entstehen Batterie, Platinen, Rahmen und drei Bordsysteme. Mission 12 übergibt das geprüfte Schiff an die Startkontrolle.
 
-Das Recipe Book zeigt Zutaten und Fehlmengen. Mit SQL stellst du Zutaten in die Tabelle `crafting`. Eine vollständige Rezeptmenge löst die Herstellung aus. **Restore mission checkpoint** stellt den Zustand am Missionsanfang wieder her. **Restart Chapter 2** bringt die ausgewählte Crew mit frischen Vorräten zurück in die Werft.
+**Inventory** öffnet den aktuellen Lagerbestand. Unter **Crafting Recipes** stehen die freigegebenen Rezepte mit Mengen und Fehlbeständen. Mit SQL stellst du Zutaten in die Tabelle `crafting`. Eine vollständige Rezeptmenge löst die Herstellung aus. **Restore mission checkpoint** stellt den Zustand am Missionsanfang wieder her. **Restart Chapter 2** bringt die ausgewählte Crew mit frischen Vorräten zurück in die Werft.
 
 Ein erfolgreicher Pull-Request-Build bietet das Archiv **mission-mars-playable-preview** beim Actions-Lauf zum Download an. Entpacken und `python3 play.py` ausführen. Für einen Probelauf ab der Werft lässt sich im Vorschaufenster unter **Settings → Import Save** die mitgelieferte Datei `crew-ready.json` öffnen.
 
@@ -25,8 +25,8 @@ Ein erfolgreicher Pull-Request-Build bietet das Archiv **mission-mars-playable-p
 | SQL ausführen | **Run Query** oder **Ctrl+Enter** bzw. **⌘+Enter** |
 | Leeren oder neu beginnen | **Clear** leert den Editor. **Reset Query** setzt zusätzlich Hinweise und Rückmeldung der Aufgabe zurück. |
 | Filmszenen | **Next** und **Back** blättern durch die Einleitung. **Settings** bietet Wiederholungen der Einleitung, der Tour und bereits gesehener Übertragungen. Die Musiklautstärke ist separat regelbar. |
-| Hinweise | Nacheinander Konzept, Syntax und vollständige Beispielantwort einblenden |
-| Tabelle untersuchen | **Inspect table** zeigt Schema, Schlüssel, Feldtypen und alle 13 Datensätze |
+| Hinweise | NOVA gibt drei freiwillige Hinweise zum aktuellen Auftragsschritt. In Kapitel 1 lässt sich danach eine Musterlösung öffnen. |
+| Tabelle untersuchen | **Tables Overview** öffnet in beiden Kapiteln die freigeschalteten Tabellen. Eine Tabelle aufklappen für die Datensätze, **Column information** für Feldtypen und Schlüssel. |
 | Themen nachschlagen | **SQL Guide** durchsucht Erklärungen, Beispiele und typische Fehler |
 | Aufgabe wiederholen | **Chapter Selection** bzw. **Mission directory**, danach eine abgeschlossene Aufgabe auswählen |
 | Besatzung | Nach Mission 9 sind alle vier Rollen besetzt. Der Pilot lässt sich im Abschlussbildschirm wechseln. |
@@ -113,4 +113,4 @@ Die beiden WASM-Laufzeiten benötigen auf schwächeren Geräten Zeit und Speiche
 
 Eigene Grafiken und Klänge, Paketlizenzen und Quellen sind in [Assets und Bibliotheken](docs/ASSETS.md) dokumentiert.
 
-**Interface tour** im Missionsbildschirm startet NOVAs Rundgang erneut. Am Database Explorer erklärt NOVA Zeilen und Spalten anhand echter Beispieldaten. Die erste gewertete Aufgabe ist eine eigene SELECT-Abfrage.
+**Interface tour** im Missionsbildschirm startet NOVAs Rundgang erneut. In der Tabellenübersicht erklärt NOVA Zeilen und Spalten anhand echter Beispieldaten. Die erste gewertete Aufgabe ist eine eigene SELECT-Abfrage.

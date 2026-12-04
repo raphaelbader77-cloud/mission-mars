@@ -1263,3 +1263,15 @@ dialog.nova-tour{position:fixed;inset:auto 12px auto auto;margin:0;width:min(400
 #editor .cm-focused .cm-selectionBackground { background-color: #35546b }
 @keyframes archive-in { from {opacity:.4} to {opacity:1} }
 @media(prefers-reduced-motion:reduce){.film-image img{animation:none}}
+
+.sql-keyword { color:#ffbd88 }
+.sql-string { color:#a3e4bc }
+.example-result { margin-top:8px; color:#c6d8e3 }
+.hintbox #worked-example details { margin-top:12px }
+.hintbox #worked-example summary,.field-reference summary { cursor:pointer }
+.field-reference { margin-top:12px }
+.inventory-nav [aria-pressed="true"] { border-color:var(--mint); color:var(--mint) }
+.inventory-nav { flex-wrap:wrap }
+.breadcrumb [data-act=inventory] { margin-left:auto }
+@media(max-width:600px){.breadcrumb { flex-wrap:wrap }}
+.briefing-panel code,.lesson p code,.hintbox p code,.guide-entry p code { font-family:var(--mono); font-size:.92em; color:#c6e3dc }

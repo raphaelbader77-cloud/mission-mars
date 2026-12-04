@@ -17,8 +17,10 @@ class Inventory:
 
 
 class RecipeBook:
-    def __init__(self, data, mission):
-        self.recipes = {name: ingredients for name, level, ingredients in data["recipes"] if level <= mission}
+    def __init__(self, rows):
+        self.recipes = {}
+        for row in rows:
+            self.recipes.setdefault(row["product"], {})[row["material"]] = row["quantity"]
 
     def match(self, tray, stock):
         staged = Counter()
@@ -89,7 +91,7 @@ class EngineeringChapter:
                 else:
                     result["message"] += " Check the requested table, columns and filter, including its boundaries."
         elif name == "crafting" and m in (9, 10, 11):
-            book = RecipeBook(self.data, m)
+            book = RecipeBook(after["recipes"])
             product, result["message"] = book.match(after["crafting"], Inventory.stock(after["inventory"]))
             result["changed"] = True
             if product:
@@ -125,7 +127,7 @@ class EngineeringChapter:
             if set(s["inspected"]) == {"inventory", "recipes"}:
                 advance()
             else:
-                result["message"] += " Inspect inventory and consult the Recipe Book to confirm the manifest."
+                result["message"] += " Check Stock on hand and Crafting Recipes in Inventory to confirm the manifest."
         return result
 
 

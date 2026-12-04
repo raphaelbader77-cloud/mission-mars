@@ -66,10 +66,26 @@ export class Database {
       [JSON.stringify(payload)],
     );
   }
+  async describe(schemaName) {
+    // The same catalogue describes both workspaces, including empty tables.
+    const result = await this.pg.query(`SELECT c.table_name, c.column_name AS name, c.data_type AS type,
+      EXISTS (SELECT 1 FROM pg_catalog.pg_index i
+        WHERE i.indrelid=t.oid AND i.indisprimary AND a.attnum=ANY(i.indkey)) AS primary,
+      (SELECT ft.relname || '.' || fa.attname FROM pg_catalog.pg_constraint fk
+        JOIN pg_catalog.pg_class ft ON ft.oid=fk.confrelid
+        JOIN pg_catalog.pg_attribute fa ON fa.attrelid=ft.oid AND fa.attnum=fk.confkey[1]
+        WHERE fk.conrelid=t.oid AND fk.contype='f' AND fk.conkey[1]=a.attnum LIMIT 1) AS foreign
+      FROM information_schema.columns c
+      JOIN pg_catalog.pg_namespace n ON n.nspname=c.table_schema
+      JOIN pg_catalog.pg_class t ON t.relnamespace=n.oid AND t.relname=c.table_name
+      JOIN pg_catalog.pg_attribute a ON a.attrelid=t.oid AND a.attname=c.column_name
+      WHERE c.table_schema=$1 ORDER BY c.table_name,c.ordinal_position`, [schemaName]);
+    const tables = {};
+    for (const {table_name,...column} of result.rows) (tables[table_name] ??= []).push(column);
+    return tables;
+  }
   async inspect() {
-    const schema = await this.pg
-      .query(`SELECT column_name AS name, data_type AS type
-      FROM information_schema.columns WHERE table_schema='flight' AND table_name='astronauts' ORDER BY ordinal_position`);
+    const schema = await this.describe("flight");
     const data = await this.pg.query(
       "SELECT * FROM flight.astronauts ORDER BY id",
       [],
@@ -77,11 +93,7 @@ export class Database {
     );
     return {
       table: "astronauts",
-      columns: schema.rows.map((c) => ({
-        ...c,
-        primary: c.name === "id",
-        foreign: null,
-      })),
+      columns: schema.astronauts,
       rows: data.rows,
     };
   }
@@ -117,7 +129,7 @@ export class Database {
     } catch (error) {
       const help = {
         42703:
-          "Check the column names in Database Explorer. Put text values in single quotes.",
+          "Check the column names in Tables Overview. Put text values in single quotes.",
         42883:
           "Compare fields of compatible types. Experience is a number and role is text.",
         "22P02":

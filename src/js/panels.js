@@ -1,11 +1,12 @@
 import { milestones } from "./cinematic.js";
-import { teachingCode } from "./learning.js";
+import { lessonBody, learningText } from "./learning.js";
 import { $, esc, icon, btn, num, table } from "./ui-kit.js";
 import { guide, missions, chapters } from "./screens.js";
 const dialog = () => $("dialog");
 export function modal(title, body) {
   const d = dialog();
-  d.innerHTML = `<div class="modalhead"><h2>${esc(title)}</h2>${btn("close", icon("close", 16), "tiny", 'aria-label="Close dialog"')}</div><div class="modalbody">${body}<p class="modal-notice" id="modal-notice" role="status"></p></div>`;
+  d.setAttribute("aria-labelledby","dialog-title");
+  d.innerHTML = `<div class="modalhead"><h2 id="dialog-title">${esc(title)}</h2>${btn("close", icon("close", 16), "tiny", 'aria-label="Close dialog"')}</div><div class="modalbody">${body}<p class="modal-notice" id="modal-notice" role="status"></p></div>`;
   if (!d.open) d.showModal();
 }
 export const closeModal = () => {
@@ -26,7 +27,7 @@ export function guidePanel(s) {
       found
         .map(
           (g) =>
-            `<details class="guide-entry" ${found.length === 1 ? "open" : ""}><summary><span>${esc(g.name)}</span><small>${s.started && s.completed >= g.id-1 ? "LEARNED" : "FIELD NOTE"}</small></summary><p>${esc(g.explanation)}</p><div class="cap">SYNTAX</div><pre>${teachingCode(g.syntax,g.focus)}</pre><div class="cap">EXAMPLE</div><pre>${teachingCode(g.example,g.focus)}</pre><p><b>Common mistake.</b> ${esc(g.mistake)}</p><a href="${g.url}" target="_blank" rel="noopener">W3Schools reference ↗</a></details>`,
+            `<details class="guide-entry" ${found.length === 1 ? "open" : ""}><summary><span>${esc(g.name)}</span><small>${s.started && s.completed >= g.id-1 ? "LEARNED" : "FIELD NOTE"}</small></summary>${lessonBody(g)}<p><b>Common mistake.</b> ${learningText(g.mistake)}</p><a href="${g.url}" target="_blank" rel="noopener">W3Schools reference ↗</a></details>`,
         )
         .join("") || "<p>No entries match this search.</p>";
   }
@@ -59,18 +60,14 @@ export function settings(s) {
  <div class="buttons">${btn("export", "Export Save", "secondary", s.started ? "" : "disabled")}${btn("import", "Import Save", "secondary")}<input hidden type="file" id="file" accept=".json,application/json"></div><hr>${btn("reset", "Reset Progress", "danger", s.started ? "" : "disabled")}`,
   );
 }
-export function explorer(schema) {
-  modal(
-    "Database Explorer",
-    `<span class="eyebrow">FLIGHT DATABASE / READ ONLY</span><h3>astronauts</h3><p>${schema.rows.length} records · ${schema.columns.length} columns · Primary key <code>id</code> · No foreign keys</p>
- ${table(
-   ["Column", "PostgreSQL type", "Key"],
-   schema.columns.map((c) => [c.name, c.type, c.primary ? "Primary key" : "—"]),
- )}<h3>Table contents</h3>${table(
-   schema.columns.map((c) => c.name),
-   schema.rows,
- )}`,
-  );
+export function tablesOverview(tables) {
+  modal("Tables Overview", tables.map(t => {
+    const labels=t.columns.map(c=>c.name);
+    const rows=t.rows.map(row=>Array.isArray(row) ? row : labels.map(name=>row[name]));
+    return `<details class="guide-entry table-entry"><summary><span>${esc(t.table)}</span><small>${rows.length} rows</small></summary>
+      ${table(labels,rows)}<details class="field-reference"><summary>Column information</summary>
+      ${table(["Column","Type","Key"],t.columns.map(c=>[c.name,c.type,c.foreign?"References "+c.foreign:c.primary?"Primary key":"—"]))}</details></details>`;
+  }).join(""));
 }
 export function credits() {
   modal(

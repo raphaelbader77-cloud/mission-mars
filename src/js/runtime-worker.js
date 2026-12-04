@@ -75,6 +75,7 @@ function present(flight) {
 }
 async function execute(action, value) {
   if (action === "inspect") return { answer: await database.inspect() };
+  if (action === "engineering-fields" && engineering.state) return {answer: await database.describe("engineering")};
   const prior = await call("status");
   if (action === "export") return { answer: combined(prior.save, engineering) };
   if (action.startsWith("eng-")) {
@@ -103,7 +104,7 @@ async function execute(action, value) {
       if (error.code === "23503")
         message =
           "That material is not in inventory. Check its name and capitalisation.";
-      return present({ ...prior, answer: { error: true, message } });
+      return present({ ...prior, answer: { error: true, accepted: false, message } });
     }
   }
   const next = engineering.fork();

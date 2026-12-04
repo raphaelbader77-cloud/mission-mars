@@ -92,8 +92,50 @@ test("a veteran crew builds the full spacecraft in the browser", async ({
         exact: true,
       }),
     ).toBeVisible();
+    if (m === 1) {
+      const editor = page.getByLabel("SQL query");
+      await editor.fill("SELECT material");
+      await button("Reveal hint 1 of 3").click();
+      await expect(page.locator("#hint-log")).toContainText("Small clue");
+      await expect(page.locator("#stock")).toHaveCount(0);
+      await button("Inventory").click();
+      await expect(page.locator("#stock")).toContainText("Copper");
+      await button("Crafting Recipes").click();
+      await expect(page.getByRole("dialog")).toContainText("first build sheet");
+      await button("Close dialog").click();
+      await button("Tables Overview").click();
+      await page
+        .locator(".table-entry")
+        .filter({ hasText: "warehouse" })
+        .locator("summary")
+        .first()
+        .click();
+      await expect(page.getByRole("dialog")).toContainText("Solar Panel");
+      await button("Close dialog").click();
+      await expect(editor).toHaveText("SELECT material");
+      await expect(button("Reveal hint 2 of 3")).toBeVisible();
+      await run("SELECT * FROM inventory");
+      await expect(page.locator("#eng-result")).toHaveClass(/retry/);
+      await editor.fill("SELEC");
+      await button("Run Query").click();
+      await expect(page.locator("#eng-result")).toContainText("syntax");
+      await expect(page.locator("#eng-result")).not.toHaveClass(/pass/);
+    }
     if (m < 6) {
-      for (const sql of data.missions[m - 1].queries) await run(sql);
+      if (m === 3) await button("Reveal hint 1 of 3").click();
+      for (const [step, sql] of data.missions[m - 1].queries.entries()) {
+        await run(sql);
+        await expect(page.locator("#eng-result")).toHaveCSS(
+          "border-top-color",
+          "rgb(77, 139, 112)",
+        );
+        if (m === 3 && step === 0) {
+          await expect(page.locator(".objective code")).toHaveText("'NS'");
+          await expect(page.locator("#hint-log")).toContainText("'NS12'");
+          await page.getByLabel("SQL query").fill("SELECT *");
+          await expect(page.locator("#eng-result")).not.toHaveClass(/pass/);
+        }
+      }
     }
     if (m === 6) {
       await expect(page.locator(".nova-tour")).toContainText(
@@ -104,6 +146,11 @@ test("a veteran crew builds the full spacecraft in the browser", async ({
         "INSERT INTO inventory(material,quantity,category) VALUES('Nickel',15,'Metal')",
       );
       await expect(page.locator("#eng-result")).toContainText("+15 added");
+      await button("Inventory").click();
+      await expect(
+        page.locator(".stock-tile").filter({ hasText: "Nickel" }),
+      ).toContainText("15");
+      await button("Close dialog").click();
     }
     if (m === 7) {
       await run(
@@ -114,12 +161,14 @@ test("a veteran crew builds the full spacecraft in the browser", async ({
     if (m === 8) await run("DELETE FROM warehouse WHERE quality<30");
     if (m === 9) {
       await button("Next").click();
-      await expect(page.locator(".nova-tour")).toContainText("Recipe Book");
+      await expect(page.locator(".nova-tour")).toContainText(
+        "Crafting Recipes",
+      );
       await skipTour();
       await button("Interface tour").click();
       await button("Crafting Station").click();
       await skipTour();
-      await button("Open Recipe Book").click();
+      await button("Open crafting recipes").click();
       await expect(page.getByRole("dialog")).toContainText("2 needed");
       await button("Close dialog").click();
       await run("INSERT INTO crafting(material,quantity) VALUES('Copper',1)");
@@ -159,8 +208,12 @@ test("a veteran crew builds the full spacecraft in the browser", async ({
       await page.setViewportSize({ width: 1280, height: 850 });
     }
     if (m === 11) {
-      await run("SELECT * FROM inventory");
-      await button("Open Recipe Book").click();
+      await button("Inventory").click();
+      await expect(page.locator("#stock")).toContainText("Metal Frame");
+      await page
+        .getByRole("dialog", { name: "Inventory" })
+        .getByRole("button", { name: "Crafting Recipes" })
+        .click();
       await expect(page.getByRole("dialog")).toContainText("Navigation System");
       await shot("engineering-recipes");
       await button("Close dialog").click();

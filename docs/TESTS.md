@@ -6,14 +6,14 @@
 |---|---|---|
 | Machbarkeit | Separater Browserprototyp, Erststart und Reload | Pyodide validierte die Zeilen in Python. PGlite meldete SQLSTATE 42601 nach absichtlich falschem SQL. Die Folgeabfrage war erfolgreich. Zwei zusammen gespeicherte Zähler blieben nach Reload konsistent. |
 | Python-Modell | Sechs unittest-Tests | Sperren, Importvalidierung, Reihenfolge, NULL, Typen, Dubletten und Inhaltsreferenzen bestanden. |
-| SQL und Laufzeitgrenze | Node-Test mit echtem Pyodide und PGlite | Der Node-Testlauf bestand mit 13 gezählten Tests. Neun SQL-Missionen wurden jeweils mit neun Eingaben geprüft. |
-| Spielbarkeit | Interaktiver Chromium-Durchlauf gegen den statisch ausgelieferten Produktionsbuild unter `/mission-mars/` | Fünf Intro-Szenen, Titelseite, Begrüssung, sieben Tutorialschritte, neun SQL-Aufgaben, drei Übertragungen und den Abschlussbildschirm mit vier Rollen erreicht. |
+| SQL und Laufzeitgrenze | Node-Test mit echtem Pyodide und PGlite | Der gemeinsame Node-Testlauf für beide Kapitel bestand mit 19 gezählten Tests. Neun SQL-Missionen wurden jeweils mit neun Eingaben geprüft. |
+| Spielbarkeit | Interaktiver Chromium-Durchlauf gegen den statisch ausgelieferten Produktionsbuild unter `/mission-mars/` | Bildfolge ohne Szeneüberschriften, Begrüssung, sieben Tutorialschritte, neun SQL-Aufgaben, drei Übertragungen und den Abschlussbildschirm mit vier Rollen erreicht. |
 | Sicherung und Wiederaufnahme | Separater automatisierter Chromium-Durchlauf | Pilot auf James Wilson gewechselt, Ton ausgeschaltet, JSON heruntergeladen, Fortschritt zurückgesetzt und dieselbe Datei importiert. Nach Reload erschienen derselbe Pilot und ausgeschalteter Ton. |
 | Wiederholung | Abgeschlossene Mission über Mission directory geöffnet | Der Editor öffnete die gewählte Leseaufgabe erneut, auch nach Reload und Continue. Ein ungültiger JSON-Import wurde abgewiesen; der vorhandene Spielstand blieb erhalten. |
 | Darstellung | Chromium mit Desktop-, Tablet- und Smartphone-Viewport | Bei 390 und 768 CSS-Pixeln waren das Hauptmenü und der durchsuchbare Guide bedienbar. Bei 390 Pixeln blieb auch der SQL-Editor sichtbar. Die Seite hatte keinen horizontalen Überlauf. |
 | Grafiken, Schriften und Ton | Lokale Bild- und Schriftdateien, Web Audio und SFX-Schalter geprüft | Titelgrafik sowie die vier Crew-Sprites wurden geladen. Die Schriftdateien für Barlow, IBM Plex Mono und Press Start 2P waren verfügbar. Chromium startete die Oszillatoren für die Spielsignale. Bei ausgeschaltetem Ton blieb der nächste Klick stumm. |
 | Build | `npm run build` | Vite erzeugte zwei statische HTML-Einstiege, lokale WASM-Dateien, Editor- und Worker-Bundles sowie die Assets. |
-| Browserfehler und Pfade | Vier Playwright-Tests gegen den gebauten Unterpfad `/mission-mars/` | Die Tests beobachten fehlgeschlagene Anfragen, HTTP-Fehler, JavaScript- und Konsolenfehler und HTTP-Anfragen ausserhalb des Unterpfads. |
+| Browserfehler und Pfade | Fünf Playwright-Tests gegen den gebauten Unterpfad `/mission-mars/` | Die Tests beobachten fehlgeschlagene Anfragen, HTTP-Fehler, JavaScript- und Konsolenfehler und HTTP-Anfragen ausserhalb des Unterpfads. |
 
 Die neun Prüfungen je SQL-Mission umfassen eine leere Eingabe, einen Syntaxfehler, einen Schreibversuch, eine falsche Spalte im Ergebnis, eine unbekannte Spalte, ein inhaltlich falsches Ergebnis, die Referenzlösung, eine gleichwertige Alternative und abweichende Formatierung. Zusätzliche Prüfungen decken fest codierte IDs, Mehrfachanweisungen, Funktionsaufrufe und den Zugriff auf andere Tabellen ab. Die erste Mission beginnt im SQL-Editor. Ein separater Browsertest prüft auf einem Smartphone-Viewport das Überspringen, Wiederholen und automatische Starten der Tour, auch nach einem vorherigen Spiel.
 
@@ -23,9 +23,11 @@ Der Browsertest verwendet die normale Editor-Tastenkombination, alle drei Hilfes
 
 Der Integrationstest spielt alle zwölf Werftaufträge mit Pyodide und PGlite durch. Er prüft Grenzfälle für Wildcards und Qualitätswerte, gleichwertige Abfragen, fehlerhafte Schreibaufträge, Bestandsmangel, doppelte und verteilte Zutaten, Rollback eines fehlerhaften Stapels und die Sperre für den Einbau fehlender Systeme. Ein zweiter Aufbau vertauscht die Reihenfolge von Navigation und Lebenserhaltung.
 
-Der Chromium-Test importiert eine abgeschlossene Crew der Version 3, öffnet die Werft und reicht jeden Auftrag am SQL-Editor ein. Er stellt einen Spielstand mit teilweise gefüllter Werkbank aus IndexedDB und aus einer exportierten Datei wieder her, setzt den Missionscheckpoint zurück und erreicht nach der Schlussprüfung die Startfreigabe. Der Test öffnet die Kurztouren, das Rezeptbuch und die Montageansicht bei 390 CSS-Pixeln. Der Durchlauf von Kapitel 1 startet weiterhin als neues Spiel und erreicht den Crew-Abschluss.
+Der Chromium-Test importiert eine abgeschlossene Crew der Version 3, öffnet die Werft und reicht jeden Auftrag am SQL-Editor ein. Er stellt einen Spielstand mit teilweise gefüllter Werkbank aus IndexedDB und aus einer exportierten Datei wieder her, setzt den Missionscheckpoint zurück und erreicht nach der Schlussprüfung die Startfreigabe. Der Test prüft die gemeinsamen Tabellenkarten, die freiwilligen Hinweise, den grünen Erfolgsrahmen, beide Inventarbereiche und die Montageansicht bei 390 CSS-Pixeln. Der Durchlauf von Kapitel 1 startet weiterhin als neues Spiel und erreicht den Crew-Abschluss.
 
-[Werftkonsole](screenshots/engineering-console.webp) · [Rezeptbuch](screenshots/engineering-recipes.webp) · [Montage auf dem Handy](screenshots/engineering-mobile.webp) · [Startfreigabe](screenshots/engineering-launchpad.webp)
+Ein zusätzlicher Kompatibilitätstest importierte einen echten Export aus der vorherigen Werft-Version. Aus einer bereits eingelegten Einheit Kupfer und zwei neuen Einheiten Lithium entstand eine Batterie. Nach dem Neuladen standen 29 Kupfer, 10 Lithium und genau eine Batterie im Inventar. Bei 320, 390 und 768 CSS-Pixeln liess sich das Rezeptbuch ohne horizontalen Überlauf öffnen.
+
+[Tabellenübersicht](screenshots/tables-overview.webp) · [Lagerbestand](screenshots/inventory.webp) · [Werftkonsole](screenshots/engineering-console.webp) · [Rezeptbuch](screenshots/engineering-recipes.webp) · [Montage auf dem Handy](screenshots/engineering-mobile.webp) · [Startfreigabe](screenshots/engineering-launchpad.webp)
 
 ## Wiederholen
 

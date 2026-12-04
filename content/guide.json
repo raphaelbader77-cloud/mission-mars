@@ -2,70 +2,75 @@
   {
     "id": 1,
     "name": "Database basics",
-    "explanation": "A database keeps related information together. A table holds one kind of record. In astronauts, each row describes one person and each column describes one attribute. SQL is the language we use to ask the database questions.",
-    "syntax": "table → row → column",
-    "example": "SELECT name FROM astronauts;",
-    "mistake": "A row is one candidate. A column such as role describes every candidate.",
+    "explanation": "A database stores facts in tables. Think of a table as a list with the same headings for every entry. A row is one entry. A column is one detail, such as its name.",
+    "syntax": "SELECT column_name\nFROM table_name;",
+    "example": "SELECT role\nFROM astronauts;",
+    "mistake": "A row runs across the table. Read down a column to compare the same detail for different people.",
     "url": "https://www.w3schools.com/sql/sql_intro.asp",
-    "focus": []
+    "focus": [],
+    "result": "Each row in the result shows one person's profession. The table stays as it was."
   },
   {
     "id": 2,
     "name": "SELECT · FROM",
-    "explanation": "SELECT chooses what to display. FROM tells PostgreSQL which table to read. An asterisk means every column.",
-    "syntax": "SELECT * FROM table_name;",
-    "example": "SELECT name FROM astronauts;",
-    "mistake": "Spell the table name exactly. An asterisk belongs after SELECT.",
+    "explanation": "SQL is the language the console reads. SELECT says which details you want. FROM names the table to read. Use * when you need every column.",
+    "syntax": "SELECT column_name\nFROM table_name;",
+    "example": "SELECT name\nFROM astronauts;",
+    "mistake": "Check the table name in Tables Overview. To see every column, put * after SELECT.",
     "url": "https://www.w3schools.com/sql/sql_select.asp",
     "focus": [
       "SELECT",
       "*",
       "FROM"
-    ]
+    ],
+    "result": "SELECT and FROM are SQL keywords. Here, `astronauts` names the table and `name` names a column. The result lists everyone's name."
   },
   {
     "id": 3,
     "name": "Selecting columns",
-    "explanation": "List the column names after SELECT in the order you want to read them. Separate each name with a comma.",
-    "syntax": "SELECT column_a, column_b FROM table_name;",
-    "example": "SELECT id, experience FROM astronauts;",
-    "mistake": "A comma goes between columns. A trailing comma before FROM is unnecessary.",
+    "explanation": "You can ask for several details from the same row. Write the column names after SELECT in the order you want to see them. Separate them with a comma.",
+    "syntax": "SELECT first_column, second_column\nFROM table_name;",
+    "example": "SELECT id, experience\nFROM astronauts;",
+    "mistake": "Put a comma between column names. Leave it off after the last name.",
     "url": "https://www.w3schools.com/sql/sql_select.asp",
     "focus": [
       ","
-    ]
+    ],
+    "result": "Each line shows one candidate's ID first and years of experience second."
   },
   {
     "id": 4,
     "name": "DISTINCT",
-    "explanation": "DISTINCT keeps one copy of each combination of values in the selected columns. Selecting a unique ID as well would keep every astronaut.",
-    "syntax": "SELECT DISTINCT column_name FROM table_name;",
-    "example": "SELECT DISTINCT medical_status FROM astronauts;",
-    "mistake": "DISTINCT applies to the entire selected row. Choose only the columns you want to deduplicate.",
+    "explanation": "DISTINCT keeps one copy when the selected values repeat. It changes what you see in the report. The original records stay in the table.",
+    "syntax": "SELECT DISTINCT column_name\nFROM table_name;",
+    "example": "SELECT DISTINCT medical_status\nFROM astronauts;",
+    "mistake": "Adding a unique ID makes every result different. Choose just the details you want to compare.",
     "url": "https://www.w3schools.com/sql/sql_distinct.asp",
     "focus": [
       "DISTINCT"
-    ]
+    ],
+    "result": "Each medical status appears once, even if several people share it."
   },
   {
     "id": 5,
     "name": "WHERE",
-    "explanation": "WHERE tests each record. A row appears only when the condition is true. Surround text values with single quotes.",
-    "syntax": "SELECT * FROM table_name WHERE column_name = 'value';",
-    "example": "SELECT * FROM astronauts WHERE role = 'Pilot';",
-    "mistake": "Use 'Pilot' for text. Double quotes identify a column or table in PostgreSQL.",
+    "explanation": "WHERE asks a yes-or-no question about each row. Only rows that answer yes appear. Put text you are looking for inside single quotes.",
+    "syntax": "SELECT column_name\nFROM table_name\nWHERE column_name = 'value';",
+    "example": "SELECT name\nFROM astronauts\nWHERE role = 'Pilot';",
+    "mistake": "Put text such as 'Pilot' in single quotes. Leave column names such as `role` unquoted.",
     "url": "https://www.w3schools.com/sql/sql_where.asp",
     "focus": [
       "WHERE"
-    ]
+    ],
+    "result": "The result lists the names of pilots. `role` is a column. `'Pilot'` is a text value in that column."
   },
   {
     "id": 6,
     "name": "Comparison operators",
-    "explanation": "Use = for equal, <> or != for different, < and > for strict limits, and <= or >= to include the boundary. Experience is measured in years.",
-    "syntax": "SELECT * FROM table_name WHERE number_column >= number;",
-    "example": "SELECT name FROM astronauts WHERE experience < 5;",
-    "mistake": "At least includes the number itself. A strict > would drop candidates at the boundary.",
+    "explanation": "Compare numbers to decide which rows qualify. Use < or > for a strict limit. Add = to include the limit itself. The signs <> and != mean different from.",
+    "syntax": "SELECT column_name\nFROM table_name\nWHERE number_column <= number;",
+    "example": "SELECT name\nFROM astronauts\nWHERE experience <= 4;",
+    "mistake": "At least includes the stated number. The sign > leaves that number out.",
     "url": "https://www.w3schools.com/sql/sql_operators.asp",
     "focus": [
       ">=",
@@ -75,52 +80,57 @@
       "=",
       "<>",
       "!="
-    ]
+    ],
+    "result": "The result includes candidates with four years of experience and those with fewer."
   },
   {
     "id": 7,
     "name": "AND",
-    "explanation": "AND requires both conditions to hold on the same row. Add another AND to require a third condition. Boolean values TRUE and FALSE can be written without quotes.",
-    "syntax": "SELECT * FROM table_name WHERE condition_a AND condition_b;",
-    "example": "SELECT * FROM astronauts WHERE role = 'Pilot' AND available = TRUE;",
-    "mistake": "Every condition needs its own comparison or Boolean expression.",
+    "explanation": "AND keeps a row when both checks are true. Add another AND if there is a third requirement. A yes-or-no column uses TRUE and FALSE without quotation marks.",
+    "syntax": "SELECT column_name\nFROM table_name\nWHERE first_condition AND second_condition;",
+    "example": "SELECT name\nFROM astronauts\nWHERE role = 'Pilot' AND available = TRUE;",
+    "mistake": "Give each rule its own check. A yes-or-no column can also be a check by itself.",
     "url": "https://www.w3schools.com/sql/sql_and.asp",
     "focus": [
       "AND"
-    ]
+    ],
+    "result": "The list contains pilots who can leave. A busy pilot and an available doctor both fall outside this list."
   },
   {
     "id": 8,
     "name": "OR",
-    "explanation": "OR accepts a row when at least one of its conditions is true. Repeat the column comparison on each side.",
-    "syntax": "SELECT * FROM table_name WHERE condition_a OR condition_b;",
-    "example": "SELECT name FROM astronauts WHERE role = 'Pilot' OR role = 'Engineer';",
-    "mistake": "Writing role = 'Pilot' OR 'Doctor' leaves the second condition incomplete.",
+    "explanation": "OR keeps a row if either check is true. Write a complete check on each side of OR.",
+    "syntax": "SELECT column_name\nFROM table_name\nWHERE first_condition OR second_condition;",
+    "example": "SELECT name\nFROM astronauts\nWHERE role = 'Pilot' OR role = 'Engineer';",
+    "mistake": "Write a comparison on each side, as in `role = 'Pilot' OR role = 'Doctor'`.",
     "url": "https://www.w3schools.com/sql/sql_or.asp",
     "focus": [
       "OR"
-    ]
+    ],
+    "result": "The list contains pilots as well as engineers. People with other jobs are left out."
   },
   {
     "id": 9,
     "name": "NOT",
-    "explanation": "NOT reverses a condition. Parentheses make the scope clear. With non-null values, NOT (a = b) and a <> b select the same rows.",
-    "syntax": "SELECT * FROM table_name WHERE NOT (condition);",
-    "example": "SELECT name FROM astronauts WHERE NOT (available = TRUE);",
-    "mistake": "NOT around a whole pair of conditions reverses the pair. Use parentheses to show your intention.",
+    "explanation": "NOT reverses a check. A row that would pass the check is left out. Put the check in parentheses so it is clear what you are reversing.",
+    "syntax": "SELECT column_name\nFROM table_name\nWHERE NOT (condition);",
+    "example": "SELECT name\nFROM astronauts\nWHERE NOT (available = TRUE);",
+    "mistake": "Use parentheses to show which check you are reversing.",
     "url": "https://www.w3schools.com/sql/sql_not.asp",
     "focus": [
       "NOT"
-    ]
+    ],
+    "result": "This lists the candidates marked unavailable. Their files are still in the roster."
   },
   {
     "id": 10,
     "name": "Combined conditions",
-    "explanation": "Build your filter one condition at a time. PostgreSQL evaluates NOT before AND, then OR. Group alternatives in parentheses when a restriction applies to both.",
-    "syntax": "SELECT a, b FROM table_name WHERE (test_a OR test_b) AND test_c;",
-    "example": "SELECT name FROM astronauts WHERE (role = 'Pilot' OR role = 'Doctor') AND available;",
-    "mistake": "Check the requested columns, availability, clearance and the experience boundary separately.",
+    "explanation": "Start with one requirement, then add the next. Parentheses let you group alternatives before applying another requirement to the whole group.",
+    "syntax": "SELECT column_name\nFROM table_name\nWHERE (first_condition OR second_condition)\n  AND third_condition;",
+    "example": "SELECT name\nFROM astronauts\nWHERE (role = 'Pilot' OR role = 'Doctor')\n  AND available = TRUE;",
+    "mistake": "Try each check on its own before combining the checks.",
     "url": "https://www.w3schools.com/sql/sql_operators.asp",
-    "focus": []
+    "focus": [],
+    "result": "Only available people appear. Within that group, either profession qualifies."
   }
 ]

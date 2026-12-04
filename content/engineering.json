@@ -216,26 +216,28 @@
       "title": "What Remains",
       "dialogue": "We can't order new components anymore. What you see in this warehouse is what we have left. Let's make it count.",
       "objectives": [
-        "Return every column for the metals in inventory."
+        "Give the metal shop a complete stock card for each metal we still have."
       ],
       "queries": [
         "SELECT * FROM inventory WHERE category = 'Metal'"
       ],
       "focus": [],
       "lesson": "Read the inventory",
-      "explanation": "Each inventory row records one material. Use its category to find the stock Alex can send to the metal shop.",
+      "explanation": "A stock card is one row. Its columns tell you the material, the amount on the shelf and the kind of material. WHERE lets you ask for just one kind.",
       "example": "SELECT * FROM inventory\nWHERE category = 'Composite';",
       "hints": [
-        "Inspect the categories in Stock on hand.",
-        "Keep all columns with *.",
-        "Filter the category column for 'Metal'."
-      ]
+        "The shop can use more than one kind of metal.",
+        "Look for a value shared by metals in the stock records.",
+        "Use the category on a stock card as your `WHERE` condition."
+      ],
+      "syntax": "SELECT *\nFROM table_name\nWHERE column_name = 'value';",
+      "result": "This brings back the complete stock card for each composite material."
     },
     {
       "title": "Harvesting the Sun",
-      "dialogue": "The ship will fly beyond any charging station. Find our solar equipment before the salvage crew packs up.",
+      "dialogue": "The ship will need power long after the batteries run down. The salvage crew put the word 'Solar' first on every label for the sunlight collectors and their fittings.",
       "objectives": [
-        "Find every warehouse row whose item name starts with Solar."
+        "Send Alex the complete equipment cards for that solar kit."
       ],
       "queries": [
         "SELECT * FROM warehouse WHERE item LIKE 'Solar%'"
@@ -248,17 +250,19 @@
       "explanation": "LIKE matches a pattern. A percent sign stands for any number of characters, including none.",
       "example": "SELECT * FROM warehouse\nWHERE item LIKE 'Thermal%';",
       "hints": [
-        "Work in warehouse, where equipment has an item name.",
-        "Match the start of the name.",
-        "Put % after Solar inside the quotes."
-      ]
+        "Read a few labels. What stays the same at the beginning?",
+        "Look in `warehouse`. A `LIKE` pattern can describe the common beginning.",
+        "Put the shared label text first and `%` at the end, inside the same quotes."
+      ],
+      "syntax": "SELECT * FROM table_name\nWHERE column_name LIKE 'prefix%';",
+      "result": "The example finds names beginning with 'Thermal', whatever comes after it."
     },
     {
       "title": "Eyes of the Ship",
-      "dialogue": "A sensor that fits the wrong connector is useless. Locate the sensors, then narrow the list to the short NS connector code.",
+      "dialogue": "Guidance has lost its instruments manifest. Even a damaged sensor can tell us which connector we'll need.",
       "objectives": [
-        "Find all warehouse rows containing Sensor anywhere in the item name.",
-        "Use the one-character wildcard to find warehouse codes starting with NS followed by exactly one character."
+        "Recover the full equipment cards for everything labelled 'Sensor', wherever that word appears in the name.",
+        "Guidance has found a socket stamped 'NS' with room for exactly one more character. Which equipment cards fit?"
       ],
       "queries": [
         "SELECT * FROM warehouse WHERE item LIKE '%Sensor%'",
@@ -270,19 +274,28 @@
         "_"
       ],
       "lesson": "Read the equipment codes",
-      "explanation": "A percent sign can span a whole word. An underscore matches exactly one character. NS2 fits a single-slot connector, but NS12 does not.",
+      "explanation": "LIKE compares text to a pattern. A percent sign matches any number of characters. An underscore matches exactly one. Keep both inside the quoted pattern.",
       "example": "SELECT * FROM warehouse\nWHERE code LIKE 'CB_';",
       "hints": [
-        "Look at item for the first report and code for the second.",
-        "Surround a fragment with % on both sides.",
-        "For the connector, put one underscore immediately after NS."
-      ]
+        [
+          "The label might have words before or after 'Sensor'.",
+          "Use `LIKE` on the equipment name. Allow text on both sides.",
+          "Use a pattern shaped like `'%word%'`. Replace the word with the marking on the label."
+        ],
+        [
+          "Compare the lengths of 'NS2' and 'NS12'.",
+          "Match the equipment `code`. An underscore stands for one character.",
+          "Start the quoted pattern with 'NS' and finish with a single `_`."
+        ]
+      ],
+      "syntax": "SELECT * FROM table_name\nWHERE column_name LIKE 'prefix_';",
+      "result": "The example accepts 'CB1'. It would also accept 'CBX', but 'CB12' has one character too many."
     },
     {
       "title": "Essential Materials",
-      "dialogue": "Our welders can patch the ribs of the hull, but they need three particular metals. Pull their stock records.",
+      "dialogue": "The welders have salvaged the hull drawings. The repair calls for three metals with very different jobs.",
       "objectives": [
-        "Return all inventory columns for Iron, Copper and Aluminium."
+        "Bring the welders the complete stock cards for iron, copper and aluminium."
       ],
       "queries": [
         "SELECT * FROM inventory WHERE material IN ('Iron','Copper','Aluminium')"
@@ -294,16 +307,18 @@
       "explanation": "IN replaces several equality conditions joined by OR when they all compare the same column.",
       "example": "SELECT * FROM inventory\nWHERE material IN ('Glass', 'Silicon');",
       "hints": [
-        "Look up individual material names.",
-        "A list goes inside parentheses.",
-        "Separate the three quoted names with commas."
-      ]
+        "The drawing names three individual materials.",
+        "Use `IN` to check a material against a list of names.",
+        "Put the names in parentheses, separated by commas. Copy their spelling and capitalisation from stock."
+      ],
+      "syntax": "SELECT * FROM table_name\nWHERE column_name IN ('first', 'second');",
+      "result": "The example finds both glass and silicon, with a separate stock card for each."
     },
     {
       "title": "Can We Trust It?",
-      "dialogue": "Every salvaged part carries an inspection grade. Send the middle band to our bench. The highest grades are already cleared.",
+      "dialogue": "The inspection bench can handle one batch before the next shift. Alex has already cleared the highest grades for use.",
       "objectives": [
-        "Return all warehouse rows with quality from 85 through 95, including both ends."
+        "Send the complete equipment cards for the bench batch. It covers grades 85 through 95, including both ends."
       ],
       "queries": [
         "SELECT * FROM warehouse WHERE quality BETWEEN 85 AND 95"
@@ -316,16 +331,18 @@
       "explanation": "BETWEEN includes both boundary values. Only the equipment inside the specified band goes to the bench.",
       "example": "SELECT * FROM warehouse\nWHERE quality BETWEEN 40 AND 70;",
       "hints": [
-        "Use the numeric quality column.",
-        "Include 85 and 95.",
-        "Put the lower bound before AND."
-      ]
+        "Check what happens to an item graded exactly 85 or 95.",
+        "The warehouse records a numeric `quality` grade.",
+        "Try `BETWEEN low AND high`. Use the bench batch's two limits."
+      ],
+      "syntax": "SELECT * FROM table_name\nWHERE number_column BETWEEN low AND high;",
+      "result": "The example includes grades 40 and 70 as well as every grade between them."
     },
     {
       "title": "The Last Delivery",
-      "dialogue": "There's nickel beneath that tarpaulin. Put all fifteen units on the books before the truck leaves the bay.",
+      "dialogue": "The driver holds out a creased delivery slip. Fifteen units of nickel made it through. There's no second truck behind him.",
       "objectives": [
-        "Insert 15 units of Nickel into inventory with category Metal. The database assigns its id."
+        "Book the shipment as 'Nickel' under 'Metal' so the crew can draw on all 15 units."
       ],
       "queries": [],
       "focus": [
@@ -337,16 +354,18 @@
       "explanation": "Name the destination columns. Supply one value per column, in the same order. The inventory and change receipt update together.",
       "example": "INSERT INTO inventory (material, quantity, category)\nVALUES ('Zinc', 4, 'Metal');",
       "hints": [
-        "Add a new row rather than editing an old one.",
-        "Leave id out of the column list.",
-        "Nickel and Metal are text. Use 15 as a number."
-      ]
+        "This is a new material on the stock list.",
+        "Use `INSERT INTO` with the material, quantity and category columns. The database assigns the ID.",
+        "Match the order of the three `VALUES` to the column list. Text needs quotes. The quantity is a number."
+      ],
+      "syntax": "INSERT INTO table_name (column_a, column_b)\nVALUES (value_a, value_b);",
+      "result": "This example would create one stock card for four units of zinc. The current work order has a different delivery."
     },
     {
       "title": "Recovered Resources",
-      "dialogue": "The crew stripped ten more units of copper from an elevator motor. Add them to the twenty already on the shelf.",
+      "dialogue": "The crew stripped ten more units of copper from a stalled elevator motor. Its old stock card is still on Alex's desk.",
       "objectives": [
-        "Increase Copper by 10 in inventory. Leave every other record as it is."
+        "Bring the copper count up to date so the welders can use the recovered metal."
       ],
       "queries": [],
       "focus": [
@@ -358,16 +377,18 @@
       "explanation": "SET calculates a new value from the old one. Without WHERE, the same change would reach every row.",
       "example": "UPDATE inventory\nSET quantity = quantity + 2\nWHERE material = 'Iron';",
       "hints": [
-        "Change the existing Copper row.",
-        "Read the old quantity on the right of SET.",
-        "Choose the row with WHERE material = 'Copper'."
-      ]
+        "The original copper is still on the shelf.",
+        "Change the existing record with `UPDATE`. Use `WHERE` to identify the material.",
+        "Use the old quantity on the right of `SET` and add the amount just recovered."
+      ],
+      "syntax": "UPDATE table_name\nSET number_column = number_column + amount\nWHERE condition;",
+      "result": "This example would add two units to the iron card and leave the other materials alone."
     },
     {
       "title": "Beyond Repair",
-      "dialogue": "Two red tags came back from inspection. Their electronics might short the bus. Remove all equipment graded below thirty from the warehouse manifest.",
+      "dialogue": "Two red tags came back from inspection. A part graded below 30 could short the ship's electrical bus.",
       "objectives": [
-        "Delete every warehouse row with quality below 30."
+        "Strike everything below the safety cutoff from the warehouse manifest. Keep the serviceable equipment on it."
       ],
       "queries": [],
       "focus": [
@@ -378,16 +399,18 @@
       "explanation": "DELETE removes whole rows. UPDATE changes values inside a row. DELETE without WHERE would empty the warehouse. The terminal rolls back unsafe attempts.",
       "example": "DELETE FROM warehouse\nWHERE quality < 10;",
       "hints": [
-        "Use the warehouse, not inventory.",
-        "Select the unsafe rows with a strict less-than comparison.",
-        "Keep the quality condition on your DELETE."
-      ]
+        "A rejected part should disappear from the manifest.",
+        "Use `DELETE` on the equipment records. Restrict it with `WHERE`.",
+        "Compare `quality` with the cutoff using a strict less-than sign. A grade of 30 is safe."
+      ],
+      "syntax": "DELETE FROM table_name\nWHERE condition;",
+      "result": "This example would remove only equipment graded below 10. The work order sets its own cutoff."
     },
     {
       "title": "First Spark",
-      "dialogue": "We've tested the last factory battery. It's dead. Let's build a fresh cell from the lithium and copper in our stores.",
+      "dialogue": "The last factory battery won't hold a charge. Without a fresh one we can't even test the ship's wiring.",
       "objectives": [
-        "Manufacture one Battery by staging its ingredients in crafting."
+        "Get one working battery back onto the shelf."
       ],
       "queries": [],
       "focus": [
@@ -395,57 +418,63 @@
         ","
       ],
       "lesson": "Stage several ingredients",
-      "explanation": "Each pair inside VALUES is a row. When the station matches a recipe, it consumes the stock, clears the tray and returns one finished product.",
-      "example": "INSERT INTO crafting (material, quantity)\nVALUES ('Lithium', 2), ('Copper', 1);",
+      "explanation": "Each set of values in parentheses adds one row. When the station matches a recipe, it consumes the stock, clears the tray and returns one finished product.",
+      "example": "INSERT INTO inventory (material, quantity, category)\nVALUES ('Zinc', 4, 'Metal'),\n       ('Tin', 3, 'Metal');",
       "hints": [
-        "Open the Recipe Book for exact amounts.",
-        "The tray may be filled in one statement or one row at a time.",
-        "To correct a staged quantity, UPDATE crafting or remove that row with DELETE."
-      ]
+        "Check the battery entry in Inventory's Crafting Recipes.",
+        "Send its ingredients to the `crafting` table. The station recognises a full recipe on its own.",
+        "Use `INSERT INTO crafting (material, quantity) VALUES (…)`. Add one pair for each ingredient listed in the recipe."
+      ],
+      "syntax": "INSERT INTO table_name (column_a, column_b)\nVALUES (first_a, first_b),\n       (second_a, second_b);",
+      "result": "This example would log two different materials in one statement. At the station the same pattern lets you stage two ingredients."
     },
     {
       "title": "Bringing It to Life",
-      "dialogue": "I can see my breath inside that hull. Build the frame and board in either order, then fit our first working power system.",
+      "dialogue": "There's a battery on the shelf and a dark ship on the gantry. A loose part won't put light in that cabin.",
       "objectives": [
-        "Build a Circuit Board and a Metal Frame. Combine them with a Battery into a Power Module, then install it in spacecraft."
+        "Bring the ship's power module online."
       ],
       "queries": [],
       "focus": [],
       "lesson": "Build and install",
-      "explanation": "The Recipe Book shows which parts feed each system. Installation uses one manufactured system from inventory. Set installed to TRUE for its spacecraft row.",
-      "example": "UPDATE spacecraft SET installed = TRUE\nWHERE system = 'system name';",
+      "explanation": "Check the socket before fitting a part. An installation uses one finished system from stock. Its work card records whether it has been installed.",
+      "example": "SELECT installed FROM spacecraft\nWHERE system = 'Life Support';",
       "hints": [
-        "Read the parts lists for the board and frame.",
-        "Use the completed intermediate parts as the next recipe's ingredients.",
-        "After manufacturing, update the installed field for the Power Module."
-      ]
+        "Work backwards from the finished module in Crafting Recipes.",
+        "Make the intermediate parts in either order, then stage the module's ingredients.",
+        "Once the finished unit is in stock, update its `spacecraft` row so that `installed` is TRUE."
+      ],
+      "syntax": "SELECT flag_column FROM table_name\nWHERE condition;",
+      "result": "This example looks up a system's current status before the crew commits hardware."
     },
     {
       "title": "Keeping Us Alive",
-      "dialogue": "The lights are on. Now give the crew air to breathe and a way to find Mars. Pick a system and trace its parts back to stock.",
+      "dialogue": "The cabin lights are on. The crew can finally see their seats. They still need air to breathe and a way to find Mars.",
       "objectives": [
-        "Inspect your inventory and the recipes, then manufacture and install Life Support and Navigation System in either order."
+        "Check the available stock and the build sheets, then bring life support and navigation online. Either one can go first."
       ],
       "queries": [],
       "focus": [],
       "lesson": "Plan two independent systems",
-      "explanation": "Inspection queries are always available. Check your inventory, then consult the recipes table or Recipe Book. Installed hardware leaves the stockroom.",
-      "example": "SELECT * FROM recipes\nWHERE product = 'Life Support';",
+      "explanation": "Recipes can use parts you have already manufactured. Compare a build sheet with your stock before deciding what to make next.",
+      "example": "SELECT * FROM recipes\nWHERE product = 'Power Module';",
       "hints": [
-        "Check which intermediate parts are still on the shelf.",
-        "Make two Circuit Boards for navigation and one for life support.",
-        "Install each completed product by updating its own spacecraft row."
-      ]
+        "Compare the build sheets with the parts you already have.",
+        "Open both sections of Inventory, or inspect `inventory` and `recipes` with SQL. Make any missing parts.",
+        "Manufacture each complete system before changing its installation flag. One physical unit is used for each installation."
+      ],
+      "syntax": "SELECT * FROM table_name\nWHERE column_name = 'value';",
+      "result": "The example reads the build sheet for a previously installed system. Each row names one ingredient."
     },
     {
       "title": "Our Only Chance",
-      "dialogue": "Launch control is on the line. They need the open work orders, unsafe equipment, low stores and final delivery on one signed handover.",
+      "dialogue": "Launch control is waiting for the handover. I'll send you their checklist a line at a time. An empty fault report is still a report.",
       "objectives": [
-        "Return all spacecraft rows where installed is false.",
-        "Return all warehouse rows with quality below 70.",
-        "Return all inventory rows with fewer than 10 units.",
-        "Record the final delivery of 4 Seal Kit units in inventory with category Supply.",
-        "Mark every installed spacecraft system verified using UPDATE and WHERE."
+        "Send the full work cards for any systems still waiting to be installed.",
+        "List the full cards for warehouse equipment below launch grade 70.",
+        "Send complete stock cards for anything down to fewer than ten units.",
+        "The final crate holds four units marked 'Seal Kit'. Book them under 'Supply'.",
+        "Sign off every installed system as verified for launch."
       ],
       "queries": [
         "SELECT * FROM spacecraft WHERE installed = FALSE",
@@ -455,12 +484,36 @@
       "focus": [],
       "lesson": "Sign the handover",
       "explanation": "An empty inspection is a valid report. The flight release requires physical installations, a recorded delivery and verified systems.",
-      "example": "SELECT * FROM spacecraft;",
+      "example": "SELECT * FROM warehouse\nWHERE quality = 100;",
       "hints": [
-        "Check the current objective above the console after each report.",
-        "The final stock record needs material, quantity and category.",
-        "For the sign-off update verified to TRUE only where installed is TRUE."
-      ]
+        [
+          "A missing system has a work card even if it was never built.",
+          "Look at the installation flag in `spacecraft`.",
+          "Request complete records whose `installed` flag is FALSE. An empty report is acceptable."
+        ],
+        [
+          "Launch control is checking the equipment inspection grades.",
+          "Use the warehouse grade to filter the equipment records.",
+          "Ask for complete records where `quality` is strictly below the launch cutoff."
+        ],
+        [
+          "Look for nearly empty shelves, including shelves already at zero.",
+          "Compare the stock `quantity` with the reserve threshold.",
+          "Use a strict less-than check. Exactly ten units stay in reserve."
+        ],
+        [
+          "The crate introduces a new supply to the stores.",
+          "Add one `inventory` record with its material, quantity and category.",
+          "Use the label 'Seal Kit' and category 'Supply'. Enter the crate count as a number."
+        ],
+        [
+          "Only hardware fitted to the hull can be signed off.",
+          "In `spacecraft`, the verification flag records sign-off; the installation flag identifies the eligible systems.",
+          "Set `verified` to TRUE and restrict the change to installed systems."
+        ]
+      ],
+      "syntax": "SELECT * FROM table_name\nWHERE condition;",
+      "result": "This report lists any equipment with a perfect inspection grade. If the result has no rows, the inspection still ran."
     }
   ]
 }
