@@ -1,8 +1,10 @@
 import { cinematic, welcomeFrame, score } from "./cinematic.js";
-import {engineeringScreen, engineeringFilm, engineeringEnd, recipeBook, schemaPanel, engineeringGuide, tourMenu, tours, tourAt} from "./engineering-view.js";
+import {engineeringScreen, engineeringFilm, engineeringEnd, engineeringFeedback, engineeringGuide, tourMenu, tours, tourAt} from "./engineering-view.js";
+import { inventorySection } from "./inventory-view.js";
+import engineeringContent from "../../content/engineering.json";
 import "../engineering.css";
 import { startTour } from "./tour.js";
-import { teachingCode } from "./learning.js";
+import { showHints } from "./learning.js";
 import guideEntries from "../../content/guide.json";
 import "../style.css";
 import { $, esc, btn, tone, notify } from "./ui-kit.js";
@@ -20,7 +22,7 @@ import {
   guidePanel,
   directory,
   settings,
-  explorer,
+  tablesOverview,
   credits,
 } from "./panels.js";
 import { Runtime } from "./runtime.js";
@@ -39,7 +41,8 @@ let screen = "menu",
   hints = 0,
   output = null,
   busy = false;
-let databaseCache, bootError, pendingImport;
+let databaseCache, engineeringFields, bootError, pendingImport;
+let hintMission;
 const drafts = new Map();
 const mission = () => missions[state.current - 1];
 const inFilm = () => ["brief", "film", "replay"].includes(screen);
@@ -62,7 +65,7 @@ function paint() {
   editor = null;
   const content =
     screen === "engineering"
-      ? engineeringScreen(state.engineering,output,hints)
+      ? engineeringScreen(state.engineering,output)
       : screen === "engineering-film" ? engineeringFilm(state.engineering)
       : screen === "engineering-end" ? engineeringEnd()
       : screen === "menu" ? menu(state)
@@ -92,11 +95,15 @@ function paint() {
           target,
           drafts.get(key) ?? "",
           () => dispatch(eng ? "eng-run" : "run"),
-          (val) => drafts.set(key, val),
+          (val) => {
+            drafts.set(key,val);
+            if(output) { output=null; renderResult(); }
+          },
         );
       })
       .catch((e) => notify(e.message));
-    if (!eng) { renderHints(); renderResult(); }
+    renderHints();
+    if (!eng) renderResult();
   }
 }
 function enter(next) {
@@ -104,10 +111,18 @@ function enter(next) {
   replay = null;
   screen = next;
   output = null;
-  hints = 0;
+  if (next === "mission" || next === "engineering") {
+    const key = next === "mission" ? "flight-" + state.current : "engineering-" + state.engineering.mission;
+    if (key !== hintMission) hints = 0;
+    hintMission = key;
+  }
   paint();
 }
 function renderResult() {
+  if(screen==="engineering") {
+    $("eng-result").outerHTML=engineeringFeedback(state.engineering,output);
+    return;
+  }
   if (output) $("result").innerHTML = feedbackView(output, mission());
   else if (state.current <= state.completed)
     $("result").innerHTML =
@@ -121,20 +136,15 @@ function renderResult() {
   else $("result").innerHTML = '<div class="panel"><strong>Query results</strong><small> · Awaiting transmission</small></div>';
 }
 function renderHints() {
-  $("hint-log").innerHTML = mission()
-    .hints.slice(0, hints)
-    .map(
-      (h, i) =>
-        "<div><small>" +
-        ["1 · CONCEPT", "2 · SYNTAX", "3 · SOLUTION"][i] +
-        "</small>" +
-        (i === 2 ? "<pre>" + teachingCode(h,guideEntries[mission().guide-1].focus) + "</pre>" : "<p>" + esc(h) + "</p>") +
-        "</div>",
-    )
-    .join("");
-  $("hint-btn").textContent =
-    hints === 3 ? "All hints revealed" : "Reveal hint " + (hints + 1) + " of 3";
-  $("hint-btn").disabled = hints === 3;
+  if (screen === "engineering") {
+    const {mission,step}=state.engineering;
+    const m=engineeringContent.missions[mission-1];
+    const lines=Array.isArray(m.hints[0]) ? m.hints[step] : m.hints;
+    showHints(lines,hints,null,m.focus);
+  } else {
+    const m=mission();
+    showHints(m.hints,hints,m.solution,guideEntries[m.guide-1].focus);
+  }
 }
 function replaceQuery(value) {
   if (editor) {
@@ -158,6 +168,7 @@ function confirmPanel(title, text, action, label) {
 async function startNew() {
   await send("new");
   drafts.clear();
+  hintMission = null;
   enter("brief");
 }
 function launchTour() {
@@ -175,8 +186,8 @@ function engineeringResume() {
 }
 function refreshWorkbench() {
   const template=document.createElement("template");
-  template.innerHTML=engineeringScreen(state.engineering,output,hints);
-  for(const selector of [".eng-head .segments",".engineering .objective",".engineering .hintbox","#eng-result","#stock","#station","#assembly"]) {
+  template.innerHTML=engineeringScreen(state.engineering,output);
+  for(const selector of [".eng-head .segments",".engineering .objective","#eng-result","#station","#assembly"]) {
     const current=document.querySelector(selector), replacement=template.content.querySelector(selector);
     if(current && replacement && (selector==="#eng-result" || current.outerHTML!==replacement.outerHTML))
       current.replaceWith(replacement);
@@ -194,10 +205,11 @@ function resume() {
   }
 }
 async function attempt(value) {
-  output = await send("attempt", value);
+  const answer = await send("attempt", value);
+  output = editor.state.doc.toString()===value ? answer : null;
   renderResult();
-  tone(output.status === "pass" ? "ok" : "bad", state.sound);
-  if (output.status === "pass") {
+  tone(answer.status === "pass" ? "ok" : "bad", state.sound);
+  if (answer.status === "pass") {
     document.querySelector(".segments").setAttribute("aria-label", state.completed + " missions completed");
     const bars = document.querySelectorAll(".segments i");
     bars.forEach((el, i) => {
@@ -219,19 +231,26 @@ async function handler(action, el) {
       break;
     case "eng-run":
       if(editor && !state.engineering.passed) {
-        output=await send("eng-run",editor.state.doc.toString());
+        const value=editor.state.doc.toString(), step=state.engineering.step;
+        output=await send("eng-run",value);
         tone(output.product?"fabricate":output.error?"bad":output.advance?"ok":"click",state.sound);
+        if(editor.state.doc.toString()!==value) output=null;
         refreshWorkbench();
+        if(step!==state.engineering.step) renderHints();
       }
       break;
-    case "eng-hint": hints=Math.min(3,hints+1); refreshWorkbench(); break;
-    case "eng-schema": modal("Engineering database",schemaPanel(state.engineering)); break;
-    case "eng-book":
-      if(state.engineering.mission===11 && !state.engineering.passed && !state.engineering.inspected.includes("recipes")) {
-        await send("eng-consult");
-        refreshWorkbench();
+
+    case "inventory": case "eng-book": case "inventory-section": {
+      const section=el?.dataset.section ?? (action==="eng-book"?"recipes":"inventory");
+      const s=state.engineering;
+      if(s.mission===11 && !s.passed && !s.inspected.includes(section)) {
+        await send("eng-consult",section);
+        if(state.engineering.passed) refreshWorkbench();
       }
-      modal("Recipe Book",recipeBook(state.engineering)); break;
+      modal("Inventory",inventorySection(state.engineering.rows,section));
+      if(action==="inventory-section") document.querySelector('.inventory-nav [aria-pressed="true"]').focus();
+      break;
+    }
     case "eng-next": await send("eng-next"); engineeringResume(); break;
     case "eng-tour": engineeringTour(el.dataset.tour); break;
     case "eng-tours": modal("Engineering tutorials",tourMenu(state.engineering)); break;
@@ -240,6 +259,7 @@ async function handler(action, el) {
     case "eng-restart-prompt":
       confirmPanel("Restart Chapter 2?", "Return to the first warehouse inspection with fresh supplies. Your flight crew stays on the manifest.", "eng-restart", "Restart engineering"); break;
     case "eng-reset-mission": case "eng-restart":
+      hintMission = null;
       await send(action); for(const key of drafts.keys()) if(String(key).startsWith("eng-")) drafts.delete(key);
       engineeringResume(); break;
     case "home":
@@ -328,9 +348,18 @@ async function handler(action, el) {
       });
       break;
     }
-    case "explore":
-      databaseCache ??= await send("inspect");
-      explorer(databaseCache);
+    case "tables":
+      if(screen==="engineering") {
+        engineeringFields ??= await send("engineering-fields");
+        const {rows,mission}=state.engineering;
+        const visible=["inventory","warehouse"];
+        if(mission>=9) visible.push("crafting","recipes");
+        if(mission>=10) visible.push("spacecraft");
+        tablesOverview(visible.map(table=>({table,columns:engineeringFields[table],rows:rows[table]})));
+      } else {
+        databaseCache ??= await send("inspect");
+        tablesOverview([databaseCache]);
+      }
       break;
     case "run":
       if (editor) await attempt(editor.state.doc.toString());
@@ -405,6 +434,7 @@ async function handler(action, el) {
       await send("import", pendingImport);
       pendingImport = null;
       drafts.clear();
+      hintMission = null;
       enter("menu");
       notify("Flight record restored.");
       break;
@@ -419,6 +449,7 @@ async function handler(action, el) {
     case "confirm-reset":
       await send("reset");
       drafts.clear();
+      hintMission = null;
       enter("menu");
       notify("Local progress reset.");
       break;

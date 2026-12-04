@@ -351,14 +351,11 @@
   .engineering #station {
     order: 4;
   }
-  .engineering #stock {
-    order: 5;
-  }
   .engineering #assembly {
     order: 6;
   }
   .engineering .hintbox {
-    order: 7;
+    order: 1;
   }
 }
 @media (prefers-reduced-motion: reduce) {

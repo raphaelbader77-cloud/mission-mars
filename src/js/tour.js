@@ -3,12 +3,12 @@ import roster from "../../content/roster.json";
 
 const flightSteps = [
   [".breadcrumb", "Mission overview", "Open Mission directory here to see completed operations, your next assignment and the chapters ahead."],
-  [".briefing-panel", "Mission briefing", "My transmission explains why the crew needs this report. Mission objective specifies the exact fields and records to return."],
+  [".briefing-panel", "Mission briefing", "My transmission explains why the crew needs this report. The objective tells you what the crew needs. Explore the records to work out how to help."],
   ["#editor", "SQL editor", "Write your own query in this console. SQL is the language we use to ask the flight database questions."],
-  [".explorer-short", "Database explorer", "A database holds related information in tables. In astronauts, each row is one person. Each column holds one attribute. Inspect table opens the full roster."],
+  ["[data-act=tables]", "Tables Overview", "A database holds related information in tables. In astronauts, each row is one person. Each column holds one attribute. Expand the table in Tables Overview to see its records and columns."],
   ["#run", "Run Query", "Transmit your query to PostgreSQL here, or press Ctrl+Enter (⌘+Enter on Mac)."],
   ["#result", "Query results", "Look here for returned rows, error messages and confirmation that the report meets the flight requirements."],
-  [".lesson summary", "SQL learning support", "Open Learning for explanations and underlined new syntax. NOVA Assistance just below it offers three optional hints, from a concept to the full solution."]
+  [".lesson summary", "SQL learning support", "Open Learning for explanations and underlined new syntax. NOVA Assistance just below it offers three optional hints, from a small clue to detailed help."]
 ];
 
 export function startTour({ save, onClose, steps=flightSteps } = {}) {
@@ -38,7 +38,7 @@ export function startTour({ save, onClose, steps=flightSteps } = {}) {
     ring.dataset.target = selector;
     dialog.innerHTML = `<div class="tour-head"><img src="${art("nova")}" alt=""><span>NOVA · ${index+1} / ${steps.length}</span></div>
     <h3 id="tour-title">${esc(title)}</h3><p>${esc(copy)}</p>
-    ${selector === ".explorer-short" ? table(["id","name","role"], roster.slice(0,2).map(r=>r.slice(0,3))) : ""}
+    ${selector === "[data-act=tables]" ? table(["id","name","role"], roster.slice(0,2).map(r=>r.slice(0,3))) : ""}
     <div class="buttons"><button class="linkbutton" value="skip">Skip Tutorial</button><button class="secondary" value="back" ${index ? "" : "disabled"}>Back</button>
     <button class="primary" value="next">${index === steps.length-1 ? "Start writing" : "Next"}</button></div>`;
     target.scrollIntoView({block:"center",behavior:"instant"});

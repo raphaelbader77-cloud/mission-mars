@@ -1,4 +1,4 @@
-import { teachingCode } from "./learning.js";
+import { assistance, feedbackClasses, learningText, lessonBody } from "./learning.js";
 import { art, esc, icon, btn, num, table } from "./ui-kit.js";
 import guide from "../../content/guide.json";
 import missions from "../../content/missions.json";
@@ -32,20 +32,19 @@ export function menu(s) {
 export const foot = () =>
   '<footer><span><b class="status-led"></b> ARES TERMINAL <i>/</i> V1.0</span><span>EARTH CONTROL <i>//</i> 2187</span></footer>';
 function speech(key, name, role, text) {
-  return `<div class="speech"><img src="${art(key)}" alt=""><div><strong>${esc(name)}</strong> <small>${esc(role)}</small><p>${esc(text)}</p></div></div>`;
+  return `<div class="speech"><img src="${art(key)}" alt=""><div><strong>${esc(name)}</strong> <small>${esc(role)}</small><p>${learningText(text)}</p></div></div>`;
 }
 export function missionScreen(s, m) {
   const g = guide[m.guide - 1],
     p = s.characters[m.speaker];
   return `<div class="breadcrumb">${btn("chapters", "Mission directory", "linkbutton")} <span>/</span> CHAPTER 01 · THE CHOSEN FEW ${btn("tour","Interface tour","linkbutton")}</div>
  <section class="mission-head framed"><div class="scene" style="background-image:url('${art(m.scene)}')"></div><div class="mission-heading"><span class="eyebrow">ACT ${["I · THE CANDIDATES","II · FINDING THE RIGHT PEOPLE","III · THE FINAL SELECTION"][Math.floor((m.id-1)/3)]} &nbsp; / &nbsp; OPERATION ${num(m.id)} OF ${num(s.total)}</span><h2>${esc(m.title)}</h2><div class="segments" aria-label="${s.completed} missions completed">${missions.map((x) => '<i class="' + (x.id <= s.completed ? "done" : x.id === m.id ? "active" : "") + '"></i>').join("")}</div></div></section>
- <div class="workarea"><section class="left-pane"><div class="panel briefing-panel">${speech(m.speaker,p.name,p.role,m.dialogue)}<div class="objective"><span class="eyebrow">MISSION OBJECTIVE</span><h3>${esc(m.task)}</h3></div></div>
- <details class="panel lesson" ${g.focus.length ? "open" : ""}><summary>${icon("book", 16)} Learning · ${esc(g.name)}</summary><div class="focus-label">${g.focus.length ? "NEW SYNTAX · "+esc(g.focus.join("  ")) : "REVIEW · Combine your filters"}</div><p>${esc(g.explanation)}</p>
- ${'<div class="cap">GENERAL SYNTAX</div><pre>' + teachingCode(g.syntax,g.focus) + '</pre><div class="cap">FIELD EXAMPLE</div><pre>' + teachingCode(g.example,g.focus) + "</pre>"}
+ <div class="workarea"><section class="left-pane"><div class="panel briefing-panel">${speech(m.speaker,p.name,p.role,m.dialogue)}<div class="objective"><span class="eyebrow">MISSION OBJECTIVE</span><h3>${learningText(m.task)}</h3></div></div>
+ <details class="panel lesson" ${g.focus.length ? "open" : ""}><summary>${icon("book", 16)} Learning · ${esc(g.name)}</summary><div class="focus-label">${g.focus.length ? "NEW SYNTAX · "+esc(g.focus.join("  ")) : "REVIEW · Combine your filters"}</div>${lessonBody(g)}
  <a target="_blank" rel="noopener" href="${g.url}">Read on W3Schools ↗</a></details>
- ${'<div class="panel hintbox"><span class="eyebrow">NOVA ASSISTANCE</span><div id="hint-log"></div>' + btn("hint", "Reveal hint 1 of 3", "secondary", 'id="hint-btn"') + "</div>"}</section>
- <section class="right-pane"><section class="panel editorpanel"><div class="paneltitle"><span>${icon("terminal", 17)} SQL console</span><span class="micro">POSTGRESQL</span></div><div id="editor"></div><div class="editorbar">${btn("run", icon("play", 13) + "Run Query", "primary", 'id="run"')}${btn("reset-query", "Reset Query", "linkbutton")}${btn("clear", "Clear", "linkbutton")}<span class="micro key">CTRL / ⌘ ↵</span></div></section>
- <div id="result" aria-live="polite"></div><div class="panel explorer-short"><div><strong>Database Explorer</strong><small>astronauts &nbsp;·&nbsp; 6 fields</small></div>${btn("explore", "Inspect table", "secondary")}</div>
+ ${assistance()}</section>
+ <section class="right-pane"><section class="panel editorpanel"><div class="paneltitle"><span>${icon("terminal", 17)} SQL console</span><span class="micro">POSTGRESQL</span></div><div id="editor"></div><div class="editorbar">${btn("run", icon("play", 13) + "Run Query", "primary", 'id="run"')}${btn("reset-query", "Reset Query", "linkbutton")}${btn("clear", "Clear", "linkbutton")}${btn("tables","Tables Overview","linkbutton")}<span class="micro key">CTRL / ⌘ ↵</span></div></section>
+ <div id="result" aria-live="polite"></div>
  </section></div>`;
 }
 export function feedback(result, m) {
@@ -61,7 +60,7 @@ export function feedback(result, m) {
           : result.status === "empty"
             ? "Console ready"
             : "Check your SQL";
-  return `<section class="panel feedback ${good ? "pass" : "retry"}"><span class="eyebrow">${esc(title.toUpperCase())}</span><p>${esc(result.message)}</p>${result.help ? "<p>" + esc(result.help) + "</p>" : ""}
+  return `<section class="panel${feedbackClasses(good)}"><span class="eyebrow">${esc(title.toUpperCase())}</span><p>${esc(result.message)}</p>${result.help ? "<p>" + esc(result.help) + "</p>" : ""}
  ${
    result.preview
      ? '<div class="cap">QUERY RESULT · ' +

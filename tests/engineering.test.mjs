@@ -156,7 +156,7 @@ test("Engineering work orders on real Pyodide and PostgreSQL", async (t) => {
         await command("reset-mission");
         await skip();
         assert.equal(qty("Lithium"), 10);
-        await run("SELECT * FROM recipes");
+        await command("consult", null); // Older v4 exports store a recipe visit this way.
         await run("SELECT * FROM inventory");
         for (const part of [
           "Battery",

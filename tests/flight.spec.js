@@ -60,17 +60,18 @@ test("entire flight log survives export, reset, import and reload", async ({
   await page.screenshot({ path: info.outputPath("desktop-menu.png") });
   await button("New Game").click();
   for (const [index, scene] of film.intro.entries()) {
-    await expect(page.locator("#frame-title")).toHaveText(scene.title, { timeout: 30000 });
+    await expect(page.locator("#frame-title")).toHaveText(scene.text, { timeout: 30000 });
+    await expect(page.locator(".film h2, .film .eyebrow, .film-source")).toHaveCount(0);
     const art = page.getByAltText(scene.alt);
     await expect.poll(() => art.evaluate(img => img.naturalWidth)).toBe(512);
     if (index === 1) {
       await button("Back").click();
-      await expect(page.locator("#frame-title")).toHaveText(film.intro[0].title);
+      await expect(page.locator("#frame-title")).toHaveText(film.intro[0].text);
       await button("Next").click();
-      await expect(page.locator("#frame-title")).toHaveText(scene.title, { timeout: 30000 });
+      await expect(page.locator("#frame-title")).toHaveText(scene.text, { timeout: 30000 });
       await page.reload();
       await button("Continue").click();
-      await expect(page.locator("#frame-title")).toHaveText(scene.title, { timeout: 30000 });
+      await expect(page.locator("#frame-title")).toHaveText(scene.text, { timeout: 30000 });
       await page.screenshot({ path: info.outputPath("earth-archive.png"), animations: "disabled" });
     }
     await button(index === film.intro.length - 1 ? "Open workstation" : "Next").click();
@@ -79,7 +80,7 @@ test("entire flight log survives export, reset, import and reload", async ({
   await expect(tour).toContainText("NOVA · 1 / 7");
   await button("Next").click();
   await button("Back").click();
-  const targets = [".breadcrumb", ".briefing-panel", "#editor", ".explorer-short", "#run", "#result", ".lesson summary"];
+  const targets = [".breadcrumb", ".briefing-panel", "#editor", "[data-act=tables]", "#run", "#result", ".lesson summary"];
   for (const [index, selector] of targets.entries()) {
     await expect(tour).toContainText(`NOVA · ${index + 1} / 7`);
     await expect(page.locator(".spotlight-ring")).toHaveAttribute("data-target", selector);
@@ -102,13 +103,26 @@ test("entire flight log survives export, reset, import and reload", async ({
     ).toBeVisible();
     const editor = page.getByRole("textbox", { name: "SQL query" });
     if (m.id === 1) {
-      await button("Inspect table").click();
+      await editor.fill("SELECT name");
+      await button("Tables Overview").click();
       await expect(
-        page.getByRole("heading", { name: "Database Explorer" }),
+        page.getByRole("heading", { name: "Tables Overview" }),
       ).toBeVisible();
+      const entry=page.locator(".table-entry");
+      await expect(entry).toHaveCount(1);
+      await entry.locator("summary").first().click();
+      await expect(entry).toContainText("Alex Chen");
+      await entry.getByText("Column information").click();
+      await expect(entry).toContainText("Primary key");
       await button("Close dialog").click();
+      await expect(editor).toHaveText("SELECT name");
       for (let n = 1; n <= 3; n++)
         await button("Reveal hint " + n + " of 3").click();
+      await expect(page.locator("#hint-log small")).toHaveCount(3);
+      await expect(editor).toHaveText("SELECT name");
+      await expect(page.locator(".hintbox details")).not.toHaveAttribute("open","");
+      await page.getByText("Show worked solution").click();
+      await expect(page.locator(".hintbox pre")).toHaveText(m.solution);
       await button("Reset Query").click();
       await expect(button("Reveal hint 1 of 3")).toBeVisible();
       await editor.fill("SELEC * FROM astronauts");
@@ -118,6 +132,7 @@ test("entire flight log survives export, reset, import and reload", async ({
     }
     await editor.fill(m.solution);
     await editor.press("Control+Enter");
+    await expect(page.locator("#result .pass")).toHaveCSS("border-top-color","rgb(77, 139, 112)");
     if (m.id === 6) {
       await expect(page.locator("#result")).toContainText(m.reward);
       await button("Mission directory").click();
@@ -127,12 +142,12 @@ test("entire flight log survives export, reset, import and reload", async ({
     }
     const transmission = film.milestones[m.id];
     if (transmission) {
-      await expect(page.locator("#frame-title")).toHaveText(transmission.title);
+      await expect(page.locator("#frame-title")).toHaveText(transmission.text.replace("{count}",m.id));
       await expect.poll(() => page.getByAltText(transmission.alt).evaluate(img => img.naturalWidth)).toBe(512);
       if (m.id === 6) {
         await page.reload();
         await button("Continue").click();
-        await expect(page.locator("#frame-title")).toHaveText(transmission.title);
+        await expect(page.locator("#frame-title")).toHaveText(transmission.text.replace("{count}",m.id));
         await page.screenshot({ path: info.outputPath("earth-command.png"), animations: "disabled" });
       }
       await button("Continue transmission").click();
@@ -145,7 +160,7 @@ test("entire flight log survives export, reset, import and reload", async ({
   await page.screenshot({ path: info.outputPath("chapter-complete.png"), fullPage: true });
   await button("Settings").click();
   await button("Replay · " + film.milestones[3].title).click();
-  await expect(page.locator("#frame-title")).toHaveText(film.milestones[3].title);
+  await expect(page.locator("#frame-title")).toHaveText(film.milestones[3].text);
   await button("Return").click();
   await expect(page.locator(".sprites img")).toHaveCount(4);
   await expect.poll(() => page.locator(".sprites img").evaluateAll(

@@ -1,5 +1,5 @@
 import film from "../../content/cinematics.json";
-import { art, btn, esc, num } from "./ui-kit.js";
+import { art, btn, esc } from "./ui-kit.js";
 
 export const welcomeFrame = film.intro.length - 1;
 export const milestones = film.milestones;
@@ -7,15 +7,11 @@ export const milestones = film.milestones;
 export function cinematic(state, frame, milestone, replaying) {
   const scene = milestone ? milestones[milestone] : film.intro[frame];
   const welcome = !milestone && frame === welcomeFrame;
-  const titleCard = !milestone && frame === welcomeFrame - 1;
-  const archive = !milestone && !welcome && !titleCard;
   const last = welcome || milestone;
   const next = replaying && last ? "Return" : milestone ? "Continue transmission" : welcome ? "Open workstation" : "Next";
-  const station = milestone ? "CHAPTER 01 · THE CHOSEN FEW" : welcome ? "PROJECT ARES · OPERATIONS" : "PROJECT ARES · EARTH ARCHIVE";
-  return `<section class="film framed ${titleCard ? "title-card" : ""}" aria-labelledby="frame-title">
+  return `<section class="film framed eng-film" aria-label="Flight transmission">
     <div class="film-image"><img src="${art(scene.art)}" width="512" height="288" alt="${esc(scene.alt)}"></div>
-    <div class="film-copy"><div class="film-source"><span class="eyebrow">${esc(scene.voice)}${archive ? " · " + num(frame + 1) + " / 05" : ""}</span><span class="micro">${station}</span></div>
-    <h2 id="frame-title" tabindex="-1">${esc(scene.title)}</h2><p>${esc(scene.text.replace("{count}", state.completed))}</p>
+    <div class="film-copy"><p id="frame-title" tabindex="-1">${esc(scene.text.replace("{count}", state.completed))}</p>
     <div class="film-controls"><div class="buttons">${!milestone && frame ? btn("film-back","Back","secondary") : ""}${btn("film-next",next,"primary")}${!milestone && !welcome ? btn("film-skip","Skip Intro","linkbutton") : ""}</div>
     <label>Music <input class="score-volume" aria-label="Music volume" type="range" min="0" max="100" value="${state.volume}"></label></div></div></section>`;
 }

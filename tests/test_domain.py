@@ -91,5 +91,18 @@ class DomainTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(guide[m["guide"]-1]["id"],m["guide"])
             if m["solution"]:
                 self.assertEqual(len(m["hints"]),3)
-                self.assertEqual(m["hints"][2],m["solution"])
+                self.assertNotIn(m["solution"], m["hints"])
+                self.assertTrue(guide[m["guide"]-1]["result"])
+                self.assertNotEqual(guide[m["guide"]-1]["example"],m["solution"])
 
+        engineering = json.loads((ROOT / "content/engineering.json").read_text())
+        for mission in engineering["missions"]:
+            with self.subTest(mission=mission["title"]):
+                hints = mission["hints"]
+                steps = hints if isinstance(hints[0], list) else [hints]
+                self.assertEqual(len(steps), len(mission["objectives"]))
+                for group in steps:
+                    self.assertEqual(len(group), 3)
+                    self.assertTrue(all(group))
+                for field in ("explanation", "syntax", "example", "result"):
+                    self.assertTrue(mission[field])

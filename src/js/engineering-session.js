@@ -176,16 +176,20 @@ export class EngineeringSession {
         if (s.tours.includes(value)) return {};
         s.tours.push(value);
       } else if (action === "consult") {
+        // Original version-4 records used null for opening the recipe book.
+        const section = value ?? "recipes";
+        if (!["inventory", "recipes"].includes(section))
+          throw new Error("Unknown inventory section.");
         if (
           s.mission !== 11 ||
           s.passed ||
           s.scene ||
-          s.inspected.includes("recipes")
+          s.inspected.includes(section)
         )
           return {};
-        s.inspected.push("recipes");
+        s.inspected.push(section);
         if (
-          s.inspected.includes("inventory") &&
+          s.inspected.length === 2 &&
           this.rows.spacecraft.every((r) => r.installed)
         )
           s.passed = true;
@@ -261,6 +265,17 @@ export class EngineeringSession {
     if (decision.clear) await tx.exec("DELETE FROM engineering.crafting");
     this.state = next;
     this.rows = decision.stock.length ? await snapshot(tx) : after;
-    return { ...decision, preview: report.preview };
+    const success =
+      decision.advance ||
+      Boolean(decision.product) ||
+      (stmt.name === "spacecraft" && stmt.type === "update");
+    const gradedReport =
+      stmt.type === "select" &&
+      Boolean(data.missions[s.mission - 1].queries[s.step]);
+    return {
+      ...decision,
+      accepted: success || (gradedReport ? false : null),
+      preview: report.preview,
+    };
   }
 }
