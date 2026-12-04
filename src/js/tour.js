@@ -1,7 +1,7 @@
 import { art, esc, table } from "./ui-kit.js";
 import roster from "../../content/roster.json";
 
-const steps = [
+const flightSteps = [
   [".breadcrumb", "Mission overview", "Open Mission directory here to see completed operations, your next assignment and the chapters ahead."],
   [".briefing-panel", "Mission briefing", "My transmission explains why the crew needs this report. Mission objective specifies the exact fields and records to return."],
   ["#editor", "SQL editor", "Write your own query in this console. SQL is the language we use to ask the flight database questions."],
@@ -11,7 +11,7 @@ const steps = [
   [".lesson summary", "SQL learning support", "Open Learning for explanations and underlined new syntax. NOVA Assistance just below it offers three optional hints, from a concept to the full solution."]
 ];
 
-export function startTour({ save, onClose } = {}) {
+export function startTour({ save, onClose, steps=flightSteps } = {}) {
   const dialog = document.createElement("dialog");
   dialog.className = "nova-tour";
   dialog.setAttribute("aria-labelledby","tour-title");

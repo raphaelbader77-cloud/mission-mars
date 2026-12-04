@@ -46,11 +46,13 @@ Spalten müssen in der geforderten Reihenfolge erscheinen. Der Prüfer verfolgt 
 
 Der Export enthält alle veränderlichen Kapitel-1-Daten. Die Version `ares-13-v1` kennzeichnet das unveränderliche Personalverzeichnis. Für einen Wechsel der Adresse, des Browserprofils oder des Geräts dient der Export als Transportformat.
 
-## Erweiterung um Kapitel 2
+## Fertigung und Spielstand in Kapitel 2
 
-Der Kapitelplan in `content/chapters.json` enthält die fünf geplanten Kapitel. Vier sind aktuell nur im Verzeichnis sichtbar. Für die erste schreibende Mission sollten Inventar, Zutaten und Rezeptmengen als relationale Tabellen modelliert werden. Die neue Mission kann dieselbe Oberfläche sowie die Übergabe von Befehlen an Python verwenden.
+Die Werft verwendet fünf PostgreSQL-Tabellen. `inventory` enthält verfügbare Einheiten, `warehouse` das geprüfte Altmaterial, `crafting` die editierbaren Eingabezeilen, `recipes` je eine Zeile pro Produkt und Zutat und `spacecraft` den Einbau- und Prüfstatus. Der SQL-Parser begrenzt den Zugriff auf die im Auftrag freigegebenen Tabellen und Operationen. Leseaufträge laufen gegen den echten Bestand und einen zweiten Bestand mit zusätzlichen Grenzfällen.
 
-Eine Schreibmission benötigt eine eigene Ausführungsstrategie. Sie führt die erlaubte Änderung in einer Transaktion aus, prüft vorherigen und neuen Zustand und übernimmt Materialien, Ergebnis und Missionsfortschritt gemeinsam. Bei einem Fehlversuch rollt sie die Transaktion zurück. Das Kapitel-1-Lesemodell dient weiterhin allen SELECT-Aufgaben. Für veränderliche Inventardaten braucht das Austauschformat eine neue Version mit einer Migration alter Spielstände.
+`EngineeringSession` führt jeden Auftrag in einer PGlite-Transaktion aus. Python vergleicht in `EngineeringChapter` den Vorher- und Nachher-Zustand. `RecipeBook` summiert doppelte Zutaten und erkennt Rezepte unabhängig von der Eingabereihenfolge. Erst bei einem vollständigen Rezept mit ausreichendem Bestand schreibt der Worker Verbrauch, Produkt und geleertes Fach. `SpacecraftAssembly` prüft vor dem Einbau, ob eine tatsächlich hergestellte Einheit verfügbar ist, und verbraucht sie. Die Anzeige liest den bestätigten Tabellenzustand.
+
+Spielstände der Versionen 1–3 verwenden weiter den bisherigen Import. Mit Beginn der Werft speichert Version 4 zusätzlich ein Protokoll bestätigter Kapitelaktionen in derselben Transaktion wie die geänderten Tabellen. Beim Wiederherstellen spielt die Werft dieses gegen frische Tabellen ab und prüft Herstellung und Einbau erneut. Ein Checkpoint setzt das Protokoll auf den Missionsanfang zurück. Fehler beim Import oder Schreiben führen zum Rollback. Die Ladezeit wächst mit der Anzahl gespeicherter Aktionen.
 
 ## Vorschlag für eine Klassendemonstration
 

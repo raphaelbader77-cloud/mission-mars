@@ -33,6 +33,17 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser
+      - name: Package playable review copy
+        if: github.event_name == 'pull_request'
+        run: |
+          mkdir -p review
+          cp -r dist play.py tests/fixtures/crew-ready.json review/
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request'
+        with:
+          name: mission-mars-playable-preview
+          path: review/
+          retention-days: 30
       - uses: actions/upload-pages-artifact@v4
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:

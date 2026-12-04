@@ -9,7 +9,7 @@
     "prebuild": "node scripts/vendor.mjs",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "python3 -m unittest discover -s tests && node --test tests/queries.test.mjs",
+    "test": "python3 -m unittest discover -s tests && node --test tests/*.test.mjs",
     "test:browser": "playwright test"
   },
   "dependencies": {

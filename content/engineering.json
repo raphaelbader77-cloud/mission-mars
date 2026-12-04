@@ -1,0 +1,466 @@
+{
+  "inventory": [
+    [
+      "Iron",
+      30,
+      "Metal"
+    ],
+    [
+      "Copper",
+      20,
+      "Metal"
+    ],
+    [
+      "Aluminium",
+      25,
+      "Metal"
+    ],
+    [
+      "Lithium",
+      12,
+      "Chemical"
+    ],
+    [
+      "Silicon",
+      15,
+      "Electronic"
+    ],
+    [
+      "Titanium",
+      10,
+      "Metal"
+    ],
+    [
+      "Carbon Fiber",
+      8,
+      "Composite"
+    ],
+    [
+      "Glass",
+      10,
+      "Other"
+    ]
+  ],
+  "warehouse": [
+    [
+      "Solar Cell",
+      20,
+      95,
+      "SC1"
+    ],
+    [
+      "Solar Panel",
+      4,
+      92,
+      "SP2"
+    ],
+    [
+      "Solar Cable",
+      30,
+      85,
+      "SL3"
+    ],
+    [
+      "Oxygen Tank",
+      8,
+      98,
+      "OT1"
+    ],
+    [
+      "Fuel Tank",
+      6,
+      96,
+      "FT1"
+    ],
+    [
+      "Circuit Board",
+      15,
+      90,
+      "CB1"
+    ],
+    [
+      "Damaged Battery",
+      3,
+      25,
+      "DB1"
+    ],
+    [
+      "Damaged Sensor",
+      2,
+      15,
+      "NS12"
+    ],
+    [
+      "Navigation Sensor",
+      5,
+      88,
+      "NS2"
+    ],
+    [
+      "Thermal Shield",
+      4,
+      97,
+      "TS1"
+    ]
+  ],
+  "recipes": [
+    [
+      "Battery",
+      9,
+      {
+        "Lithium": 2,
+        "Copper": 1
+      }
+    ],
+    [
+      "Circuit Board",
+      10,
+      {
+        "Silicon": 2,
+        "Copper": 1
+      }
+    ],
+    [
+      "Metal Frame",
+      10,
+      {
+        "Iron": 3,
+        "Aluminium": 2
+      }
+    ],
+    [
+      "Power Module",
+      10,
+      {
+        "Battery": 1,
+        "Circuit Board": 1,
+        "Metal Frame": 1
+      }
+    ],
+    [
+      "Life Support",
+      11,
+      {
+        "Metal Frame": 1,
+        "Circuit Board": 1,
+        "Titanium": 2
+      }
+    ],
+    [
+      "Navigation System",
+      11,
+      {
+        "Battery": 1,
+        "Circuit Board": 2,
+        "Glass": 2
+      }
+    ]
+  ],
+  "systems": [
+    "Power Module",
+    "Life Support",
+    "Navigation System"
+  ],
+  "scenes": {
+    "opening": [
+      [
+        "silence",
+        "Ruined factories lie silent under a polluted sky.",
+        "The industries that once powered humanity have fallen silent. Resources are scarce. Supply chains have collapsed."
+      ],
+      [
+        "hangar",
+        "The unfinished ARES spacecraft rests above a web of scaffolding.",
+        "Deep inside the ARES Engineering Facility stands humanity's last hope. An unfinished spacecraft."
+      ],
+      [
+        "salvage",
+        "An engineer recovers electronics from a broken machine.",
+        "With no factories left to rely on, we must build with what remains. Every component matters."
+      ],
+      [
+        "control",
+        "Alex Chen watches the ship from engineering control.",
+        "The engineers are ready. The crew is waiting. It is your responsibility to give them a ship capable of reaching Mars."
+      ]
+    ],
+    "delivery": [
+      [
+        "warehouse",
+        "Damaged instruments fill the warehouse shelves.",
+        "We can't rely on old technology forever. It's time to build something new."
+      ],
+      [
+        "truck",
+        "A loaded transport reaches the engineering bay.",
+        "This may be the last shipment we ever receive from Earth."
+      ]
+    ],
+    "power": [
+      [
+        "power",
+        "Lights glow along the hull for the first time.",
+        "Power systems online. Commander, she's alive."
+      ]
+    ],
+    "ending": [
+      [
+        "sunrise",
+        "The completed spacecraft rolls onto the launchpad at sunrise.",
+        "For generations, humanity took everything from Earth.\n\nNow, from what little remains, we have built something extraordinary.\n\nA spacecraft. A chance. A future.\n\nThe next step is leaving everything behind."
+      ]
+    ]
+  },
+  "missions": [
+    {
+      "title": "What Remains",
+      "dialogue": "We can't order new components anymore. What you see in this warehouse is what we have left. Let's make it count.",
+      "objectives": [
+        "Return every column for the metals in inventory."
+      ],
+      "queries": [
+        "SELECT * FROM inventory WHERE category = 'Metal'"
+      ],
+      "focus": [],
+      "lesson": "Read the inventory",
+      "explanation": "Each inventory row records one material. Use its category to find the stock Alex can send to the metal shop.",
+      "example": "SELECT * FROM inventory\nWHERE category = 'Composite';",
+      "hints": [
+        "Inspect the categories in Stock on hand.",
+        "Keep all columns with *.",
+        "Filter the category column for 'Metal'."
+      ]
+    },
+    {
+      "title": "Harvesting the Sun",
+      "dialogue": "The ship will fly beyond any charging station. Find our solar equipment before the salvage crew packs up.",
+      "objectives": [
+        "Find every warehouse row whose item name starts with Solar."
+      ],
+      "queries": [
+        "SELECT * FROM warehouse WHERE item LIKE 'Solar%'"
+      ],
+      "focus": [
+        "LIKE",
+        "%"
+      ],
+      "lesson": "Match a prefix",
+      "explanation": "LIKE matches a pattern. A percent sign stands for any number of characters, including none.",
+      "example": "SELECT * FROM warehouse\nWHERE item LIKE 'Thermal%';",
+      "hints": [
+        "Work in warehouse, where equipment has an item name.",
+        "Match the start of the name.",
+        "Put % after Solar inside the quotes."
+      ]
+    },
+    {
+      "title": "Eyes of the Ship",
+      "dialogue": "A sensor that fits the wrong connector is useless. Locate the sensors, then narrow the list to the short NS connector code.",
+      "objectives": [
+        "Find all warehouse rows containing Sensor anywhere in the item name.",
+        "Use the one-character wildcard to find warehouse codes starting with NS followed by exactly one character."
+      ],
+      "queries": [
+        "SELECT * FROM warehouse WHERE item LIKE '%Sensor%'",
+        "SELECT * FROM warehouse WHERE code LIKE 'NS_'"
+      ],
+      "focus": [
+        "LIKE",
+        "%",
+        "_"
+      ],
+      "lesson": "Read the equipment codes",
+      "explanation": "A percent sign can span a whole word. An underscore matches exactly one character. NS2 fits a single-slot connector, but NS12 does not.",
+      "example": "SELECT * FROM warehouse\nWHERE code LIKE 'CB_';",
+      "hints": [
+        "Look at item for the first report and code for the second.",
+        "Surround a fragment with % on both sides.",
+        "For the connector, put one underscore immediately after NS."
+      ]
+    },
+    {
+      "title": "Essential Materials",
+      "dialogue": "Our welders can patch the ribs of the hull, but they need three particular metals. Pull their stock records.",
+      "objectives": [
+        "Return all inventory columns for Iron, Copper and Aluminium."
+      ],
+      "queries": [
+        "SELECT * FROM inventory WHERE material IN ('Iron','Copper','Aluminium')"
+      ],
+      "focus": [
+        "IN"
+      ],
+      "lesson": "Match a list",
+      "explanation": "IN replaces several equality conditions joined by OR when they all compare the same column.",
+      "example": "SELECT * FROM inventory\nWHERE material IN ('Glass', 'Silicon');",
+      "hints": [
+        "Look up individual material names.",
+        "A list goes inside parentheses.",
+        "Separate the three quoted names with commas."
+      ]
+    },
+    {
+      "title": "Can We Trust It?",
+      "dialogue": "Every salvaged part carries an inspection grade. Send the middle band to our bench. The highest grades are already cleared.",
+      "objectives": [
+        "Return all warehouse rows with quality from 85 through 95, including both ends."
+      ],
+      "queries": [
+        "SELECT * FROM warehouse WHERE quality BETWEEN 85 AND 95"
+      ],
+      "focus": [
+        "BETWEEN",
+        "AND"
+      ],
+      "lesson": "Inspect a range",
+      "explanation": "BETWEEN includes both boundary values. Only the equipment inside the specified band goes to the bench.",
+      "example": "SELECT * FROM warehouse\nWHERE quality BETWEEN 40 AND 70;",
+      "hints": [
+        "Use the numeric quality column.",
+        "Include 85 and 95.",
+        "Put the lower bound before AND."
+      ]
+    },
+    {
+      "title": "The Last Delivery",
+      "dialogue": "There's nickel beneath that tarpaulin. Put all fifteen units on the books before the truck leaves the bay.",
+      "objectives": [
+        "Insert 15 units of Nickel into inventory with category Metal. The database assigns its id."
+      ],
+      "queries": [],
+      "focus": [
+        "INSERT",
+        "INTO",
+        "VALUES"
+      ],
+      "lesson": "Record a delivery",
+      "explanation": "Name the destination columns. Supply one value per column, in the same order. The inventory and change receipt update together.",
+      "example": "INSERT INTO inventory (material, quantity, category)\nVALUES ('Zinc', 4, 'Metal');",
+      "hints": [
+        "Add a new row rather than editing an old one.",
+        "Leave id out of the column list.",
+        "Nickel and Metal are text. Use 15 as a number."
+      ]
+    },
+    {
+      "title": "Recovered Resources",
+      "dialogue": "The crew stripped ten more units of copper from an elevator motor. Add them to the twenty already on the shelf.",
+      "objectives": [
+        "Increase Copper by 10 in inventory. Leave every other record as it is."
+      ],
+      "queries": [],
+      "focus": [
+        "UPDATE",
+        "SET",
+        "+"
+      ],
+      "lesson": "Adjust existing stock",
+      "explanation": "SET calculates a new value from the old one. Without WHERE, the same change would reach every row.",
+      "example": "UPDATE inventory\nSET quantity = quantity + 2\nWHERE material = 'Iron';",
+      "hints": [
+        "Change the existing Copper row.",
+        "Read the old quantity on the right of SET.",
+        "Choose the row with WHERE material = 'Copper'."
+      ]
+    },
+    {
+      "title": "Beyond Repair",
+      "dialogue": "Two red tags came back from inspection. Their electronics might short the bus. Remove all equipment graded below thirty from the warehouse manifest.",
+      "objectives": [
+        "Delete every warehouse row with quality below 30."
+      ],
+      "queries": [],
+      "focus": [
+        "DELETE",
+        "FROM"
+      ],
+      "lesson": "Remove failed equipment",
+      "explanation": "DELETE removes whole rows. UPDATE changes values inside a row. DELETE without WHERE would empty the warehouse. The terminal rolls back unsafe attempts.",
+      "example": "DELETE FROM warehouse\nWHERE quality < 10;",
+      "hints": [
+        "Use the warehouse, not inventory.",
+        "Select the unsafe rows with a strict less-than comparison.",
+        "Keep the quality condition on your DELETE."
+      ]
+    },
+    {
+      "title": "First Spark",
+      "dialogue": "We've tested the last factory battery. It's dead. Let's build a fresh cell from the lithium and copper in our stores.",
+      "objectives": [
+        "Manufacture one Battery by staging its ingredients in crafting."
+      ],
+      "queries": [],
+      "focus": [
+        "VALUES",
+        ","
+      ],
+      "lesson": "Stage several ingredients",
+      "explanation": "Each pair inside VALUES is a row. When the station matches a recipe, it consumes the stock, clears the tray and returns one finished product.",
+      "example": "INSERT INTO crafting (material, quantity)\nVALUES ('Lithium', 2), ('Copper', 1);",
+      "hints": [
+        "Open the Recipe Book for exact amounts.",
+        "The tray may be filled in one statement or one row at a time.",
+        "To correct a staged quantity, UPDATE crafting or remove that row with DELETE."
+      ]
+    },
+    {
+      "title": "Bringing It to Life",
+      "dialogue": "I can see my breath inside that hull. Build the frame and board in either order, then fit our first working power system.",
+      "objectives": [
+        "Build a Circuit Board and a Metal Frame. Combine them with a Battery into a Power Module, then install it in spacecraft."
+      ],
+      "queries": [],
+      "focus": [],
+      "lesson": "Build and install",
+      "explanation": "The Recipe Book shows which parts feed each system. Installation uses one manufactured system from inventory. Set installed to TRUE for its spacecraft row.",
+      "example": "UPDATE spacecraft SET installed = TRUE\nWHERE system = 'system name';",
+      "hints": [
+        "Read the parts lists for the board and frame.",
+        "Use the completed intermediate parts as the next recipe's ingredients.",
+        "After manufacturing, update the installed field for the Power Module."
+      ]
+    },
+    {
+      "title": "Keeping Us Alive",
+      "dialogue": "The lights are on. Now give the crew air to breathe and a way to find Mars. Pick a system and trace its parts back to stock.",
+      "objectives": [
+        "Inspect your inventory and the recipes, then manufacture and install Life Support and Navigation System in either order."
+      ],
+      "queries": [],
+      "focus": [],
+      "lesson": "Plan two independent systems",
+      "explanation": "Inspection queries are always available. Check your inventory, then consult the recipes table or Recipe Book. Installed hardware leaves the stockroom.",
+      "example": "SELECT * FROM recipes\nWHERE product = 'Life Support';",
+      "hints": [
+        "Check which intermediate parts are still on the shelf.",
+        "Make two Circuit Boards for navigation and one for life support.",
+        "Install each completed product by updating its own spacecraft row."
+      ]
+    },
+    {
+      "title": "Our Only Chance",
+      "dialogue": "Launch control is on the line. They need the open work orders, unsafe equipment, low stores and final delivery on one signed handover.",
+      "objectives": [
+        "Return all spacecraft rows where installed is false.",
+        "Return all warehouse rows with quality below 70.",
+        "Return all inventory rows with fewer than 10 units.",
+        "Record the final delivery of 4 Seal Kit units in inventory with category Supply.",
+        "Mark every installed spacecraft system verified using UPDATE and WHERE."
+      ],
+      "queries": [
+        "SELECT * FROM spacecraft WHERE installed = FALSE",
+        "SELECT * FROM warehouse WHERE quality < 70",
+        "SELECT * FROM inventory WHERE quantity < 10"
+      ],
+      "focus": [],
+      "lesson": "Sign the handover",
+      "explanation": "An empty inspection is a valid report. The flight release requires physical installations, a recorded delivery and verified systems.",
+      "example": "SELECT * FROM spacecraft;",
+      "hints": [
+        "Check the current objective above the console after each report.",
+        "The final stock record needs material, quantity and category.",
+        "For the sign-off update verified to TRUE only where installed is TRUE."
+      ]
+    }
+  ]
+}

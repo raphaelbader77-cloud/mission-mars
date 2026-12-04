@@ -38,11 +38,11 @@ export function directory(s) {
     "Chapter Selection",
     `<div class="chapterfirst"><span class="eyebrow">CHAPTER 01 &nbsp; · &nbsp; ${s.completed}/${missions.length} COMPLETE</span><h3>The Chosen Few</h3><p>Earth · ARES Space Center</p>
  ${missions.map((m) => btn("mission-select", `<span class="idx">${num(m.id)}</span><span>${esc(m.title)}</span><small>${m.id <= s.completed ? "REPLAY" : m.id === s.completed + 1 ? "OPEN" : "LOCKED"}</small>`, "directory-row", `data-id="${m.id}" ${m.id > s.completed + 1 ? "disabled" : ""}`)).join("")}
- ${s.completed === missions.length ? btn("summary", "View flight crew", "primary") : ""}</div><div class="cap">PLANNED CHAPTERS</div>${chapters
-   .slice(1)
+ ${s.completed === missions.length ? btn("summary", "View flight crew", "primary") : ""}</div><div class="chapterfirst"><span class="eyebrow">CHAPTER 02 · ${s.engineering?.done?"COMPLETE":s.completed===missions.length?"UNLOCKED":"LOCKED"}</span><h3>Building the Future</h3><p>${s.engineering?"Engineering work order "+s.engineering.mission+" of 12.":"Build and install the systems that will take the crew to Mars."}</p>${btn("eng-start",s.engineering?"Continue Chapter 2":"Enter Chapter 2","primary",s.completed===missions.length && !s.pending_film?"":"disabled")}</div><div class="cap">PLANNED CHAPTERS</div>${chapters
+   .slice(2)
    .map(
      ([title, place, story], i) =>
-       `<details class="guide-entry"><summary><span>${num(i + 2)} &nbsp; ${esc(title)}</span><small>${icon("lock", 11)} LOCKED</small></summary><p>${esc(place)}. ${esc(story)}</p><small>Coming in a future expansion.</small></details>`,
+       `<details class="guide-entry"><summary><span>${num(i + 3)} &nbsp; ${esc(title)}</span><small>${icon("lock", 11)} LOCKED</small></summary><p>${esc(place)}. ${esc(story)}</p><small>Coming in a future expansion.</small></details>`,
    )
    .join("")}`,
   );

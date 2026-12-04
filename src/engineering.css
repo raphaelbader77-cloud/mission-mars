@@ -1,0 +1,373 @@
+.eng-head {
+  display: grid;
+  grid-template-columns: minmax(230px, 36%) 1fr;
+  min-height: 152px;
+  background: #131d2d;
+  overflow: hidden;
+}
+.eng-head > img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  image-rendering: pixelated;
+  object-position: 50% 55%;
+}
+.eng-head > div {
+  align-self: center;
+  padding: 18px clamp(20px, 3vw, 46px);
+}
+.eng-head h2 {
+  font-size: clamp(28px, 3.6vw, 52px);
+  line-height: 1.05;
+  margin: 9px 0 16px;
+}
+.eng-film .film-copy p {
+  font-size: clamp(18px, 2.1vw, 27px);
+  margin: 0 0 18px;
+  max-width: 60ch;
+}
+.eng-film {
+  animation: eng-fade 0.34s ease-out;
+}
+@keyframes eng-fade {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.engineering .paneltitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.engineering .paneltitle small,
+.station-body > small,
+.stock-tile small,
+.socket-list small,
+.ingredient small {
+  color: #acc0cd;
+  font-size: 12px;
+}
+.stock-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(137px, 1fr));
+  gap: 6px;
+  padding: 12px;
+}
+.stock-tile {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #344459;
+  background: #132131;
+  padding: 6px;
+  min-width: 0;
+}
+.stock-tile strong,
+.stock-tile small,
+.ingredient small {
+  display: block;
+}
+.stock-tile strong {
+  font-size: 14px;
+  line-height: 1.16;
+}
+.stock-tile b {
+  margin-left: auto;
+  color: #ffe1ae;
+  font-family: "IBM Plex Mono", monospace;
+}
+.stock-icon {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  vertical-align: middle;
+  background-image: url("../public/art/engineering/items.png");
+  background-size: 512px 32px;
+  background-position: calc(var(--item) * -32px) 0;
+  image-rendering: pixelated;
+}
+.station-body,
+.eng-result > p,
+.eng-result > ul,
+.eng-result > .manufactured {
+  margin: 12px 16px;
+}
+.station-body > small {
+  display: block;
+  margin: 8px 0 14px;
+}
+.tray {
+  border: 1px dashed #6c7e82;
+  padding: 12px;
+  color: #cedbe3;
+  background: #122030;
+}
+.tray span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: 12px;
+}
+.eng-result ul {
+  list-style: none;
+  padding: 0;
+}
+.eng-result > .primary {
+  margin: 0 16px 12px;
+}
+.delta,
+.ingredient,
+.socket-list > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 0;
+  border-bottom: 1px solid #344257;
+}
+.delta span,
+.socket-list small {
+  margin-left: auto;
+}
+.delta.added,
+.manufactured {
+  color: #9ae1bd;
+}
+.delta.removed,
+.short {
+  color: #ffae93 !important;
+}
+.delta.updated {
+  color: #ffdc9d;
+}
+.manufactured {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.fabrication-line {
+  position: relative;
+  overflow: hidden;
+  width: 144px;
+  height: 42px;
+  background: #101b27;
+  border: 1px solid #384a5a;
+  border-bottom: 5px double #788694;
+}
+.feed-parts,
+.finished-part,
+.fabrication-head {
+  position: absolute;
+}
+.feed-parts {
+  top: 5px;
+  left: 4px;
+  opacity: 0.5;
+  display: flex;
+  animation: feed 0.72s steps(6) both;
+}
+.feed-parts .stock-icon {
+  width: 24px;
+  margin-right: -4px;
+}
+.finished-part {
+  top: 4px;
+  right: 8px;
+  animation: release-part 0.72s steps(4) both;
+}
+.fabrication-head {
+  left: 72px;
+  top: -3px;
+  width: 16px;
+  height: 16px;
+  background: #b99771;
+  border: 3px solid #6b6d7a;
+  border-bottom-color: #f8c285;
+  animation: press-part 0.72s steps(4);
+}
+@keyframes feed {
+  0% {
+    transform: translateX(-12px);
+    opacity: 1;
+  }
+  55%,
+  100% {
+    transform: translateX(30px);
+    opacity: 0;
+  }
+}
+@keyframes press-part {
+  40%,
+  60% {
+    transform: translateY(13px);
+    box-shadow: 0 5px 4px #fca65f;
+  }
+}
+@keyframes release-part {
+  0%,
+  55% {
+    opacity: 0;
+    transform: translateX(-25px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fabrication-line * {
+    animation: none;
+  }
+}
+.still .fabrication-line * {
+  animation: none;
+}
+.recipes {
+  display: grid;
+  gap: 12px;
+}
+.recipes article {
+  padding: 12px;
+  background: #152336;
+  border: 1px solid #46566c;
+}
+.recipes h3 {
+  margin: 0 0 6px;
+}
+.ingredient > span {
+  flex: 1;
+}
+.ingredient > b {
+  font-size: 14px;
+}
+.hull {
+  position: relative;
+  overflow: hidden;
+}
+.hull > img,
+.end-art {
+  width: 100%;
+  display: block;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+.end-art {
+  max-height: 410px;
+}
+.socket {
+  position: absolute;
+  display: block;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #a09e98;
+  background: #363d4c;
+  box-shadow: 0 0 0 2px #18232d;
+}
+.socket.online {
+  background: #95fae6;
+  border-color: #f9fff3;
+  box-shadow: 0 0 10px 3px #54d8c6;
+}
+.socket-0 {
+  left: 20%;
+  top: 48%;
+}
+.socket-1 {
+  left: 54%;
+  top: 48%;
+}
+.socket-2 {
+  left: 81%;
+  top: 45%;
+}
+.socket-list {
+  padding: 5px 12px;
+}
+.eng-recovery {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.launch-manifest {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 8px;
+}
+.launch-manifest div {
+  background: #172534;
+  padding: 12px;
+  border: 1px solid #425166;
+}
+.launch-manifest dd {
+  margin: 4px 0;
+  color: #a3e6ca;
+  font-weight: bold;
+}
+.engineering details pre,
+.recipes pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .eng-head {
+    grid-template-columns: 1fr;
+  }
+  .eng-head > img {
+    height: 110px;
+  }
+  .eng-head > div {
+    padding: 15px;
+  }
+  .ingredient {
+    flex-wrap: wrap;
+  }
+  .engineering.workarea {
+    display: flex;
+    flex-direction: column;
+  }
+  .engineering .left-pane,
+  .engineering .right-pane {
+    display: contents;
+  }
+  .engineering .briefing-panel {
+    order: 0;
+  }
+  .engineering .lesson {
+    order: 1;
+  }
+  .engineering #eng-console {
+    order: 2;
+  }
+  .engineering #eng-result {
+    order: 3;
+  }
+  .engineering #station {
+    order: 4;
+  }
+  .engineering #stock {
+    order: 5;
+  }
+  .engineering #assembly {
+    order: 6;
+  }
+  .engineering .hintbox {
+    order: 7;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eng-film,
+  .manufactured {
+    animation: none;
+  }
+}
+.still .eng-film,
+.still .manufactured {
+  animation: none;
+}

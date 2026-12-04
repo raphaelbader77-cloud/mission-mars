@@ -1,4 +1,6 @@
 import { cinematic, welcomeFrame, score } from "./cinematic.js";
+import {engineeringScreen, engineeringFilm, engineeringEnd, recipeBook, schemaPanel, engineeringGuide, tourMenu, tours, tourAt} from "./engineering-view.js";
+import "../engineering.css";
 import { startTour } from "./tour.js";
 import { teachingCode } from "./learning.js";
 import guideEntries from "../../content/guide.json";
@@ -59,8 +61,11 @@ function paint() {
   editor?.destroy();
   editor = null;
   const content =
-    screen === "menu"
-      ? menu(state)
+    screen === "engineering"
+      ? engineeringScreen(state.engineering,output,hints)
+      : screen === "engineering-film" ? engineeringFilm(state.engineering)
+      : screen === "engineering-end" ? engineeringEnd()
+      : screen === "menu" ? menu(state)
       : inFilm()
         ? cinematic(state, replay?.frame ?? state.intro_frame, replay?.milestone ?? (screen === "film" ? state.pending_film : 0), Boolean(replay))
         : screen === "final"
@@ -73,25 +78,25 @@ function paint() {
     foot() +
     "</main>";
   toolbar();
-  score(inFilm(), state.volume);
+  score(inFilm() || screen === "engineering-film", state.volume);
   window.scrollTo(0, 0);
   document.querySelector("#frame-title")?.focus({ preventScroll:true });
-  if (screen === "mission") {
-    const m = mission();
+  if (screen === "mission" || screen === "engineering") {
+    const eng = screen === "engineering";
+    const key = eng ? "eng-"+state.engineering.mission : mission().id;
     const target = $("editor");
     import("./editor.js")
       .then(({ buildEditor }) => {
         if (!target.isConnected) return;
         editor = buildEditor(
           target,
-          drafts.get(m.id) ?? "",
-          () => dispatch("run"),
-          (val) => drafts.set(m.id, val),
+          drafts.get(key) ?? "",
+          () => dispatch(eng ? "eng-run" : "run"),
+          (val) => drafts.set(key, val),
         );
       })
       .catch((e) => notify(e.message));
-    renderHints();
-    renderResult();
+    if (!eng) { renderHints(); renderResult(); }
   }
 }
 function enter(next) {
@@ -158,7 +163,28 @@ async function startNew() {
 function launchTour() {
   startTour({ save: () => send("tour-done") });
 }
+function engineeringTour(id) {
+  closeModal();
+  startTour({steps:tours[id],save:()=>send("eng-tour",id)});
+}
+function engineeringResume() {
+  const s=state.engineering;
+  enter(s.scene ? "engineering-film" : s.done ? "engineering-end" : "engineering");
+  const id=tourAt(s.mission);
+  if(screen==="engineering" && id && !s.tours.includes(id)) engineeringTour(id);
+}
+function refreshWorkbench() {
+  const template=document.createElement("template");
+  template.innerHTML=engineeringScreen(state.engineering,output,hints);
+  for(const selector of [".eng-head .segments",".engineering .objective",".engineering .hintbox","#eng-result","#stock","#station","#assembly"]) {
+    const current=document.querySelector(selector), replacement=template.content.querySelector(selector);
+    if(current && replacement && (selector==="#eng-result" || current.outerHTML!==replacement.outerHTML))
+      current.replaceWith(replacement);
+  }
+  document.querySelector('[data-act="eng-run"]').disabled=state.engineering.passed;
+}
 function resume() {
+  if(state.engineering) { engineeringResume(); return; }
   if (!state.intro_seen) enter("brief");
   else if (state.pending_film === state.current) enter("film");
   else if (state.completed === missions.length && state.current === missions.length) enter("final");
@@ -182,6 +208,40 @@ async function attempt(value) {
 }
 async function handler(action, el) {
   switch (action) {
+    case "eng-start":
+      await ensure();
+      if (!state.engineering) await send("eng-start");
+      engineeringResume();
+      break;
+    case "eng-back": case "eng-forward": case "eng-skip":
+      await send("eng-scene", {"eng-back":"back","eng-forward":"next","eng-skip":"skip"}[action]);
+      engineeringResume();
+      break;
+    case "eng-run":
+      if(editor && !state.engineering.passed) {
+        output=await send("eng-run",editor.state.doc.toString());
+        tone(output.product?"fabricate":output.error?"bad":output.advance?"ok":"click",state.sound);
+        refreshWorkbench();
+      }
+      break;
+    case "eng-hint": hints=Math.min(3,hints+1); refreshWorkbench(); break;
+    case "eng-schema": modal("Engineering database",schemaPanel(state.engineering)); break;
+    case "eng-book":
+      if(state.engineering.mission===11 && !state.engineering.passed && !state.engineering.inspected.includes("recipes")) {
+        await send("eng-consult");
+        refreshWorkbench();
+      }
+      modal("Recipe Book",recipeBook(state.engineering)); break;
+    case "eng-next": await send("eng-next"); engineeringResume(); break;
+    case "eng-tour": engineeringTour(el.dataset.tour); break;
+    case "eng-tours": modal("Engineering tutorials",tourMenu(state.engineering)); break;
+    case "eng-reset-prompt":
+      confirmPanel("Restore this mission?", "Restore stock, the tray and work orders to the beginning of this mission.", "eng-reset-mission", "Restore mission"); break;
+    case "eng-restart-prompt":
+      confirmPanel("Restart Chapter 2?", "Return to the first warehouse inspection with fresh supplies. Your flight crew stays on the manifest.", "eng-restart", "Restart engineering"); break;
+    case "eng-reset-mission": case "eng-restart":
+      await send(action); for(const key of drafts.keys()) if(String(key).startsWith("eng-")) drafts.delete(key);
+      engineeringResume(); break;
     case "home":
       enter("menu");
       break;
@@ -189,7 +249,8 @@ async function handler(action, el) {
       closeModal();
       break;
     case "guide":
-      guidePanel(state);
+      if(screen.startsWith("engineering")) modal("Engineering SQL guide",engineeringGuide(state.engineering) || "<p>Use SELECT and WHERE to inspect material records.</p>");
+      else guidePanel(state);
       break;
     case "credits":
       credits();
@@ -404,7 +465,7 @@ document.addEventListener("click", (e) => {
   dispatch(el.dataset.act, el);
 });
 document.addEventListener("input", e => {
-  if (e.target.matches(".score-volume") && inFilm()) score(true, Number(e.target.value));
+  if (e.target.matches(".score-volume") && (inFilm() || screen==="engineering-film")) score(true, Number(e.target.value));
 });
 document.addEventListener("change", async (e) => {
   try {
@@ -418,8 +479,8 @@ document.addEventListener("change", async (e) => {
     }
     if (e.target.id === "file" && e.target.files.length) {
       const file = e.target.files[0];
-      if (file.size > 65536)
-        throw new Error("Save files must be smaller than 64 KiB.");
+      if (file.size > 8 * 1024 * 1024)
+        throw new Error("Save files must be smaller than 8 MiB.");
       try {
         pendingImport = JSON.parse(await file.text());
       } catch {

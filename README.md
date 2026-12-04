@@ -1,6 +1,6 @@
 # Mission Mars
 
-Mission Mars ist ein englischsprachiges SQL-Adventure für den Informatikunterricht und ein Projekt von zwei Schülern eines Schweizer Gymnasiums. Im Jahr 2187 sind grosse Teile der Erde durch Umweltverschmutzung unbewohnbar geworden. Als Mission Systems Officer wählst du mit NOVA die vierköpfige Besatzung für die erste dauerhafte Marskolonie von Project ARES aus. Kapitel 1 enthält eine interaktive Einführung und neun Aufgaben mit echten PostgreSQL-Abfragen.
+Mission Mars ist ein englischsprachiges SQL-Adventure für den Informatikunterricht und ein Projekt von zwei Schülern eines Schweizer Gymnasiums. Im Jahr 2187 sind grosse Teile der Erde durch Umweltverschmutzung unbewohnbar geworden. Als Mission Systems Officer wählst du mit NOVA die vierköpfige Besatzung für die erste dauerhafte Marskolonie von Project ARES aus. Kapitel 1 enthält eine interaktive Einführung und neun Aufgaben mit echten PostgreSQL-Abfragen. In Kapitel 2 baust du mit Alex Chen in zwölf weiteren Missionen das Raumschiff.
 
 ## Sofort spielen
 
@@ -9,6 +9,14 @@ Mission Mars ist ein englischsprachiges SQL-Adventure für den Informatikunterri
 3. Für spätere Sitzungen dasselbe Browserprofil und dieselbe Adresse verwenden. **Continue** setzt den lokalen Flug fort.
 
 Zum lokalen Spielen zuerst `npm ci` und `npm run build` im Projektordner ausführen. `python3 play.py` öffnet den fertigen Build unter `http://127.0.0.1:8084/`. Unter Windows lautet der Befehl `py -3 play.py`. Mit **Ctrl+C** endet der lokale Dateiserver. Die Browser-Laufzeit benötigt HTTPS oder localhost für Web Locks und den Zugriff auf den Spielstand.
+
+## Building the Future spielen
+
+Nach der letzten Übertragung von Kapitel 1 öffnet **Enter Chapter 2** die Werft. Eine bereits gespeicherte Crew kann direkt weiterfliegen. Die ersten fünf Missionen erkunden Lager und Inventar. Auf die letzte Lieferung folgen Bestandskorrektur und Ausschuss. In den Missionen 9–11 entstehen Batterie, Platinen, Rahmen und drei Bordsysteme. Mission 12 übergibt das geprüfte Schiff an die Startkontrolle.
+
+Das Recipe Book zeigt Zutaten und Fehlmengen. Mit SQL stellst du Zutaten in die Tabelle `crafting`. Eine vollständige Rezeptmenge löst die Herstellung aus. **Restore mission checkpoint** stellt den Zustand am Missionsanfang wieder her. **Restart Chapter 2** bringt die ausgewählte Crew mit frischen Vorräten zurück in die Werft.
+
+Ein erfolgreicher Pull-Request-Build bietet das Archiv **mission-mars-playable-preview** beim Actions-Lauf zum Download an. Entpacken und `python3 play.py` ausführen. Für einen Probelauf ab der Werft lässt sich im Vorschaufenster unter **Settings → Import Save** die mitgelieferte Datei `crew-ready.json` öffnen.
 
 ## Bedienung
 
@@ -77,7 +85,7 @@ Ein Beispiel aus Mission 6 zeigt den Unterschied zwischen einer passenden Person
 2. Ziel, Dialog, Referenzabfrage, drei Hinweise und eine Erfolgsmeldung ergänzen. Bei reinen Leseaufgaben übernimmt `Mission` die bestehende Prüfung. `ordered` aktivieren, wenn die Reihenfolge ausdrücklich Teil der Aufgabe ist.
 3. Für neue Lernziele einen Guide-Eintrag, eine alternative Lösung und einen bewusst falschen Grenzfall ergänzen. Die Tests für die neun SQL-Aufgaben dokumentieren die bisherige Reihenfolge.
 4. Für ein weiteres Kapitel den Eintrag in `content/chapters.json` mit einem eigenen Missionssatz verknüpfen. Die Kapitelwahl in `src/js/panels.js`, den Worker in `src/js/runtime-worker.js` und die Kapitelzuordnung in `src/python/game.py` erweitern. Kapitel 1 hat heute einen gemeinsamen Missionssatz mit fortlaufenden IDs. Seine IDs, Freischaltungen und Crew-Zuordnung müssen für bestehende Spielstände stabil bleiben.
-5. Für Schreibmissionen eine eigene transaktionale Ausführungsstrategie hinzufügen. Wenn sich das Speicherformat ändert, die Versionsnummer erhöhen und den Import alter Spielstände mit einer Migration abdecken. In Python- und Browsertests Übergang zwischen Kapiteln, Wiederaufnahme und bestehende Kapitel-1-Spielstände prüfen. [Architektur und Erweiterung um Kapitel 2](docs/ARCHITEKTUR.md#erweiterung-um-kapitel-2)
+5. Für weitere Schreibmissionen die Transaktionsprüfung in `EngineeringSession` und die Python-Spielregeln erweitern. Wenn sich das Speicherformat ändert, die Versionsnummer erhöhen und den Import alter Spielstände mit einer Migration abdecken. In Python- und Browsertests Übergang zwischen Kapiteln, Wiederaufnahme und bestehende Kapitel-1-Spielstände prüfen. [Architektur und Erweiterung um Kapitel 2](docs/ARCHITEKTUR.md#fertigung-und-spielstand-in-kapitel-2)
 
 ## Technische Grundlage
 
@@ -99,7 +107,7 @@ Entwickelt auf einem Branch und öffnet einen Pull Request gegen `main`. Der Wor
 
 ## Grenzen und nächster Meilenstein
 
-Kapitel 2 bis 5 sind geplante Kapitel. Kapitel 1 unterstützt eine einzelne lesende SELECT-Abfrage mit Spalten, Vergleichen und Filtern. Komplexere PostgreSQL-Ausdrücke können ausserhalb dieser Lernsprache liegen. Zwei Testdatenmengen erkennen viele zufällige Treffer, sind aber kein mathematischer Beweis für beliebige SQL-Abfragen. Pro Spielstand kann ein Tab gleichzeitig schreiben. Löschen der Browserdaten entfernt die lokale Datenbank.
+Kapitel 3 bis 5 sind geplant. Kapitel 1 unterstützt eine einzelne lesende SELECT-Abfrage mit Spalten, Vergleichen und Filtern. Komplexere PostgreSQL-Ausdrücke können ausserhalb dieser Lernsprache liegen. Zwei Testdatenmengen erkennen viele zufällige Treffer, sind aber kein mathematischer Beweis für beliebige SQL-Abfragen. Pro Spielstand kann ein Tab gleichzeitig schreiben. Löschen der Browserdaten entfernt die lokale Datenbank.
 
 Die beiden WASM-Laufzeiten benötigen auf schwächeren Geräten Zeit und Speicher. [Tests](docs/TESTS.md) · [Prototyp und Messwerte](prototype/README.md)
 

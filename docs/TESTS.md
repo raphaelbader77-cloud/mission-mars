@@ -1,4 +1,4 @@
-# Testprotokoll · Kapitel 1
+# Testprotokoll · Kapitel 1 und 2
 
 ## Durchgeführte Prüfungen
 
@@ -18,6 +18,14 @@
 Die neun Prüfungen je SQL-Mission umfassen eine leere Eingabe, einen Syntaxfehler, einen Schreibversuch, eine falsche Spalte im Ergebnis, eine unbekannte Spalte, ein inhaltlich falsches Ergebnis, die Referenzlösung, eine gleichwertige Alternative und abweichende Formatierung. Zusätzliche Prüfungen decken fest codierte IDs, Mehrfachanweisungen, Funktionsaufrufe und den Zugriff auf andere Tabellen ab. Die erste Mission beginnt im SQL-Editor. Ein separater Browsertest prüft auf einem Smartphone-Viewport das Überspringen, Wiederholen und automatische Starten der Tour, auch nach einem vorherigen Spiel.
 
 Der Browsertest verwendet die normale Editor-Tastenkombination, alle drei Hilfestufen, die heruntergeladene Datei und das Datei-Eingabefeld für den Import. Die akustische Qualität auf physischen Lautsprechern wurde nicht gemessen.
+
+## Werft und Startfreigabe
+
+Der Integrationstest spielt alle zwölf Werftaufträge mit Pyodide und PGlite durch. Er prüft Grenzfälle für Wildcards und Qualitätswerte, gleichwertige Abfragen, fehlerhafte Schreibaufträge, Bestandsmangel, doppelte und verteilte Zutaten, Rollback eines fehlerhaften Stapels und die Sperre für den Einbau fehlender Systeme. Ein zweiter Aufbau vertauscht die Reihenfolge von Navigation und Lebenserhaltung.
+
+Der Chromium-Test importiert eine abgeschlossene Crew der Version 3, öffnet die Werft und reicht jeden Auftrag am SQL-Editor ein. Er stellt einen Spielstand mit teilweise gefüllter Werkbank aus IndexedDB und aus einer exportierten Datei wieder her, setzt den Missionscheckpoint zurück und erreicht nach der Schlussprüfung die Startfreigabe. Der Test öffnet die Kurztouren, das Rezeptbuch und die Montageansicht bei 390 CSS-Pixeln. Der Durchlauf von Kapitel 1 startet weiterhin als neues Spiel und erreicht den Crew-Abschluss.
+
+[Werftkonsole](screenshots/engineering-console.webp) · [Rezeptbuch](screenshots/engineering-recipes.webp) · [Montage auf dem Handy](screenshots/engineering-mobile.webp) · [Startfreigabe](screenshots/engineering-launchpad.webp)
 
 ## Wiederholen
 
