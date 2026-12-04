@@ -5,19 +5,21 @@ from pathlib import Path
 import sys
 import webbrowser
 
-BUILD = Path(__file__).resolve().parent / "dist"
+ROOT = Path(__file__).resolve().parent
 PORT = 8084
 
 
 def main():
-    if not (BUILD / "index.html").is_file():
-        sys.exit("The game build is missing. Run npm ci and npm run build first.")
-    handler = partial(SimpleHTTPRequestHandler, directory=str(BUILD))
+    playtest = "--playtest" in sys.argv or (not (ROOT / "dist").exists() and (ROOT / "dist-playtest").exists())
+    build = ROOT / ("dist-playtest" if playtest else "dist")
+    if not (build / "index.html").is_file():
+        sys.exit("Missing build. Run npm ci and " + ("npm run build:playtest" if playtest else "npm run build") + ".")
+    handler = partial(SimpleHTTPRequestHandler, directory=str(build))
     try:
         server = ThreadingHTTPServer(("127.0.0.1", PORT), handler)
     except OSError as error:
         sys.exit(f"Could not open port {PORT}. Close another local copy and retry. {error}")
-    url = f"http://127.0.0.1:{PORT}/"
+    url = f"http://127.0.0.1:{PORT}/" + ("?playtest" if playtest else "")
     print(f"Mission Mars: {url}\nPress Ctrl+C to stop.", flush=True)
     webbrowser.open(url)
     with server:

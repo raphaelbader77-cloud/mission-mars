@@ -6,6 +6,8 @@
   "scripts": {
     "predev": "node scripts/vendor.mjs",
     "dev": "vite",
+    "dev:playtest": "npm run dev -- --mode playtest --open /?playtest",
+    "build:playtest": "npm run build -- --mode playtest",
     "prebuild": "node scripts/vendor.mjs",
     "build": "vite build",
     "preview": "vite preview",

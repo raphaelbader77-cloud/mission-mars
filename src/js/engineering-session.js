@@ -20,13 +20,13 @@ const initial = () => ({
   inspected: [],
   done: false,
 });
-const tourIds = {
+export const tourIds = {
   1: "inventory",
   6: "changes",
   9: "manufacturing",
   10: "assembly",
 };
-const filmFor = { 6: "delivery", 11: "power" };
+export const filmFor = { 6: "delivery", 11: "power" };
 const writable = (mission, step, name, type) => {
   if (name === "crafting")
     return (
