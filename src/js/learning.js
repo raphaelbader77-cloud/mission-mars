@@ -4,5 +4,7 @@ import { esc } from "./ui-kit.js";
 export function teachingCode(source, focus = []) {
   const tokens = source.match(/'(?:''|[^'])*'|[a-z_][a-z_0-9]*|>=|<=|<>|!=|./gis) || [];
   return tokens.map(token => focus.includes(token.toUpperCase())
-    ? '<mark>' + esc(token) + '</mark>' : esc(token)).join('');
+    ? '<mark>' + esc(token) + '</mark>'
+    : token.startsWith("'") && (focus.includes("%") || focus.includes("_"))
+      ? [...token].map(c=>focus.includes(c) ? '<mark>'+esc(c)+'</mark>' : esc(c)).join("") : esc(token)).join('');
 }

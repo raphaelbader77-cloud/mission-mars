@@ -47,14 +47,21 @@ export class Database {
       }
     });
   }
+  async commit(work) {
+    const result = await this.pg.transaction(work);
+    // PGlite suppresses file sync while COMMIT is still inside transaction().
+    // Await IndexedDB persistence before acknowledging a checkpoint to the UI.
+    await this.pg.syncToFs();
+    return result;
+  }
   async readSave() {
     return (
       (await this.pg.query("SELECT payload FROM public.game_save WHERE id = 1"))
         .rows[0]?.payload ?? null
     );
   }
-  async save(payload) {
-    await this.pg.query(
+  async save(payload, connection = this.pg) {
+    await connection.query(
       "INSERT INTO public.game_save VALUES (1,$1::jsonb) ON CONFLICT (id) DO UPDATE SET payload=excluded.payload",
       [JSON.stringify(payload)],
     );

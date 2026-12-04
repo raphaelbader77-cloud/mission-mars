@@ -4,7 +4,31 @@ import definitions from "../../content/missions.json";
 import domainSource from "../python/domain.py?raw";
 import gameSource from "../python/game.py?raw";
 
-let engine, database;
+import engineeringSource from "../python/engineering.py?raw";
+import engineeringData from "../../content/engineering.json";
+import { EngineeringSession } from "./engineering-session.js";
+
+let engine, database, engineering;
+const flightSave = (save) =>
+  save?.version === 4
+    ? {
+        format: save.format,
+        roster: save.roster,
+        version: 3,
+        state: save.state,
+      }
+    : save;
+const combined = (flight, session) =>
+  session.state
+    ? { ...flight, version: 4, engineering: session.events }
+    : flight;
+function requireCrew(flight) {
+  if (
+    flight.state.completed !== definitions.length ||
+    flight.state.pending_film
+  )
+    throw new Error("Finish the crew handover before entering engineering.");
+}
 async function boot({ base, slot }) {
   const pyURL = new URL("vendor/pyodide/", base).href;
   const pgURL = new URL("vendor/pglite/index.js", base).href;
@@ -21,35 +45,96 @@ async function boot({ base, slot }) {
   py.FS.writeFile("/home/pyodide/domain.py", domainSource);
   py.FS.writeFile("/home/pyodide/game.py", gameSource);
   py.globals.set("missions_json", JSON.stringify(definitions));
-  py.globals.set("save_json", JSON.stringify(await database.readSave()));
+  const saved = await database.readSave();
+  py.globals.set("save_json", JSON.stringify(flightSave(saved)));
   py.registerJsModule("flight_bridge", {
     query: async (input, reference) =>
       JSON.stringify(await database.evaluate(input, reference)),
   });
   await py.runPythonAsync(bridgeSource);
   engine = py.globals.get("operate");
-  return call("status", null);
+  py.runPython(engineeringSource);
+  const rules = py.globals.get("engineering_decision");
+  const description = JSON.stringify(engineeringData);
+  engineering = new EngineeringSession((...args) =>
+    JSON.parse(rules(description, JSON.stringify(args))),
+  );
+  const flight = await call("status");
+  if (saved?.version === 4) {
+    requireCrew(flight);
+    await database.commit((tx) => engineering.restore(tx, saved.engineering));
+  }
+  return present(flight);
 }
 async function call(action, value) {
   return JSON.parse(await engine(action, JSON.stringify(value ?? null)));
 }
+function present(flight) {
+  flight.state.engineering = engineering.view();
+  return flight;
+}
+async function execute(action, value) {
+  if (action === "inspect") return { answer: await database.inspect() };
+  const prior = await call("status");
+  if (action === "export") return { answer: combined(prior.save, engineering) };
+  if (action.startsWith("eng-")) {
+    requireCrew(prior);
+    const next = engineering.fork();
+    try {
+      const answer = await database.commit(async (tx) => {
+        const response = await next.command(tx, action.slice(4), value);
+        if (
+          next.events.length !== engineering.events.length ||
+          ["eng-reset-mission", "eng-restart"].includes(action)
+        )
+          await database.save(combined(prior.save, next), tx);
+        return response;
+      });
+      engineering = next;
+      return present({ ...prior, answer });
+    } catch (error) {
+      if (action !== "eng-run") throw error;
+      let message =
+        error.message.match(/ValueError: ([^\n]+)/)?.[1] ??
+        error.message.split("\n")[0];
+      if (error.code === "23514")
+        message =
+          "Use a positive whole-number crafting quantity (1–999). No changes were saved.";
+      if (error.code === "23503")
+        message =
+          "That material is not in inventory. Check its name and capitalisation.";
+      return present({ ...prior, answer: { error: true, message } });
+    }
+  }
+  const next = engineering.fork();
+  try {
+    const result = await call(
+      action,
+      action === "import" ? flightSave(value) : value,
+    );
+    if (["import", "new", "reset"].includes(action)) {
+      await database.commit(async (tx) => {
+        if (action === "import" && value?.version === 4) {
+          requireCrew(result);
+          if (!value.engineering?.length)
+            throw new Error("Missing engineering record.");
+          await next.restore(tx, value.engineering);
+        } else await next.restore(tx, []);
+        await database.save(combined(result.save, next), tx);
+      });
+      engineering = next;
+    } else if (JSON.stringify(prior.save) !== JSON.stringify(result.save))
+      await database.save(combined(result.save, engineering));
+    return present(result);
+  } catch (error) {
+    await call("import", prior.save);
+    throw error;
+  }
+}
 async function handle({ id, action, value }) {
   try {
-    let result;
-    if (action === "boot") result = await boot(value);
-    else if (action === "inspect")
-      result = { answer: await database.inspect() };
-    else {
-      const before = (await call("export")).answer;
-      try {
-        result = await call(action, value);
-        if (JSON.stringify(before) !== JSON.stringify(result.save))
-          await database.save(result.save);
-      } catch (e) {
-        await call("import", before);
-        throw e;
-      }
-    }
+    const result =
+      action === "boot" ? await boot(value) : await execute(action, value);
     delete result.save;
     self.postMessage({ id, result });
   } catch (e) {

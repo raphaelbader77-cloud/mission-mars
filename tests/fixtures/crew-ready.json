@@ -1,0 +1,18 @@
+{
+  "format": "mission-mars",
+  "version": 3,
+  "roster": "ares-13-v1",
+  "state": {
+    "started": true,
+    "current": 9,
+    "completed": 9,
+    "pilot": "wilson",
+    "sound": true,
+    "motion": true,
+    "intro_seen": true,
+    "tour_seen": true,
+    "intro_frame": 6,
+    "pending_film": 0,
+    "volume": 40
+  }
+}

@@ -4,6 +4,8 @@ Die Weltraumszene, das Space Center, der Kontrollraum, die Kolonievorschau, sieb
 
 Die acht Pixel-Art-Illustrationen für die Handlung wurden mit Bildgenerierung eigens für dieses Kapitel erstellt. Die Spielgrafiken liegen mit 512 × 288 Pixeln als lokale PNG-Dateien in `public/art/film-*.png`. Sie zeigen die Erde, das Industriegebiet, die verlassene Stadt, Mars, die ARES-Zentrale, die Habitatplanung, die Notfallmeldung und den Hangar. Erzähltexte und Bildbeschreibungen liegen in `content/cinematics.json`. Der Renderer zeigt das vollständige Bild im Seitenverhältnis 16:9.
 
+Für Kapitel 2 entstanden acht weitere eigens generierte Illustrationen. Die WebP-Dateien in `public/art/engineering/` messen 512 × 288 Pixel. Ein gezeichneter Spritebogen enthält 16 Material- und Systemicons. Auftrag und Einbauzustand bestimmen, welche Werftansicht und welche aktiven Anschlüsse erscheinen.
+
 Die Filmmusik in `src/js/cinematic.js` spielt eine Folge von vier Akkorden mit drei Oszillatoren. Ihre Lautstärke lässt sich bis auf null regeln. Beim Verlassen der Szene endet die Wiedergabe.
 
 Die kurzen Klangeffekte entstehen im Browser mit einfachen Wellenformen. Der vollständige Synthesecode steht in `src/js/ui-kit.js`. Es gibt keine aufgenommenen Samples und keine Musikdateien.

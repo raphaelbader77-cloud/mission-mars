@@ -203,6 +203,7 @@ export function tone(kind, enabled) {
     if (context.state === "suspended") context.resume().catch(() => {});
     const notes = {
       ok: [392, 523, 659],
+      fabricate: [147,220,330,554],
       bad: [176, 132],
       click: [350],
       radio: [622, 466],
