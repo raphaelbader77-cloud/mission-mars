@@ -3,10 +3,10 @@ export class Runtime {
     this.pending = new Map();
     this.seq = 0;
   }
-  async start() {
+  async start(playtest = false) {
     const base = new URL("./", document.baseURI).href;
     const slot =
-      "mission-mars-v1-" +
+      (__MARS_PLAYTEST__ && playtest ? "mission-mars-playtest-v1-" : "mission-mars-v1-") +
       encodeURIComponent(new URL(base).pathname).replaceAll("%", "_");
     // Each open page owns one PGlite connection. Prevent a second writer to the same filesystem.
     if (!navigator.locks)
@@ -40,7 +40,7 @@ export class Runtime {
             this.pending.clear();
           };
           try {
-            resolve((await this.send("boot", { base, slot })).state);
+            resolve((await this.send("boot", { base, slot, playtest })).state);
             await new Promise((done) => {
               this.release = done;
             });

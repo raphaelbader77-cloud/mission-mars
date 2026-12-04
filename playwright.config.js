@@ -16,10 +16,15 @@ export default defineConfig({
     baseURL: url,
     viewport: { width: 1280, height: 850 },
   },
-  webServer: {
+  webServer: [{
     command: `node node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 4190 --strictPort --base ${base}`,
     url,
     reuseExistingServer: false,
     gracefulShutdown: { signal: "SIGINT", timeout: 5000 },
-  },
+  }, {
+    command: `npm run build:playtest && node node_modules/vite/bin/vite.js preview --mode playtest --host 127.0.0.1 --port 4191 --strictPort --base ${base}`,
+    url: `http://127.0.0.1:4191${base}`,
+    reuseExistingServer: false,
+    gracefulShutdown: { signal: "SIGINT", timeout: 5000 },
+  }],
 });

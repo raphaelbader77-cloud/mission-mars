@@ -56,6 +56,16 @@ npm run preview
 
 Auf Linux lassen sich fehlende Systembibliotheken mit `npx playwright install --with-deps chromium` installieren. Unter Windows mit dem Python-Launcher die Teile von `npm test` mit `py -3 -m unittest discover -s tests` und `node --test tests/queries.test.mjs` ausführen. Playwright prüft den Produktionsbuild unter `http://127.0.0.1:4190/mission-mars/` mit frischen Browserprofilen. Der Machbarkeitstest unter `prototype.html` verwendet eine eigene Testdatenbank. Für eine manuelle Vorschau mit demselben Unterpfad dient `npm run preview -- --base /mission-mars/`.
 
+## Entwicklermodus zum Spieltesten
+
+Mit `npm run dev:playtest` öffnet sich die Entwicklungsfassung. **DEV MODE** oben im Spiel öffnet die Auswahl für beide Kapitel und alle 21 Missionen. Ein Missionsname lädt den Anfang dieses Auftrags. **Restart current mission** verwirft den aktuellen Versuch. Die beiden **Replay chapter … introduction**-Schaltflächen spielen das jeweilige Intro ab und kehren anschliessend zum vorherigen Bildschirm zurück. [Missionsauswahl auf dem Smartphone](docs/screenshots/developer-mission-picker.webp)
+
+**Exit Developer Mode** wechselt zum regulären Spielstand. Im selben Entwicklungsbuild schaltet `?playtest` am Ende der Spieladresse den Modus wieder ein. Testfortschritt, Datenbanksperre und Exporte sind getrennt. **Reset playtest save** leert nur den Testspielstand.
+
+Für einen verteilbaren Testbuild `npm run build:playtest` und `python play.py --playtest` verwenden. Im heruntergeladenen PR-Artefakt **mission-mars-developer-playtest** genügt `python play.py`. Der reguläre Build (`npm run build`, Ordner `dist/`) enthält die Missionsauswahl für Entwickler und ihre Checkpoints nicht. GitHub Pages veröffentlicht ausschliesslich diesen regulären Build.
+
+Für einen neuen Werftauftrag werden die früheren SQL-Operationen in einer Transaktion aus frischen Startbeständen wiederholt. In `src/js/playtest-checkpoints.js` steht der nachvollziehbare Herstellungsweg. Beim Erweitern des Spiels diesen Weg und den unabhängigen Durchlauf in `tests/playtest.spec.js` ergänzen.
+
 ## Verzeichnis und Zuständigkeiten
 
 | Pfad | Inhalt |

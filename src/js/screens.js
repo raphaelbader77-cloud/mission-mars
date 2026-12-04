@@ -5,9 +5,9 @@ import missions from "../../content/missions.json";
 import chapters from "../../content/chapters.json";
 export { guide, missions, chapters };
 
-export function header(s, inGame = false) {
+export function header(s, inGame = false, modeButton = "") {
   return `<header class="top"><button class="brand" data-act="home" aria-label="ARES main menu"><i>${icon("ares", 26)}</i><b>ARES</b><span class="brandtext">FLIGHT SYSTEMS</span></button>
- <div class="system"><span class="status-led"></span> SYSTEM ONLINE</div><div class="head-tools">
+ <div class="system"><span class="status-led"></span> SYSTEM ONLINE</div><div class="head-tools">${modeButton}
  ${inGame ? btn("guide", icon("book", 15) + "<span>SQL guide</span>", "tiny") : ""}
  ${btn("sound", icon(s.sound ? "sound" : "mute", 15) + "<span>SFX " + (s.sound ? "ON" : "OFF") + "</span>", "tiny", 'aria-label="Toggle sound"')}
  ${btn("settings", icon("gear", 16), "tiny gear", 'aria-label="Settings" title="Settings"')}</div></header>`;

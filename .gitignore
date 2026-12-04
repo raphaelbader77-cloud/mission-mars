@@ -1,5 +1,6 @@
 node_modules/
 dist/
+dist-playtest/
 public/vendor/
 __pycache__/
 test-results/

@@ -13,7 +13,7 @@
 | Darstellung | Chromium mit Desktop-, Tablet- und Smartphone-Viewport | Bei 390 und 768 CSS-Pixeln waren das Hauptmenü und der durchsuchbare Guide bedienbar. Bei 390 Pixeln blieb auch der SQL-Editor sichtbar. Die Seite hatte keinen horizontalen Überlauf. |
 | Grafiken, Schriften und Ton | Lokale Bild- und Schriftdateien, Web Audio und SFX-Schalter geprüft | Titelgrafik sowie die vier Crew-Sprites wurden geladen. Die Schriftdateien für Barlow, IBM Plex Mono und Press Start 2P waren verfügbar. Chromium startete die Oszillatoren für die Spielsignale. Bei ausgeschaltetem Ton blieb der nächste Klick stumm. |
 | Build | `npm run build` | Vite erzeugte zwei statische HTML-Einstiege, lokale WASM-Dateien, Editor- und Worker-Bundles sowie die Assets. |
-| Browserfehler und Pfade | Fünf Playwright-Tests gegen den gebauten Unterpfad `/mission-mars/` | Die Tests beobachten fehlgeschlagene Anfragen, HTTP-Fehler, JavaScript- und Konsolenfehler und HTTP-Anfragen ausserhalb des Unterpfads. |
+| Browserfehler und Pfade | Sechs Playwright-Tests gegen den gebauten Produktions-Unterpfad `/mission-mars/` | Die Tests beobachten fehlgeschlagene Anfragen, HTTP-Fehler, JavaScript- und Konsolenfehler und HTTP-Anfragen ausserhalb des Unterpfads. |
 
 Die neun Prüfungen je SQL-Mission umfassen eine leere Eingabe, einen Syntaxfehler, einen Schreibversuch, eine falsche Spalte im Ergebnis, eine unbekannte Spalte, ein inhaltlich falsches Ergebnis, die Referenzlösung, eine gleichwertige Alternative und abweichende Formatierung. Zusätzliche Prüfungen decken fest codierte IDs, Mehrfachanweisungen, Funktionsaufrufe und den Zugriff auf andere Tabellen ab. Die erste Mission beginnt im SQL-Editor. Ein separater Browsertest prüft auf einem Smartphone-Viewport das Überspringen, Wiederholen und automatische Starten der Tour, auch nach einem vorherigen Spiel.
 
@@ -28,6 +28,14 @@ Der Chromium-Test importiert eine abgeschlossene Crew der Version 3, öffnet die
 Ein zusätzlicher Kompatibilitätstest importierte einen echten Export aus der vorherigen Werft-Version. Aus einer bereits eingelegten Einheit Kupfer und zwei neuen Einheiten Lithium entstand eine Batterie. Nach dem Neuladen standen 29 Kupfer, 10 Lithium und genau eine Batterie im Inventar. Bei 320, 390 und 768 CSS-Pixeln liess sich das Rezeptbuch ohne horizontalen Überlauf öffnen.
 
 [Tabellenübersicht](screenshots/tables-overview.webp) · [Lagerbestand](screenshots/inventory.webp) · [Werftkonsole](screenshots/engineering-console.webp) · [Rezeptbuch](screenshots/engineering-recipes.webp) · [Montage auf dem Handy](screenshots/engineering-mobile.webp) · [Startfreigabe](screenshots/engineering-launchpad.webp)
+
+## Entwicklermodus
+
+Der Playtest-Build läuft beim Browsertest auf einem zweiten lokalen Port. Alle 21 Missionen werden in wechselnder Reihenfolge direkt geöffnet und jeweils über den SQL-Editor abgeschlossen. Im letzten Werftauftrag sind die drei Systeme eingebaut, die Abnahme steht aus und die letzte Lieferung fehlt. Der Test prüft auch die verbrauchten Rohstoffe.
+
+Ein zweiter Durchlauf verwendet einen gespeicherten regulären Werftauftrag mit einer Einheit Kupfer auf der Werkbank. Zwei Tabs auf demselben Ursprung verwenden parallel ihre eigenen Datenbanken. Beide Intros, Neustart, Wechsel zwischen Kapiteln, Export, Import, Neuladen und Zurücksetzen erhalten die Trennung. Nach dem Ausschalten des Entwicklermodus entspricht der reguläre Export dem ursprünglichen Spielstand.
+
+Beim Produktionsbuild prüft Playwright die ausgegebenen JavaScript-Dateien und öffnet ausdrücklich eine URL mit `?playtest=1`. Von einem neuen Spielstand aus ist genau die erste Mission wählbar. Erst nach ihrer Lösung wird die zweite Mission zugänglich. Der reguläre Spieldurchlauf prüft den späteren Übergang zur Werft.
 
 ## Wiederholen
 

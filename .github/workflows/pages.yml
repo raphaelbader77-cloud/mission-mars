@@ -44,6 +44,17 @@ jobs:
           name: mission-mars-playable-preview
           path: review/
           retention-days: 30
+      - name: Package developer playtest
+        if: github.event_name == 'pull_request'
+        run: |
+          mkdir -p playtest-review
+          cp -r dist-playtest play.py playtest-review/
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request'
+        with:
+          name: mission-mars-developer-playtest
+          path: playtest-review/
+          retention-days: 30
       - uses: actions/upload-pages-artifact@v4
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:

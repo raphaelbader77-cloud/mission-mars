@@ -8,7 +8,7 @@ import engineeringSource from "../python/engineering.py?raw";
 import engineeringData from "../../content/engineering.json";
 import { EngineeringSession } from "./engineering-session.js";
 
-let engine, database, engineering;
+let engine, database, engineering, playtest;
 const flightSave = (save) =>
   save?.version === 4
     ? {
@@ -29,7 +29,8 @@ function requireCrew(flight) {
   )
     throw new Error("Finish the crew handover before entering engineering.");
 }
-async function boot({ base, slot }) {
+async function boot({ base, slot, playtest: requested }) {
+  playtest = __MARS_PLAYTEST__ && requested === true && slot.startsWith("mission-mars-playtest-v1-");
   const pyURL = new URL("vendor/pyodide/", base).href;
   const pgURL = new URL("vendor/pglite/index.js", base).href;
   const [{ loadPyodide }, { PGlite }] = await Promise.all([
@@ -77,7 +78,17 @@ async function execute(action, value) {
   if (action === "inspect") return { answer: await database.inspect() };
   if (action === "engineering-fields" && engineering.state) return {answer: await database.describe("engineering")};
   const prior = await call("status");
-  if (action === "export") return { answer: combined(prior.save, engineering) };
+  if (__MARS_PLAYTEST__ && playtest && action === "dev-jump") {
+    const { missionCheckpoint } = await import("./playtest-checkpoints.js");
+    value = missionCheckpoint(prior.save, value);
+    action = "import";
+  }
+  if (action === "export") {
+    const save = combined(prior.save, engineering);
+    return { answer: __MARS_PLAYTEST__ && playtest ? { ...save, format: "mission-mars-playtest" } : save };
+  }
+  if (__MARS_PLAYTEST__ && playtest && action === "import" && value?.format === "mission-mars-playtest")
+    value = { ...value, format: "mission-mars" };
   if (action.startsWith("eng-")) {
     requireCrew(prior);
     const next = engineering.fork();
@@ -120,7 +131,13 @@ async function execute(action, value) {
           if (!value.engineering?.length)
             throw new Error("Missing engineering record.");
           await next.restore(tx, value.engineering);
-        } else await next.restore(tx, []);
+        } else {
+          if (__MARS_PLAYTEST__ && playtest && next.state) {
+            // These two schemas belong to this isolated playtest database.
+            await tx.exec("DROP SCHEMA engineering, engineering_probe CASCADE");
+          }
+          await next.restore(tx, []);
+        }
         await database.save(combined(result.save, next), tx);
       });
       engineering = next;

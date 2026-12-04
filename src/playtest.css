@@ -1,0 +1,19 @@
+.dev-mode {
+  border-color: var(--orange);
+  color: var(--orange);
+  white-space: nowrap;
+}
+@media (max-width: 460px) {
+  .top:has(.dev-mode) .head-tools .tiny span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+.dev-chapters { flex-wrap: wrap; }
+.dev-chapters [aria-pressed="true"] { border-color: var(--mint); color: var(--mint); }
+@media (max-width: 360px) {
+  .top:has(.dev-mode), .top:has(.dev-mode) .head-tools { gap: 4px; }
+}

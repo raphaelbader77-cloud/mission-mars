@@ -27,6 +27,8 @@ import {
 } from "./panels.js";
 import { Runtime } from "./runtime.js";
 
+const playtest = __MARS_PLAYTEST__ && new URLSearchParams(location.search).has("playtest");
+const dev = playtest ? await import("./playtest-ui.js") : null;
 const runtime = new Runtime();
 let state = {
   started: false,
@@ -50,7 +52,7 @@ let ready;
 function toolbar() {
   document.body.classList.toggle("still", !state.motion);
   const el = document.querySelector("header");
-  if (el) el.outerHTML = header(state, screen !== "menu");
+  if (el) el.outerHTML = header(state, screen !== "menu", dev?.modeButton);
 }
 async function send(action, value) {
   await ready;
@@ -64,6 +66,7 @@ function paint() {
   editor?.destroy();
   editor = null;
   const content =
+    dev && screen === "engineering-replay" ? engineeringFilm({ scene: "opening", frame: replay.frame }) :
     screen === "engineering"
       ? engineeringScreen(state.engineering,output)
       : screen === "engineering-film" ? engineeringFilm(state.engineering)
@@ -76,12 +79,12 @@ function paint() {
           : missionScreen(state, mission());
   $("app").innerHTML =
     '<main class="shell">' +
-    header(state, screen !== "menu") +
+    header(state, screen !== "menu", dev?.modeButton) +
     content +
     foot() +
     "</main>";
   toolbar();
-  score(inFilm() || screen === "engineering-film", state.volume);
+  score(inFilm() || screen === "engineering-film" || (dev && screen === "engineering-replay"), state.volume);
   window.scrollTo(0, 0);
   document.querySelector("#frame-title")?.focus({ preventScroll:true });
   if (screen === "mission" || screen === "engineering") {
@@ -219,6 +222,55 @@ async function attempt(value) {
   }
 }
 async function handler(action, el) {
+  if (dev) {
+    if (action === "chapters") {
+      await ensure();
+      modal("DEV MODE · Mission picker", dev.picker(state));
+      return;
+    }
+    if (action === "dev-chapter") {
+      dev.selectChapter(el);
+      return;
+    }
+    if (action === "dev-jump" || action === "dev-restart") {
+      const current = state.engineering;
+      const target = action === "dev-jump"
+        ? { chapter: Number(el.dataset.chapter), mission: Number(el.dataset.mission) }
+        : { chapter: current ? 2 : 1, mission: current?.mission ?? state.current };
+      await send("dev-jump", target);
+      drafts.clear();
+      hintMission = null;
+      resume();
+      return;
+    }
+    if (action === "dev-intro") {
+      const origin = replay?.origin ?? screen;
+      closeModal();
+      replay = { origin, frame: 0, milestone: 0 };
+      screen = el.dataset.chapter === "1" ? "replay" : "engineering-replay";
+      paint();
+      return;
+    }
+    if (screen === "engineering-replay" && ["eng-back", "eng-forward", "eng-skip"].includes(action)) {
+      if (action === "eng-back") replay.frame--;
+      else if (action === "eng-skip" || ++replay.frame === engineeringContent.scenes.opening.length) {
+        screen = replay.origin;
+        replay = null;
+      }
+      paint();
+      return;
+    }
+    if (action === "dev-reset") {
+      confirmPanel("Reset playtest save?", "Clear the crew, warehouse and mission progress in this playtest.", "confirm-reset", "Reset playtest save");
+      return;
+    }
+    if (action === "dev-exit") {
+      const url = new URL(location.href);
+      url.searchParams.delete("playtest");
+      location.assign(url);
+      return;
+    }
+  }
   switch (action) {
     case "eng-start":
       await ensure();
@@ -421,7 +473,7 @@ async function handler(action, el) {
           }),
         );
       link.href = url;
-      link.download = "mission-mars-save.json";
+      link.download = dev ? "mission-mars-playtest.json" : "mission-mars-save.json";
       link.click();
       setTimeout(() => URL.revokeObjectURL(url), 3000);
       notify("Flight record exported.");
@@ -530,7 +582,7 @@ document.addEventListener("change", async (e) => {
 });
 paint();
 ready = runtime
-  .start()
+  .start(playtest)
   .then((s) => {
     state = s;
     if (screen === "menu") paint();
