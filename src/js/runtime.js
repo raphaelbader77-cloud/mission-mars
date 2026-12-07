@@ -14,12 +14,10 @@ export class Runtime {
         "Open Mission Mars on localhost or HTTPS in a browser with Web Locks.",
       );
     return new Promise((resolve, reject) => {
+      // Closing a tab can release its database lock just after navigation starts.
+      const timeout = AbortSignal.timeout(5000);
       navigator.locks
-        .request(slot, { ifAvailable: true }, async (lock) => {
-          if (!lock)
-            throw new Error(
-              "Mission Mars is already open in another tab. Close that tab and reload.",
-            );
+        .request(slot, { signal: timeout }, async () => {
           this.worker = new Worker(
             new URL("./runtime-worker.js", import.meta.url),
             { type: "module" },
@@ -48,7 +46,9 @@ export class Runtime {
             this.worker.terminate();
           }
         })
-        .catch(reject);
+        .catch(error => reject(timeout.aborted && error === timeout.reason
+          ? new Error("Mission Mars is already open in another tab. Close that tab and reload.")
+          : error));
     });
   }
   send(action, value = null) {

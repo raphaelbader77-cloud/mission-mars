@@ -84,7 +84,7 @@ test("every playable mission opens unfinished and can be solved from its own che
   test.setTimeout(240000);
   const errors = [];
   page.on("pageerror", e => errors.push(e.message));
-  await page.goto(review + "?playtest");
+  await page.goto(process.env.MARS_LIVE_URL || review);
   await picker(page);
   await expect(page.locator('[data-act="dev-jump"]:enabled')).toHaveCount(21);
   await button(page, "Close dialog").click();
@@ -122,7 +122,7 @@ test("every playable mission opens unfinished and can be solved from its own che
 
 test("developer replay, restart, reload and reset preserve the separate regular warehouse", async ({ context, page }) => {
   test.setTimeout(120000);
-  await page.goto(review);
+  await page.goto(review + "?mode=regular");
   await importRecord(page, traySave);
   await button(page, "Continue").click();
   await expect(page.locator("#station")).toContainText("Copper × 1");
@@ -131,7 +131,7 @@ test("developer replay, restart, reload and reset preserve the separate regular 
 
   // Both tabs share the same origin and path. Each holds its own database lock.
   const dev = await context.newPage();
-  await dev.goto(review + "?playtest");
+  await dev.goto(review);
   await jump(dev, 2, 9);
   await expect(dev.locator("#station")).toContainText("Tray empty");
   const start = await exportRecord(dev);
@@ -176,7 +176,7 @@ test("developer replay, restart, reload and reset preserve the separate regular 
   await page.close();
   await picker(dev);
   await button(dev, "Exit Developer Mode").click();
-  await expect(dev).toHaveURL(review);
+  await expect(dev).toHaveURL(review + "?mode=regular");
   await expect(button(dev, "DEV MODE · Mission picker")).toHaveCount(0);
   await button(dev, "Continue").click();
   await expect(dev.locator("#station")).toContainText("Copper × 1");
@@ -187,7 +187,7 @@ test("developer replay, restart, reload and reset preserve the separate regular 
   expect(await exportRecord(dev)).toEqual(regular);
 });
 
-test("the Pages build contains no developer entry point and keeps normal progression locked", async ({ page }) => {
+test("the final release build contains no developer entry point and keeps normal progression locked", async ({ page }) => {
   const files = await readdir("dist/assets");
   expect(files.filter(name => name.startsWith("playtest"))).toEqual([]);
   for (const name of files.filter(name => name.endsWith(".js"))) {

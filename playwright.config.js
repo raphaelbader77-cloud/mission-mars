@@ -16,7 +16,7 @@ export default defineConfig({
     baseURL: url,
     viewport: { width: 1280, height: 850 },
   },
-  webServer: [{
+  webServer: process.env.MARS_LIVE_URL ? undefined : [{
     command: `node node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 4190 --strictPort --base ${base}`,
     url,
     reuseExistingServer: false,
