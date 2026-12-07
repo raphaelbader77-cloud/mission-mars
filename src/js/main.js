@@ -27,7 +27,7 @@ import {
 } from "./panels.js";
 import { Runtime } from "./runtime.js";
 
-const playtest = __MARS_PLAYTEST__ && new URLSearchParams(location.search).has("playtest");
+const playtest = __MARS_PLAYTEST__ && new URLSearchParams(location.search).get("mode") !== "regular";
 const dev = playtest ? await import("./playtest-ui.js") : null;
 const runtime = new Runtime();
 let state = {
@@ -267,6 +267,7 @@ async function handler(action, el) {
     if (action === "dev-exit") {
       const url = new URL(location.href);
       url.searchParams.delete("playtest");
+      url.searchParams.set("mode", "regular");
       location.assign(url);
       return;
     }

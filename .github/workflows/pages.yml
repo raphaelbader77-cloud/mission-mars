@@ -58,7 +58,8 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
-          path: dist
+          # Public development phase. Switch to dist only on explicit final release.
+          path: dist-playtest
   deploy:
     name: Deploy to GitHub Pages
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
@@ -75,3 +76,20 @@ jobs:
       - name: Publish static files
         id: deployment
         uses: actions/deploy-pages@v4
+  verify-live:
+    name: Verify all missions on the published site
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Play every mission from a fresh browser at the public URL
+        env:
+          MARS_LIVE_URL: https://raphaelbader77-cloud.github.io/mission-mars/
+        run: npm run test:browser -- tests/playtest.spec.js --grep "every playable mission" --retries=2
