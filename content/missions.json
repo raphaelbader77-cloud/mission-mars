@@ -153,11 +153,11 @@
   },
   {
     "id": 9,
-    "title": "Humanity’s Last Hope",
+    "title": "Project ARES – The Final Crew",
     "kind": "Challenge",
-    "speaker": "nova",
-    "dialogue": "The director has the flight manifest in front of her. Every seat must go to someone free to leave, cleared by flight medicine and with six or more years in the field.",
-    "task": "Send the names and professions, in that order, of everyone the director can offer a seat.",
+    "speaker": "morgan",
+    "dialogue": "The airlock closes tonight. Before I offer anyone a berth, I need to know which jobs we can cover and who can take the first watch.",
+    "task": "For the final passenger list, send each available, medically cleared candidate with at least six years of experience. Print the name first and profession second.",
     "solution": "SELECT name, role FROM astronauts\nWHERE available = TRUE\n  AND medical_status = 'cleared'\n  AND experience >= 6;",
     "hints": [
       "The printed manifest is short, but each person must meet all three flight rules.",
@@ -168,6 +168,41 @@
     "guide": 10,
     "scene": "launchpad",
     "ordered": false,
-    "requiresDistinct": false
+    "requiresDistinct": false,
+    "reports": [
+      {
+        "id": "coverage",
+        "label": "Duty coverage",
+        "task": "Which professions can report tonight? List each profession once. Everyone counted must be available and medically cleared.",
+        "solution": "SELECT DISTINCT role FROM astronauts WHERE available AND medical_status='cleared'",
+        "hints": [
+          "Count kinds of work, not people.",
+          "Check availability and medical clearance together.",
+          "Request only the profession. Repeated professions belong on one line."
+        ]
+      },
+      {
+        "id": "watch",
+        "label": "First watch",
+        "task": "Send the complete files for pilots or engineers who can take the first watch. Exclude anyone unavailable, anyone without medical clearance and anyone with fewer than eight years of experience.",
+        "solution": "SELECT * FROM astronauts WHERE (role='Pilot' OR role='Engineer') AND available AND medical_status='cleared' AND NOT (experience < 8)",
+        "hints": [
+          "A pilot and an engineer can each take this watch.",
+          "Group the two professions before checking the requirements both share.",
+          "Compare the experience with eight. Someone with exactly eight years qualifies."
+        ]
+      },
+      {
+        "id": "manifest",
+        "label": "Flight manifest",
+        "task": "For the final passenger list, send each available, medically cleared candidate with at least six years of experience. Print the name first and profession second.",
+        "solution": "SELECT name, role FROM astronauts\nWHERE available = TRUE\n  AND medical_status = 'cleared'\n  AND experience >= 6;",
+        "hints": [
+          "The printed manifest is short, but each person must meet all three flight rules.",
+          "Choose the two badge fields first. Then check availability, the medical decision and years in the field.",
+          "Build a `WHERE` with three checks joined by `AND`. Verify that six years qualifies and that the decision is `'cleared'`."
+        ]
+      }
+    ]
   }
 ]

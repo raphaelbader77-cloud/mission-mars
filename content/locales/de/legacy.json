@@ -1,0 +1,40 @@
+{
+  "title": "Unsere einzige Chance",
+  "dialogue": "Die Startleitung wartet auf die Übergabe. Ich schicke dir die Prüfpunkte einzeln. Auch eine leere Mängelliste ist ein Bericht.",
+  "objectives": [
+    "Schick die vollständigen Systemkarten aller noch ausstehenden Einbauten.",
+    "Schick alle Gerätekarten mit einer Qualität unter der Startgrenze von 70.",
+    "Schick die vollständigen Lagerkarten der Materialien mit weniger als zehn Einheiten.",
+    "Die letzte Kiste enthält vier Einheiten 'Seal Kit'. Buche sie unter 'Supply'.",
+    "Bestätige bei allen eingebauten Systemen die Prüfung für den Start."
+  ],
+  "lesson": "Die Übergabe abzeichnen",
+  "explanation": "Eine Prüfung darf ein leeres Ergebnis liefern. Die Freigabe setzt eingebaute Systeme, eine gebuchte Lieferung und bestätigte Prüfungen voraus.",
+  "hints": [
+    [
+      "Auch ein fehlendes System hat eine Karte.",
+      "Prüfe den Einbaustatus in `spacecraft`.",
+      "Gesucht sind die vollständigen Karten mit `installed` gleich FALSE. Ein leeres Ergebnis ist möglich."
+    ],
+    [
+      "Die Startleitung prüft die Qualität der Geräte.",
+      "Filtere die Geräte anhand ihrer Qualitätsstufe.",
+      "Gesucht sind vollständige Karten mit `quality` unter der Startgrenze."
+    ],
+    [
+      "Prüfe auch leere Regale.",
+      "Vergleiche `quantity` mit der Mindestreserve.",
+      "Genau zehn Einheiten reichen noch aus."
+    ],
+    [
+      "Die Kiste enthält einen neuen Artikel.",
+      "Erstelle einen Datensatz in `inventory` mit Material, Menge und Kategorie.",
+      "Die Bezeichnungen lauten 'Seal Kit' und 'Supply'. Gib die Menge als Zahl ein."
+    ],
+    [
+      "Nur eingebaute Hardware darf freigegeben werden.",
+      "In `spacecraft` unterscheiden zwei Felder zwischen Einbau und Prüfung.",
+      "Setze `verified` auf TRUE. Begrenze die Änderung auf eingebaute Systeme."
+    ]
+  ]
+}

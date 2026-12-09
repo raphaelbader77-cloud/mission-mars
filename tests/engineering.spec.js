@@ -234,11 +234,15 @@ test("a veteran crew builds the full spacecraft in the browser", async ({
       await shot("engineering-console", true);
     }
     if (m === 12) {
-      for (const sql of data.missions[11].queries) await run(sql);
+      for (const sql of data.missions[11].queries.slice(0,3)) await run(sql);
       await run(
         "INSERT INTO inventory(material,quantity,category) VALUES('Seal Kit',4,'Supply')",
       );
+      await run("UPDATE inventory SET quantity=5 WHERE material='Seal Kit'");
+      await run("DELETE FROM warehouse WHERE quality<30");
+      await run("INSERT INTO crafting VALUES('Seal Kit',2),('Nickel',1)");
       await run("UPDATE spacecraft SET verified=TRUE WHERE installed");
+      await run(data.missions[11].queries.at(-1));
     }
     await button(
       m === 12 ? "Transfer to launch control" : "Next mission",

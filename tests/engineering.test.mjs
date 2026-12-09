@@ -182,14 +182,28 @@ test("Engineering work orders on real Pyodide and PostgreSQL", async (t) => {
             .advance,
           false,
         );
-        for (const sql of data.missions[11].queries) await run(sql);
+        const [circuit, reserves, grades] = data.missions[11].queries;
+        await run(grades);
+        assert.deepEqual(session.state.inspections, [2]);
+        assert.equal((await run(grades)).advance,false);
+        await run(circuit);
+        await run(reserves);
         await run(
           "INSERT INTO inventory(material,quantity,category) VALUES('Seal Kit',4,'Supply')",
         );
         await rollback(
           "UPDATE spacecraft SET verified=TRUE WHERE system='Power Module'",
         );
+        await run("UPDATE inventory SET quantity=5 WHERE material='Seal Kit'");
+        await run("DELETE FROM warehouse WHERE quality<30");
+        await rollback("UPDATE spacecraft SET verified=true WHERE installed");
+        await rollback("INSERT INTO inventory(material,quantity,category) VALUES('Hatch Seal',1,'Component')");
+        await run("INSERT INTO crafting VALUES('Seal Kit',2),('Nickel',1)");
+        assert.equal(qty("Hatch Seal"),1);
+        assert.equal(qty("Seal Kit"),3);
         await run("UPDATE spacecraft SET verified=TRUE WHERE installed");
+        assert.equal((await run("SELECT * FROM spacecraft WHERE verified")).advance,false);
+        await run(data.missions[11].queries.at(-1));
         await next();
         await skip();
         assert.equal(session.state.done, true);
@@ -209,6 +223,21 @@ test("Engineering work orders on real Pyodide and PostgreSQL", async (t) => {
         );
       },
     );
+    await t.test("older inspection imports preserve booked deliveries and completed endings",async()=>{
+      const transition=session.events.findIndex(([action,value])=>action==="next" && value==="inspection");
+      const legacy=[...session.events.slice(0,transition),["next",null],
+        ...data.legacyInspection.queries.map(sql=>["run",sql]),
+        ["run","INSERT INTO inventory(material,quantity,category) VALUES('Seal Kit',4,'Supply')"]];
+      await pg.transaction(tx=>session.restore(tx,legacy));
+      assert.equal(session.state.step,4);
+      assert.equal(qty("Seal Kit"),4);
+      await run("UPDATE spacecraft SET verified=true WHERE installed");
+      await next(); await skip();
+      const finished=structuredClone(session.events);
+      await pg.transaction(tx=>session.restore(tx,finished));
+      assert.equal(session.state.done,true);
+      assert.equal(qty("Seal Kit"),4);
+    });
   } finally {
     fn.destroy();
     await pg.close();

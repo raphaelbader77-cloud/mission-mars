@@ -1,3 +1,4 @@
+import {selector as languageSelector} from "./i18n.js";
 import { art, esc, table } from "./ui-kit.js";
 import roster from "../../content/roster.json";
 
@@ -36,7 +37,7 @@ export function startTour({ save, onClose, steps=flightSteps } = {}) {
     target = document.querySelector(selector);
     observer.observe(target);
     ring.dataset.target = selector;
-    dialog.innerHTML = `<div class="tour-head"><img src="${art("nova")}" alt=""><span>NOVA · ${index+1} / ${steps.length}</span></div>
+    dialog.innerHTML = `<div class="tour-head"><img src="${art("nova")}" alt="">${languageSelector()}<span>NOVA · ${index+1} / ${steps.length}</span></div>
     <h3 id="tour-title">${esc(title)}</h3><p>${esc(copy)}</p>
     ${selector === "[data-act=tables]" ? table(["id","name","role"], roster.slice(0,2).map(r=>r.slice(0,3))) : ""}
     <div class="buttons"><button class="linkbutton" value="skip">Skip Tutorial</button><button class="secondary" value="back" ${index ? "" : "disabled"}>Back</button>

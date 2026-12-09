@@ -139,7 +139,7 @@ export class Database {
       return {
         error: error.message.slice(0, 450),
         kind: error instanceof QueryIssue ? error.kind : "database",
-        help: help[error.code] ?? "",
+        help: help[error.code] ?? (error instanceof QueryIssue ? "" : "Database request failed. Check your values and the table columns."),
       };
     }
   }

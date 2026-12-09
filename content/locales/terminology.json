@@ -1,0 +1,118 @@
+{
+  "iron": [
+    "Iron",
+    "Eisen (Iron)"
+  ],
+  "copper": [
+    "Copper",
+    "Kupfer (Copper)"
+  ],
+  "aluminium": [
+    "Aluminium",
+    "Aluminium"
+  ],
+  "lithium": [
+    "Lithium",
+    "Lithium"
+  ],
+  "silicon": [
+    "Silicon",
+    "Silizium (Silicon)"
+  ],
+  "titanium": [
+    "Titanium",
+    "Titan (Titanium)"
+  ],
+  "carbon": [
+    "Carbon Fiber",
+    "Kohlefaser (Carbon Fiber)"
+  ],
+  "glass": [
+    "Glass",
+    "Glas (Glass)"
+  ],
+  "nickel": [
+    "Nickel",
+    "Nickel"
+  ],
+  "sealKit": [
+    "Seal Kit",
+    "Dichtungskit (Seal Kit)"
+  ],
+  "battery": [
+    "Battery",
+    "Batterie (Battery)"
+  ],
+  "board": [
+    "Circuit Board",
+    "Leiterplatte (Circuit Board)"
+  ],
+  "frame": [
+    "Metal Frame",
+    "Metallrahmen (Metal Frame)"
+  ],
+  "power": [
+    "Power Module",
+    "Strommodul (Power Module)"
+  ],
+  "life": [
+    "Life Support",
+    "Lebenserhaltung (Life Support)"
+  ],
+  "navigation": [
+    "Navigation System",
+    "Navigationssystem (Navigation System)"
+  ],
+  "hatch": [
+    "Hatch Seal",
+    "Schleusendichtung (Hatch Seal)"
+  ],
+  "metal": [
+    "Metal",
+    "Metall (Metal)"
+  ],
+  "chemical": [
+    "Chemical",
+    "Chemischer Rohstoff (Chemical)"
+  ],
+  "electronic": [
+    "Electronic",
+    "Elektronik (Electronic)"
+  ],
+  "composite": [
+    "Composite",
+    "Verbundwerkstoff (Composite)"
+  ],
+  "other": [
+    "Other",
+    "Sonstiges (Other)"
+  ],
+  "component": [
+    "Component",
+    "Bauteil (Component)"
+  ],
+  "system": [
+    "System",
+    "System"
+  ],
+  "supply": [
+    "Supply",
+    "Verbrauchsmaterial (Supply)"
+  ],
+  "engineer": [
+    "Engineer",
+    "Ingenieurwesen (Engineer)"
+  ],
+  "pilot": [
+    "Pilot",
+    "Flugdienst (Pilot)"
+  ],
+  "scientist": [
+    "Scientist",
+    "Wissenschaft (Scientist)"
+  ],
+  "doctor": [
+    "Doctor",
+    "Medizin (Doctor)"
+  ]
+}

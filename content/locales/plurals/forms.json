@@ -1,0 +1,38 @@
+{
+  "interface.tables.rows": {
+    "one": [
+      "{n} row",
+      "{n} Zeile"
+    ]
+  },
+  "interface.feedback.rows": {
+    "one": [
+      "QUERY RESULT · {n} ROW",
+      "ERGEBNIS · {n} ZEILE"
+    ]
+  },
+  "feedback.engineering.read": {
+    "one": [
+      "Inspection returned {n} row.",
+      "Die Prüfung ergab {n} Zeile."
+    ]
+  },
+  "feedback.engineering.readWrong": {
+    "one": [
+      "Inspection returned {n} row. Check the requested table, columns and filter, including its boundaries.",
+      "Die Prüfung ergab {n} Zeile. Prüfe Tabelle, Spalten und Filter einschliesslich der Grenzwerte."
+    ]
+  },
+  "feedback.engineering.need": {
+    "one": [
+      "{n} more {item}",
+      "{n} Einheit {item}"
+    ]
+  },
+  "facility.yard.removed": {
+    "one": [
+      "removed · {n} unit",
+      "Ausgebucht · {n} Einheit"
+    ]
+  }
+}

@@ -1,5 +1,5 @@
 """One Game owns a chapter, a player state and the story characters."""
-from domain import Character, Chapter, GameState
+from domain import Character, Chapter, GameState, Mission
 
 
 class Game:
@@ -50,10 +50,30 @@ class Game:
             if s.pending_film and value > s.pending_film:
                 raise ValueError("Open the pending transmission before the next operation.")
             s.current = value
+        elif action == "restart-reports":
+            if s.current != self.total:
+                raise ValueError("No active crew challenge.")
+            s.final_reports = 0
         elif action == "attempt":
             if not s.started or not s.intro_seen:
                 raise ValueError("Complete the briefing first.")
-            answer = await self.chapter.missions[s.current].attempt(value)
+            mission = self.chapter.missions[s.current]
+            if mission.data.get("reports"):
+                reports = mission.data["reports"]
+                report_id = value.get("report") if isinstance(value, dict) else None
+                index = next((i for i, r in enumerate(reports) if r["id"] == report_id), None)
+                if index is None or (index == 2 and s.final_reports & 3 != 3):
+                    raise ValueError("Complete the two crew reports before signing the manifest.")
+                objective = Mission(dict(mission.data, **reports[index]), mission.reader)
+                answer = await objective.attempt(value["sql"])
+                if index < 2 and answer["status"] == "pass":
+                    s.final_reports |= 1 << index
+                    return dict(answer, status="partial", message="Report filed with the director.")
+                if index == 2 and answer["status"] == "pass":
+                    s.final_reports |= 4
+            else:
+                sql = value.get("sql") if isinstance(value, dict) else value
+                answer = await mission.attempt(sql)
             if answer["status"] == "pass" and s.current == s.completed + 1:
                 s.completed += 1
                 if s.completed in (3, 6, self.total):

@@ -1,3 +1,4 @@
+import {glossary} from "./i18n.js";
 import data from "../../content/engineering.json";
 import { art, btn, esc, icon, num, table } from "./ui-kit.js";
 import {
@@ -131,7 +132,7 @@ export function engineeringGuide(s) {
       (m) =>
         `<details class="guide-entry"><summary>${esc(m.lesson)}</summary>${lessonBody(m)}</details>`,
     )
-    .join("");
+    .join("") + glossary();
 }
 function fabricationReceipt(product, rows) {
   const ingredients = rows
@@ -151,10 +152,10 @@ export function engineeringFeedback(s, out) {
       return `<li class="delta ${c.kind}"><strong>${esc(c.key)}</strong><span>${esc(desc)}</span></li>`;
     })
     .join("");
-  return `<section id="eng-result" class="panel eng-result${feedbackClasses(out?.accepted)}" aria-live="polite">${heading(s.passed ? "Work order complete" : "Transmission receipt")}${out ? `<p class="${out.error ? "short" : ""}">${esc(out.message)}</p>${out.product ? fabricationReceipt(out.product, s.rows.recipes) : ""}${changes ? "<ul>" + changes + "</ul>" : ""}${out.preview ? table(out.preview.columns, out.preview.rows) : ""}` : "<p>" + (s.passed ? "Report saved. Engineering is ready for the next operation." : "Awaiting SQL transmission.") + "</p>"}${s.passed ? btn("eng-next", s.mission === 12 ? "Transfer to launch control" : "Next mission", "primary") : ""}</section>`;
+  return `<section id="eng-result" class="panel eng-result${feedbackClasses(out?.accepted)}" aria-live="polite">${heading(s.passed ? "Work order complete" : "Transmission receipt")}${out ? `<p class="${out.error ? "short" : ""}">${esc(out.message)}</p>${out.help ? "<p>"+esc(out.help)+"</p>" : ""}${out.product ? fabricationReceipt(out.product, s.rows.recipes) : ""}${changes ? "<ul>" + changes + "</ul>" : ""}${out.preview ? table(out.preview.columns, out.preview.rows) : ""}` : "<p>" + (s.passed ? "Report saved. Engineering is ready for the next operation." : "Awaiting SQL transmission.") + "</p>"}${s.passed ? btn("eng-next", s.mission === 12 ? "Transfer to launch control" : "Next mission", "primary") : ""}</section>`;
 }
 export function engineeringScreen(s, out) {
-  const m = data.missions[s.mission - 1];
+  const m = s.mission === 12 && !s.inspection ? data.legacyInspection : data.missions[s.mission - 1];
   const scene =
     s.mission <= 5
       ? "warehouse"
@@ -167,7 +168,7 @@ export function engineeringScreen(s, out) {
             : "power";
   return `<nav class="breadcrumb">${btn("chapters", "Mission directory", "linkbutton")} <span>/</span> CHAPTER 02 · BUILDING THE FUTURE ${btn("eng-tours", "Interface tour", "linkbutton")} ${btn("inventory", "Inventory", "secondary", 'id="inventory-button"')}</nav>
   <section class="eng-head framed"><img src="${artwork(scene)}" alt=""><div><span class="eyebrow">ARES ENGINEERING &nbsp; / &nbsp; WORK ORDER ${num(s.mission)} OF 12</span><h2>${esc(m.title)}</h2><div class="segments">${data.missions.map((_, i) => `<i class="${i + 1 < s.mission || (i + 1 === s.mission && s.passed) ? "done" : i + 1 === s.mission ? "active" : ""}"></i>`).join("")}</div></div></section>
-  <div class="workarea engineering"><section class="left-pane"><div class="panel briefing-panel"><div class="speech"><img src="${art("chen")}" alt=""><div><strong>Alex Chen</strong> <small>Chief engineer</small><p>${learningText(m.dialogue)}</p></div></div><div class="objective"><span class="eyebrow">MISSION OBJECTIVE${m.objectives.length > 1 ? " · " + (s.step + 1) + " / " + m.objectives.length : ""}</span><h3>${learningText(m.objectives[s.step])}</h3></div></div>
+  <div class="workarea engineering"><section class="left-pane"><div class="panel briefing-panel"><div class="speech"><img src="${art("chen")}" alt=""><div><strong>Alex Chen</strong> <small>Chief engineer</small><p>${learningText(m.dialogue)}</p></div></div><div class="objective"><span class="eyebrow">${m.labels ? "Final Challenge" : "MISSION OBJECTIVE"}${m.objectives.length > 1 ? " · " + (s.inspection && s.step<3 ? (s.inspections?.length ?? 0)+1 : s.step+1) + " / " + m.objectives.length : ""}</span><h3>${learningText(m.objectives[s.step])}</h3>${m.labels ? `<details class="challenge-list"><summary>Inspection checklist</summary><ol>${m.labels.map((label,i)=>`<li aria-current="${i===s.step}">${(i<3 ? s.inspections?.includes(i) : i<s.step) || s.passed ? "✓ " : ""}<span>${esc(label)}</span>${s.step<3 && i<3 ? " · "+learningText(m.objectives[i]) : ""}</li>`).join("")}</ol></details>` : ""}</div></div>
   <details class="panel lesson" ${m.focus.length ? "open" : ""}><summary>${icon("book", 16)} Learning · ${esc(m.lesson)}</summary>${lessonBody(m)}</details>
   ${assistance()}</section><section class="right-pane">
   <section class="panel editorpanel" id="eng-console">${heading("SQL console", "POSTGRESQL")}<div id="editor"></div><div class="editorbar">${btn("eng-run", icon("play", 13) + "Run Query", "primary", s.passed ? "disabled" : "")}${btn("clear", "Clear", "linkbutton")}${btn("tables", "Tables Overview", "linkbutton")}<span class="micro key">CTRL / ⌘ ↵</span></div></section>

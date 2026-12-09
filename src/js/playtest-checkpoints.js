@@ -41,7 +41,7 @@ function engineeringCheckpoint(target) {
   for (let mission = 1; mission <= target; mission++) {
     if (filmFor[mission]) events.push(["scene", "skip"]);
     if (tourIds[mission]) events.push(["tour", tourIds[mission]]);
-    if (mission < target) events.push(...engineeringPrerequisites(mission), ["next", null]);
+    if (mission < target) events.push(...engineeringPrerequisites(mission), ["next", mission === 11 ? "inspection" : null]);
   }
   return events;
 }
@@ -55,6 +55,7 @@ export function missionCheckpoint(previous, { chapter, mission }) {
     current: inYard ? flight.length : mission, completed: inYard ? flight.length : mission - 1,
     pending_film: 0, pilot: inYard ? "brown" : "",
   };
+  delete state.final_reports;
   const save = { format: previous.format, roster: previous.roster, version: 3, state };
   return inYard ? { ...save, version: 4, engineering: engineeringCheckpoint(mission) } : save;
 }

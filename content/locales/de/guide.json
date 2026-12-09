@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Datenbanken verstehen",
+    "explanation": "Eine Datenbank speichert Informationen in Tabellen. Stell dir eine Liste mit festen Überschriften vor. Eine Zeile enthält einen Eintrag, eine Spalte eine bestimmte Angabe, etwa den Namen.",
+    "mistake": "Lies eine Zeile von links nach rechts. Innerhalb einer Spalte kannst du dieselbe Angabe für verschiedene Personen vergleichen.",
+    "result": "Jede Ergebniszeile zeigt den Beruf einer Person. Die Daten in der Tabelle bleiben erhalten."
+  },
+  {
+    "name": "SELECT · FROM",
+    "explanation": "Mit SQL stellst du der Datenbank Fragen. Nach SELECT stehen die gewünschten Angaben, nach FROM steht die Tabelle. Mit * erhältst du alle Spalten.",
+    "mistake": "Den Tabellennamen findest du in der Tabellenübersicht. Für alle Spalten setzt du * hinter SELECT.",
+    "result": "SELECT und FROM sind SQL-Schlüsselwörter. `astronauts` ist die Tabelle und `name` eine Spalte. Du erhältst eine Namensliste."
+  },
+  {
+    "name": "Spalten auswählen",
+    "explanation": "Du kannst mehrere Angaben aus derselben Zeile anfordern. Schreibe ihre Spaltennamen nach SELECT in der gewünschten Reihenfolge. Trenne sie mit einem Komma.",
+    "mistake": "Das Komma steht zwischen zwei Spaltennamen. Nach dem letzten Namen kommt keines.",
+    "result": "Jede Zeile zeigt zuerst die Kennnummer einer Person und danach ihre Berufserfahrung in Jahren."
+  },
+  {
+    "name": "DISTINCT",
+    "explanation": "Mit DISTINCT erscheint jede ausgewählte Kombination von Werten nur einmal. Das verändert die Anzeige im Bericht. Alle ursprünglichen Einträge bleiben gespeichert.",
+    "mistake": "Eine eindeutige Kennnummer macht jede Zeile verschieden. Wähle nur die Angaben aus, die du miteinander vergleichen möchtest.",
+    "result": "Jeder medizinische Status erscheint einmal, auch wenn mehrere Personen denselben Status haben."
+  },
+  {
+    "name": "WHERE",
+    "explanation": "Mit WHERE bestimmst du, welche Zeilen angezeigt werden. Für jede Zeile prüft die Datenbank eine Bedingung. Gesuchten Text schreibst du in einfache Anführungszeichen.",
+    "mistake": "Textwerte wie 'Pilot' stehen in einfachen Anführungszeichen. Spaltennamen wie `role` brauchen hier keine.",
+    "result": "Das Ergebnis enthält die Namen aus dem Flugdienst. `role` ist die Spalte, `'Pilot'` ein Textwert darin."
+  },
+  {
+    "name": "Vergleichsoperatoren",
+    "explanation": "Mit < und > vergleichst du Zahlen. Ergänze ein Gleichheitszeichen, wenn der Grenzwert mitzählen soll. <> und != bedeuten «ungleich».",
+    "mistake": "«Mindestens» schliesst den Grenzwert ein. Mit > allein würdest du ihn ausschliessen.",
+    "result": "Die Liste enthält Personen mit höchstens vier Jahren Erfahrung, einschliesslich derer mit genau vier Jahren."
+  },
+  {
+    "name": "AND",
+    "explanation": "AND verbindet Bedingungen, die alle erfüllt sein müssen. Weitere Bedingungen kannst du mit einem weiteren AND anschliessen. TRUE und FALSE sind Wahrheitswerte und stehen ohne Anführungszeichen.",
+    "mistake": "Formuliere jede Anforderung als eigene Bedingung. Eine Spalte mit Wahrheitswerten kann selbst eine Bedingung sein.",
+    "result": "Es erscheinen nur verfügbare Personen aus dem Flugdienst. Ein verhinderter Pilot oder eine verfügbare Ärztin gehört nicht dazu."
+  },
+  {
+    "name": "OR",
+    "explanation": "Mit OR genügt es, wenn eine der beiden Bedingungen zutrifft. Schreibe auf beiden Seiten von OR eine vollständige Bedingung.",
+    "mistake": "Vergleiche den Beruf auf beiden Seiten, etwa mit `role = 'Pilot' OR role = 'Doctor'`.",
+    "result": "Das Ergebnis enthält Personen aus dem Flugdienst und dem Ingenieurwesen. Andere Berufe fehlen."
+  },
+  {
+    "name": "NOT",
+    "explanation": "NOT kehrt eine Bedingung um. Zeilen, die sie sonst erfüllen würden, fallen heraus. Klammern machen deutlich, was du umkehrst.",
+    "mistake": "Setze die Bedingung, die du umkehren möchtest, in Klammern.",
+    "result": "Die Liste zeigt alle als verhindert gemeldeten Personen. Ihre Akten bleiben erhalten."
+  },
+  {
+    "name": "Bedingungen kombinieren",
+    "explanation": "Beginne mit einer Anforderung und ergänze die nächste. Mit Klammern kannst du Alternativen zusammenfassen und eine weitere Bedingung auf die ganze Gruppe anwenden.",
+    "mistake": "Probiere die Bedingungen einzeln aus, bevor du sie verbindest.",
+    "result": "Es erscheinen nur verfügbare Personen. Innerhalb dieser Gruppe genügt einer der beiden Berufe."
+  }
+]

@@ -54,7 +54,9 @@ test("Chapter 1 through the production Python–PostgreSQL bridge", async (t) =>
     for (const m of missions) {
       await t.test("M" + m.id + " " + m.title, async () => {
         await call("select", m.id);
-        const tryQuery = async (sql) => (await call("attempt", sql)).answer;
+        for (const r of (m.reports ?? []).slice(0,2).reverse())
+          assert.equal((await call("attempt",{report:r.id,sql:r.solution})).answer.status,"partial");
+        const tryQuery = async (sql) => (await call("attempt", m.reports ? {report:"manifest",sql} : sql)).answer;
         for (const [query, status] of [
           ["", "empty"],
           [" SELEC * FROM astronauts", "syntax"],

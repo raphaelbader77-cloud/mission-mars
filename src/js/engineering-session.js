@@ -27,7 +27,12 @@ export const tourIds = {
   10: "assembly",
 };
 export const filmFor = { 6: "delivery", 11: "power" };
-const writable = (mission, step, name, type) => {
+const writable = (mission, step, name, type, inspection) => {
+  if (mission === 12 && inspection) {
+    if (step === 6) return name === "crafting" && ["insert","update","delete"].includes(type);
+    return [[3,"inventory","insert"],[4,"inventory","update"],[5,"warehouse","delete"],[7,"spacecraft","update"]]
+      .some(([index,table,op]) => index === step && name === table && type === op);
+  }
   if (name === "crafting")
     return (
       [9, 10, 11].includes(mission) &&
@@ -127,12 +132,12 @@ export class EngineeringSession {
       )
         throw new Error("Unsupported engineering record.");
       const length = this.events.length;
-      await this.command(tx, ...entry);
+      await this.command(tx, ...entry, true);
       if (this.events.length !== length + 1)
         throw new Error("Inconsistent engineering record.");
     }
   }
-  async command(tx, action, value = null) {
+  async command(tx, action, value = null, replay = false) {
     if (action === "reset-mission") {
       if (!this.state) throw new Error("Start engineering first.");
       const keep = this.events.slice(0, this.checkpoint);
@@ -198,11 +203,18 @@ export class EngineeringSession {
           throw new Error("Complete the current assignment first.");
         if (s.mission === 12) s.scene = "ending";
         else {
+          if (s.mission === 11) {
+            if (!replay) value = "inspection";
+            s.inspection = value === "inspection";
+            if (s.inspection) await tx.exec(`UPDATE engineering.warehouse SET quality=24 WHERE item='Solar Cable';
+              UPDATE engineering_probe.spacecraft SET verified=true WHERE system IN ('Power Module','Life Support');
+              UPDATE engineering_probe.spacecraft SET installed=true WHERE system='Navigation System'`);
+          }
           s.mission++;
           s.step = 0;
           s.passed = false;
           s.scene = filmFor[s.mission] ?? null;
-          await unlockRecipes(tx, s.mission);
+          if (s.mission !== 12 || s.inspection) await unlockRecipes(tx, s.mission);
           this.rows = await snapshot(tx);
         }
       } else if (action === "run") {
@@ -237,8 +249,9 @@ export class EngineeringSession {
       before = this.rows;
     let report = {},
       after = before;
+    const lesson = s.mission === 12 && !s.inspection ? data.legacyInspection : data.missions[s.mission - 1];
     if (stmt.type === "select") {
-      const reference = data.missions[s.mission - 1].queries[s.step];
+      const reference = lesson.queries[s.step];
       report = await readReport(tx, stmt, reference);
       if (
         s.mission === 3 &&
@@ -246,15 +259,29 @@ export class EngineeringSession {
       )
         report.match = false;
     } else {
-      if (!writable(s.mission, s.step, stmt.name, stmt.type))
+      if (!writable(s.mission, s.step, stmt.name, stmt.type, s.inspection))
         throw new Error(
           "This table is protected for the current work order. No changes were saved.",
         );
       await tx.query(stmt.sql);
       after = await snapshot(tx);
     }
+    // The three bench reports are independent. Compare pending reports on both
+    // datasets and credit whichever request the player actually answered.
+    let assessed = s;
+    if (s.inspection && s.step < 3 && stmt.type === "select" && !report.match) {
+      for (const index of [0, 1, 2]) {
+        if (index === s.step || s.inspections?.includes(index)) continue;
+        const other = await readReport(tx, stmt, lesson.queries[index]);
+        if (other.match) {
+          assessed = {...s, step:index};
+          report = other;
+          break;
+        }
+      }
+    }
     const [next, decision] = await this.decide(
-      s,
+      assessed,
       { name: stmt.name, type: stmt.type },
       before,
       after,
@@ -271,7 +298,7 @@ export class EngineeringSession {
       (stmt.name === "spacecraft" && stmt.type === "update");
     const gradedReport =
       stmt.type === "select" &&
-      Boolean(data.missions[s.mission - 1].queries[s.step]);
+      Boolean(lesson.queries[s.step]);
     return {
       ...decision,
       accepted: success || (gradedReport ? false : null),

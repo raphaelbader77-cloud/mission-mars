@@ -130,6 +130,10 @@ test("entire flight log survives export, reset, import and reload", async ({
       await expect(page.locator("#result")).toContainText("CHECK YOUR SQL");
       await button("Clear").click();
     }
+    for (const report of (m.reports ?? []).slice(0,2)) {
+      await editor.fill(report.solution); await button("Run Query").click();
+      await expect(page.locator(".challenge-list [data-report="+report.id+"]")).toBeDisabled();
+    }
     await editor.fill(m.solution);
     await editor.press("Control+Enter");
     await expect(page.locator("#result .pass")).toHaveCSS("border-top-color","rgb(77, 139, 112)");

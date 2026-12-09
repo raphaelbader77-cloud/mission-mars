@@ -1,3 +1,4 @@
+import {richCopy} from "./i18n.js";
 import { btn, esc } from "./ui-kit.js";
 
 const keywords = new Set(
@@ -28,17 +29,7 @@ export function teachingCode(source, focus = []) {
 // Authors can mark an identifier or fragment with backticks. A quoted value in
 // prose keeps its single quotes. Apostrophes inside contractions are ordinary text.
 export function learningText(copy) {
-  return copy
-    .split(/(`[^`\n]+`|(?<![\w’'])'[^'\n]+'(?!\w))/g)
-    .map((part, i) => {
-      if (i % 2 === 0) return esc(part);
-      return (
-        "<code>" +
-        esc(part.startsWith("`") ? part.slice(1, -1) : part) +
-        "</code>"
-      );
-    })
-    .join("");
+  return richCopy(copy);
 }
 export function lessonBody(lesson) {
   return `<p>${learningText(lesson.explanation)}</p><div class="cap">GENERAL SYNTAX</div><pre>${teachingCode(lesson.syntax, lesson.focus)}</pre>
