@@ -59,9 +59,12 @@ function solution(m) {
       ...["Circuit Board", "Metal Frame", "Life Support"].map(recipe), install("Life Support"),
     ];
     case 12: return [
-      ...yard.missions[11].queries,
+      ...yard.missions[11].queries.slice(0,3),
       "INSERT INTO inventory(material,quantity,category) VALUES('Seal Kit',4,'Supply')",
-      "UPDATE spacecraft SET verified=TRUE WHERE installed",
+      "UPDATE inventory SET quantity=5 WHERE material='Seal Kit'",
+      "DELETE FROM warehouse WHERE quality<30",
+      "INSERT INTO crafting VALUES('Seal Kit',2),('Nickel',1)",
+      "UPDATE spacecraft SET verified=TRUE WHERE installed", yard.missions[11].queries.at(-1),
     ];
   }
 }
@@ -90,6 +93,10 @@ test("every playable mission opens unfinished and can be solved from its own che
   await button(page, "Close dialog").click();
   for (const id of [9, 1, 7, 2, 6, 3, 8, 4, 5]) {
     await jump(page, 1, id);
+    for (const report of (crew[id - 1].reports ?? []).slice(0,2)) {
+      await writeSQL(page,report.solution); await button(page,"Run Query").click();
+      await expect(page.locator('[data-report="'+report.id+'"]')).toBeDisabled();
+    }
     await writeSQL(page, crew[id - 1].solution);
     await button(page, "Run Query").click();
     await expect(page.locator("#result .pass")).toBeVisible();
@@ -127,7 +134,7 @@ test("developer replay, restart, reload and reset preserve the separate regular 
   await button(page, "Continue").click();
   await expect(page.locator("#station")).toContainText("Copper × 1");
   const regular = await exportRecord(page);
-  expect(regular).toEqual(traySave);
+  expect(regular).toEqual({...traySave,language:"en"});
 
   // Both tabs share the same origin and path. Each holds its own database lock.
   const dev = await context.newPage();

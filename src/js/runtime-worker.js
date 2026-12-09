@@ -115,7 +115,8 @@ async function execute(action, value) {
       if (error.code === "23503")
         message =
           "That material is not in inventory. Check its name and capitalisation.";
-      return present({ ...prior, answer: { error: true, accepted: false, message } });
+      return present({ ...prior, answer: { error: true, accepted: false, message,
+        help:error.code && !["23514","23503"].includes(error.code) ? "Database request failed. Check your values and the table columns." : "" } });
     }
   }
   const next = engineering.fork();

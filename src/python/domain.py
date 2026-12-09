@@ -83,9 +83,12 @@ class GameState:
     pending_film: int = 0
     volume: int = 40
 
+    final_reports: int = 0
+
     def pack(self):
         return {"format": "mission-mars", "version": 3, "roster": "ares-13-v1",
-                "state": {f.name: getattr(self, f.name) for f in fields(self)}}
+                "state": {f.name: getattr(self, f.name) for f in fields(self)
+                          if f.name != "final_reports" or self.final_reports}}
 
     @classmethod
     def restore(cls, payload, total):
@@ -100,6 +103,8 @@ class GameState:
             # Older games could inherit a tutorial flag from a previous playthrough.
             if raw.get("intro_seen") is False and "tour_seen" in raw:
                 raw["tour_seen"] = False
+        if isinstance(raw, dict):
+            raw = dict({"final_reports": 0}, **raw)
         defaults = cls()
         if not isinstance(raw, dict) or set(raw) != {f.name for f in fields(cls)}:
             raise ValueError("The save is incomplete.")
@@ -107,6 +112,8 @@ class GameState:
             if type(raw[f.name]) is not type(getattr(defaults, f.name)):
                 raise ValueError("The save contains an invalid field.")
         state = cls(**raw)
+        if state.final_reports not in (0, 1, 2, 3, 7) or (state.final_reports and state.completed < total - 1) or (state.final_reports == 7 and state.completed != total):
+            raise ValueError("Invalid crew reports.")
         if not 0 <= state.intro_frame <= 6 or not 0 <= state.volume <= 100:
             raise ValueError("Invalid cinematic settings.")
         if state.pending_film and (state.pending_film not in (3, 6, total) or state.pending_film != state.completed or state.current > state.pending_film):

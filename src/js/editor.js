@@ -1,12 +1,14 @@
 import {
   EditorView,
+  ViewPlugin,
   lineNumbers,
   keymap,
   highlightActiveLine,
   drawSelection,
   placeholder,
 } from "@codemirror/view";
-import { EditorState } from "@codemirror/state";
+import { t } from "./i18n.js";
+import { Compartment, EditorState } from "@codemirror/state";
 import { defaultKeymap, historyKeymap, history } from "@codemirror/commands";
 import { sql, PostgreSQL } from "@codemirror/lang-sql";
 import { HighlightStyle, syntaxHighlighting } from "@codemirror/language";
@@ -19,6 +21,18 @@ const colors = HighlightStyle.define([
   { tag: tags.lineComment, color: "#94a4b8" },
 ]);
 export function buildEditor(parent, doc, run, onEdit) {
+  const labels = new Compartment();
+  const localized = () => [
+    placeholder(t("interface.console.placeholder")),
+    EditorView.contentAttributes.of({"aria-label":t("interface.console.query"),spellcheck:"false"}),
+  ];
+  const languageUpdates = ViewPlugin.fromClass(class {
+    constructor(view) {
+      this.updateLabels = () => view.dispatch({effects:labels.reconfigure(localized())});
+      document.addEventListener("mars-language",this.updateLabels);
+    }
+    destroy() { document.removeEventListener("mars-language",this.updateLabels); }
+  });
   return new EditorView({
     parent,
     state: EditorState.create({
@@ -31,11 +45,8 @@ export function buildEditor(parent, doc, run, onEdit) {
         sql({ dialect: PostgreSQL }),
         syntaxHighlighting(colors),
         EditorView.lineWrapping,
-        placeholder("Write your SQL here…"),
-        EditorView.contentAttributes.of({
-          "aria-label": "SQL query",
-          spellcheck: "false",
-        }),
+        labels.of(localized()),
+        languageUpdates,
         EditorView.updateListener.of((u) => {
           if (u.docChanged) onEdit(u.state.doc.toString());
         }),

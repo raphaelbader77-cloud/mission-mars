@@ -154,6 +154,14 @@
         "Circuit Board": 2,
         "Glass": 2
       }
+    ],
+    [
+      "Hatch Seal",
+      12,
+      {
+        "Seal Kit": 2,
+        "Nickel": 1
+      }
     ]
   ],
   "systems": [
@@ -467,53 +475,143 @@
       "result": "The example reads the build sheet for a previously installed system. Each row names one ingredient."
     },
     {
-      "title": "Our Only Chance",
-      "dialogue": "Launch control is waiting for the handover. I'll send you their checklist a line at a time. An empty fault report is still a report.",
+      "title": "Building the Future – The Final Inspection",
+      "dialogue": "A cable failed under load. The hatch crew needs a spare seal before we roll out. Trace the affected equipment, reconcile the last crate, then send me the release papers.",
       "objectives": [
-        "Send the full work cards for any systems still waiting to be installed.",
-        "List the full cards for warehouse equipment below launch grade 70.",
-        "Send complete stock cards for anything down to fewer than ten units.",
-        "The final crate holds four units marked 'Seal Kit'. Book them under 'Supply'.",
-        "Sign off every installed system as verified for launch."
+        "Trace the solar circuit. Send full equipment cards for every label beginning with 'Solar'.",
+        "The repair bench needs the stock cards for copper, nickel and lithium. Send all three, including any empty shelves.",
+        "The solar inspection raised another question. Send full equipment cards graded 85 to 95, including both limits, for retesting.",
+        "The packing slip lists four 'Seal Kit' units under 'Supply'. Register this delivery.",
+        "The hatch crew opened the crate and counted five kits. Correct that crate’s stock card.",
+        "Withdraw every warehouse item graded below 30. The failing cable must never reach the ship.",
+        "Make one spare hatch seal for the launch crew. The recipe book has its build sheet.",
+        "Sign off all installed systems as verified. The crew must have a physical spare and a working ship.",
+        "Send the complete work cards for systems that are both installed and verified. Launch control will check them against the ship."
       ],
       "queries": [
-        "SELECT * FROM spacecraft WHERE installed = FALSE",
-        "SELECT * FROM warehouse WHERE quality < 70",
-        "SELECT * FROM inventory WHERE quantity < 10"
+        "SELECT * FROM warehouse WHERE item LIKE 'Solar%'",
+        "SELECT * FROM inventory WHERE material IN ('Copper','Nickel','Lithium')",
+        "SELECT * FROM warehouse WHERE quality BETWEEN 85 AND 95",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "SELECT * FROM spacecraft WHERE installed AND verified"
       ],
       "focus": [],
-      "lesson": "Sign the handover",
-      "explanation": "An empty inspection is a valid report. The flight release requires physical installations, a recorded delivery and verified systems.",
+      "lesson": "Prepare the launch release",
+      "explanation": "The handover follows the physical work. Read the inspection cards, correct the stores ledger and build the spare before signing for the ship.",
       "example": "SELECT * FROM warehouse\nWHERE quality = 100;",
       "hints": [
         [
-          "A missing system has a work card even if it was never built.",
-          "Look at the installation flag in `spacecraft`.",
-          "Request complete records whose `installed` flag is FALSE. An empty report is acceptable."
+          "Read the beginning of each label.",
+          "A pattern can describe a shared beginning.",
+          "Place a wildcard after the shared word inside the quotes."
         ],
         [
-          "Launch control is checking the equipment inspection grades.",
-          "Use the warehouse grade to filter the equipment records.",
-          "Ask for complete records where `quality` is strictly below the launch cutoff."
+          "The bench needs three kinds of stock.",
+          "Look up the material names in inventory.",
+          "A list or three alternatives can identify the requested stock cards."
         ],
         [
-          "Look for nearly empty shelves, including shelves already at zero.",
-          "Compare the stock `quantity` with the reserve threshold.",
-          "Use a strict less-than check. Exactly ten units stay in reserve."
+          "Include both boundary grades.",
+          "Look at the numeric quality on warehouse cards.",
+          "An inclusive range or two comparisons can describe the batch."
         ],
         [
-          "The crate introduces a new supply to the stores.",
-          "Add one `inventory` record with its material, quantity and category.",
-          "Use the label 'Seal Kit' and category 'Supply'. Enter the crate count as a number."
+          "The crate introduces a new supply.",
+          "Create a stock record with its material, quantity and category.",
+          "Use the two quoted labels on the slip. Enter the quantity as a number."
         ],
         [
-          "Only hardware fitted to the hull can be signed off.",
-          "In `spacecraft`, the verification flag records sign-off; the installation flag identifies the eligible systems.",
-          "Set `verified` to TRUE and restrict the change to installed systems."
+          "The crate already has a stock card.",
+          "Correct the quantity on that one inventory record.",
+          "Use the material as the condition so every other shelf keeps its count."
+        ],
+        [
+          "A low-grade item must disappear from the manifest.",
+          "Remove warehouse records below the cutoff.",
+          "Keep grade 30 and every higher grade."
+        ],
+        [
+          "Look for 'Hatch Seal' in Crafting Recipes.",
+          "Stage the two ingredients on the crafting tray.",
+          "One line per ingredient is enough. The station recognises a complete recipe."
+        ],
+        [
+          "All three sockets must be filled before launch.",
+          "Look at the verification flag on installed spacecraft systems.",
+          "Update only fitted systems. Check the spare is in stock."
+        ],
+        [
+          "Launch control wants the full work cards.",
+          "Look for the two true flags in spacecraft.",
+          "Return all columns for systems that meet both conditions."
         ]
       ],
       "syntax": "SELECT * FROM table_name\nWHERE condition;",
-      "result": "This report lists any equipment with a perfect inspection grade. If the result has no rows, the inspection still ran."
+      "result": "This report lists any equipment with a perfect inspection grade. If the result has no rows, the inspection still ran.",
+      "labels": [
+        "Trace the circuit",
+        "Check the reserves",
+        "Grade the equipment",
+        "Receive the crate",
+        "Recount the kits",
+        "Withdraw failed parts",
+        "Build the spare",
+        "Sign the systems",
+        "Release the ship"
+      ]
     }
-  ]
+  ],
+  "legacyInspection": {
+    "title": "Our Only Chance",
+    "dialogue": "Launch control is waiting for the handover. I'll send you their checklist a line at a time. An empty fault report is still a report.",
+    "objectives": [
+      "Send the full work cards for any systems still waiting to be installed.",
+      "List the full cards for warehouse equipment below launch grade 70.",
+      "Send complete stock cards for anything down to fewer than ten units.",
+      "The final crate holds four units marked 'Seal Kit'. Book them under 'Supply'.",
+      "Sign off every installed system as verified for launch."
+    ],
+    "queries": [
+      "SELECT * FROM spacecraft WHERE installed = FALSE",
+      "SELECT * FROM warehouse WHERE quality < 70",
+      "SELECT * FROM inventory WHERE quantity < 10"
+    ],
+    "focus": [],
+    "lesson": "Sign the handover",
+    "explanation": "An empty inspection is a valid report. The flight release requires physical installations, a recorded delivery and verified systems.",
+    "example": "SELECT * FROM warehouse\nWHERE quality = 100;",
+    "hints": [
+      [
+        "A missing system has a work card even if it was never built.",
+        "Look at the installation flag in `spacecraft`.",
+        "Request complete records whose `installed` flag is FALSE. An empty report is acceptable."
+      ],
+      [
+        "Launch control is checking the equipment inspection grades.",
+        "Use the warehouse grade to filter the equipment records.",
+        "Ask for complete records where `quality` is strictly below the launch cutoff."
+      ],
+      [
+        "Look for nearly empty shelves, including shelves already at zero.",
+        "Compare the stock `quantity` with the reserve threshold.",
+        "Use a strict less-than check. Exactly ten units stay in reserve."
+      ],
+      [
+        "The crate introduces a new supply to the stores.",
+        "Add one `inventory` record with its material, quantity and category.",
+        "Use the label 'Seal Kit' and category 'Supply'. Enter the crate count as a number."
+      ],
+      [
+        "Only hardware fitted to the hull can be signed off.",
+        "In `spacecraft`, the verification flag records sign-off; the installation flag identifies the eligible systems.",
+        "Set `verified` to TRUE and restrict the change to installed systems."
+      ]
+    ],
+    "syntax": "SELECT * FROM table_name\nWHERE condition;",
+    "result": "This report lists any equipment with a perfect inspection grade. If the result has no rows, the inspection still ran."
+  }
 }

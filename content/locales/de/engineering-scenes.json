@@ -1,0 +1,50 @@
+{
+  "opening": [
+    [
+      null,
+      "Verlassene Fabriken unter einem verschmutzten Himmel.",
+      "Die Fabriken, die unsere Welt in Gang hielten, stehen still. Rohstoffe sind knapp. Die Lieferketten sind zusammengebrochen."
+    ],
+    [
+      null,
+      "Das unfertige ARES-Raumschiff über einem Geflecht aus Gerüsten.",
+      "Tief in der ARES-Werft steht die letzte Hoffnung der Menschheit. Ein unfertiges Raumschiff."
+    ],
+    [
+      null,
+      "Eine Fachkraft birgt Elektronik aus einer defekten Maschine.",
+      "Keine Fabrik wird uns Nachschub liefern. Wir müssen mit dem bauen, was übrig ist. Jedes Bauteil zählt."
+    ],
+    [
+      null,
+      "Alex Chen blickt aus dem Kontrollraum auf das Schiff.",
+      "Die Werft ist bereit. Die Besatzung wartet. Jetzt liegt es an dir, ihr ein Schiff zu geben, das den Mars erreichen kann."
+    ]
+  ],
+  "delivery": [
+    [
+      null,
+      "Beschädigte Instrumente füllen die Lagerregale.",
+      "Die alte Technik wird uns nicht ewig tragen. Es ist Zeit, wieder etwas Neues zu bauen."
+    ],
+    [
+      null,
+      "Ein beladener Transporter erreicht die Werft.",
+      "Vielleicht ist das die letzte Lieferung, die uns von der Erde erreicht."
+    ]
+  ],
+  "power": [
+    [
+      null,
+      "Zum ersten Mal leuchten Lichter am Rumpf auf.",
+      "Stromversorgung online. Commander, sie lebt."
+    ]
+  ],
+  "ending": [
+    [
+      null,
+      "Bei Sonnenaufgang rollt das fertige Raumschiff auf die Startrampe.",
+      "Generationenlang haben wir der Erde alles genommen.\n\nJetzt haben wir aus dem wenigen, das noch übrig ist, etwas Aussergewöhnliches gebaut.\n\nEin Raumschiff. Eine Chance. Eine Zukunft.\n\nAls Nächstes lassen wir alles zurück."
+    ]
+  ]
+}

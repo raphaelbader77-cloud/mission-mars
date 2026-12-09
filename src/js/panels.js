@@ -1,3 +1,4 @@
+import {selector,translated,glossary} from "./i18n.js";
 import { milestones } from "./cinematic.js";
 import { lessonBody, learningText } from "./learning.js";
 import { $, esc, icon, btn, num, table } from "./ui-kit.js";
@@ -6,7 +7,7 @@ const dialog = () => $("dialog");
 export function modal(title, body) {
   const d = dialog();
   d.setAttribute("aria-labelledby","dialog-title");
-  d.innerHTML = `<div class="modalhead"><h2 id="dialog-title">${esc(title)}</h2>${btn("close", icon("close", 16), "tiny", 'aria-label="Close dialog"')}</div><div class="modalbody">${body}<p class="modal-notice" id="modal-notice" role="status"></p></div>`;
+  d.innerHTML = `<div class="modalhead"><h2 id="dialog-title">${esc(title)}</h2>${selector()}${btn("close", icon("close", 16), "tiny", 'aria-label="Close dialog"')}</div><div class="modalbody">${body}<p class="modal-notice" id="modal-notice" role="status"></p></div>`;
   if (!d.open) d.showModal();
 }
 export const closeModal = () => {
@@ -15,13 +16,13 @@ export const closeModal = () => {
 export function guidePanel(s) {
   modal(
     "SQL Guide",
-    '<label class="search-label">Search the field reference<input id="search" type="search" placeholder="Search commands or topics…"></label><div id="entries"></div>',
+    '<label class="search-label">Search the field reference<input id="search" type="search" placeholder="Search commands or topics…"></label><div id="entries"></div>'+glossary(),
   );
   const search = $("search");
   function matches() {
     const q = search.value.trim().toLowerCase();
     const found = guide.filter((g) =>
-      [g.name, g.explanation, g.syntax].join(" ").toLowerCase().includes(q),
+      [g.name, g.explanation, translated(g.name), translated(g.explanation), g.syntax].join(" ").toLowerCase().includes(q),
     );
     $("entries").innerHTML =
       found
@@ -33,6 +34,7 @@ export function guidePanel(s) {
   }
   matches();
   search.oninput = matches;
+  search.onchange = matches;
 }
 export function directory(s) {
   modal(
@@ -43,7 +45,7 @@ export function directory(s) {
    .slice(2)
    .map(
      ([title, place, story], i) =>
-       `<details class="guide-entry"><summary><span>${num(i + 3)} &nbsp; ${esc(title)}</span><small>${icon("lock", 11)} LOCKED</small></summary><p>${esc(place)}. ${esc(story)}</p><small>Coming in a future expansion.</small></details>`,
+       `<details class="guide-entry"><summary><span>${num(i + 3)} &nbsp; <span>${esc(title)}</span></span><small>${icon("lock", 11)} LOCKED</small></summary><p>${esc(place)}. ${esc(story)}</p><small>Coming in a future expansion.</small></details>`,
    )
    .join("")}`,
   );
@@ -66,7 +68,7 @@ export function tablesOverview(tables) {
     const rows=t.rows.map(row=>Array.isArray(row) ? row : labels.map(name=>row[name]));
     return `<details class="guide-entry table-entry"><summary><span>${esc(t.table)}</span><small>${rows.length} rows</small></summary>
       ${table(labels,rows)}<details class="field-reference"><summary>Column information</summary>
-      ${table(["Column","Type","Key"],t.columns.map(c=>[c.name,c.type,c.foreign?"References "+c.foreign:c.primary?"Primary key":"—"]))}</details></details>`;
+      ${table(["Column","Type","Key"],t.columns.map(c=>[c.name,c.type,c.foreign?"References "+c.foreign:c.primary?"Primary key":"—"])).replace("<table>",'<table class="schema-labels">')}</details></details>`;
   }).join(""));
 }
 export function credits() {

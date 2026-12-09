@@ -92,4 +92,4 @@ jobs:
       - name: Play every mission from a fresh browser at the public URL
         env:
           MARS_LIVE_URL: https://raphaelbader77-cloud.github.io/mission-mars/
-        run: npm run test:browser -- tests/playtest.spec.js --grep "every playable mission" --retries=2
+        run: npm run test:browser -- tests/playtest.spec.js tests/bilingual.spec.js --grep "every playable mission|bilingual flight deck" --retries=2

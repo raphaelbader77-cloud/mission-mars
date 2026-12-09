@@ -1,0 +1,49 @@
+{
+  "intro": [
+    {
+      "alt": "Die Erde im Sonnenlicht mit blauen Ozeanen und grünen Kontinenten.",
+      "text": "Die Erde. Einst eine wunderschöne Welt voller Leben. Jahrtausendelang war sie unser einziges Zuhause."
+    },
+    {
+      "alt": "Über einem verschmutzten Kanal steigt Rauch aus Fabriken auf.",
+      "text": "Doch wir nahmen mehr, als wir zurückgaben. Wir vergifteten die Meere, vernichteten die Wälder und verschmutzten die Luft."
+    },
+    {
+      "alt": "Ein eingestürzter Viadukt überspannt ein trockenes Flussbett in einer verlassenen Stadt.",
+      "text": "Im Jahr 2187 waren grosse Teile der Erde unbewohnbar. Der Menschheit lief die Zeit davon."
+    },
+    {
+      "alt": "Sonnenlicht trifft auf den rostroten Rand des Mars.",
+      "text": "Doch jenseits unserer sterbenden Welt bot uns ein anderer Planet eine zweite Chance.\n\nDer Mars."
+    },
+    {
+      "alt": "Das internationale Team in der Werfthalle.",
+      "text": "Die verbliebenen Nationen schlossen sich für ein letztes Vorhaben zusammen.\nEine Mission. Eine Chance auf eine Zukunft für die Menschheit.\nProjekt ARES."
+    },
+    {
+      "alt": "Der Mars im ersten Licht.",
+      "text": "Die Zukunft der Menschheit liegt in deinen Händen."
+    },
+    {
+      "alt": "Das Hauptquartier von Projekt ARES.",
+      "text": "Ich bin NOVA, die virtuelle Assistenz von Projekt ARES. Du übernimmst die Missionskonsole.\n\nTausende möchten zur ersten dauerhaften Kolonie auf dem Mars gehören. Wir können nur wenige mitnehmen. Zuerst brauchen wir eine Besatzung, die auf einem anderen Planeten überleben kann.\n\nIch zeige dir deinen Arbeitsplatz."
+    }
+  ],
+  "milestones": {
+    "3": {
+      "title": "Mut allein reicht nicht",
+      "alt": "Fachleute betrachten den leuchtenden Bauplan einer Marsstation.",
+      "text": "Eine Kolonie braucht mehr als Mut. Sie braucht Menschen, die bauen, reparieren, heilen und sich anpassen können.\n\nNOVA · Von jeder Fachkraft, die wir auswählen, werden Menschenleben abhängen. Wählen wir sorgfältig."
+    },
+    "6": {
+      "title": "Die Zeit drängt",
+      "alt": "Im Kontrollzentrum blinken Warnlichter. Ein Staubsturm zieht über die Stadt.",
+      "text": "An das Personal von Projekt ARES. Die Umweltbedingungen verschlechtern sich schneller als erwartet. Mehrere Siedlungen melden schwere Ausfälle. Wir können die Expedition nicht länger aufschieben.\n\nNOVA · Unser Zeitplan hat sich geändert. Wir müssen die Crew jetzt zusammenstellen."
+    },
+    "9": {
+      "title": "Die Werft",
+      "alt": "Vier Mitglieder der Crew betreten den Hangar unter dem offenen Rumpf eines Raumschiffs.",
+      "text": "Glückwunsch! Unsere Crew ist vollständig.\n\n{count} Einsätze. Ein aussergewöhnliches Team. Aber eines fehlt noch. Wir haben die Menschen. Wir haben das Ziel. Uns fehlt das Raumschiff.\n\nWillkommen in der Werft."
+    }
+  }
+}

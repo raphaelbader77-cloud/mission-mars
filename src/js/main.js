@@ -27,6 +27,8 @@ import {
 } from "./panels.js";
 import { Runtime } from "./runtime.js";
 
+import {startLocalization, language, hasPreference, setLanguage} from "./i18n.js";
+startLocalization();
 const playtest = __MARS_PLAYTEST__ && new URLSearchParams(location.search).get("mode") !== "regular";
 const dev = playtest ? await import("./playtest-ui.js") : null;
 const runtime = new Runtime();
@@ -45,6 +47,15 @@ let screen = "menu",
   busy = false;
 let databaseCache, engineeringFields, bootError, pendingImport;
 let hintMission;
+let selectedReport;
+function crewReport() {
+  const reports = mission().reports;
+  if (!reports) return;
+  const mask = state.final_reports || 0;
+  if ((mask & 3) === 3) return reports[2];
+  return reports.find((r,i) => i < 2 && !(mask & (1 << i)) && r.id === selectedReport)
+    ?? reports[mask & 1 ? 1 : 0];
+}
 const drafts = new Map();
 const mission = () => missions[state.current - 1];
 const inFilm = () => ["brief", "film", "replay"].includes(screen);
@@ -76,7 +87,7 @@ function paint() {
         ? cinematic(state, replay?.frame ?? state.intro_frame, replay?.milestone ?? (screen === "film" ? state.pending_film : 0), Boolean(replay))
         : screen === "final"
           ? completed(state)
-          : missionScreen(state, mission());
+          : missionScreen(state, mission(), crewReport());
   $("app").innerHTML =
     '<main class="shell">' +
     header(state, screen !== "menu", dev?.modeButton) +
@@ -141,12 +152,12 @@ function renderResult() {
 function renderHints() {
   if (screen === "engineering") {
     const {mission,step}=state.engineering;
-    const m=engineeringContent.missions[mission-1];
+    const m=mission===12 && !state.engineering.inspection ? engineeringContent.legacyInspection : engineeringContent.missions[mission-1];
     const lines=Array.isArray(m.hints[0]) ? m.hints[step] : m.hints;
     showHints(lines,hints,null,m.focus);
   } else {
     const m=mission();
-    showHints(m.hints,hints,m.solution,guideEntries[m.guide-1].focus);
+    showHints(crewReport()?.hints ?? m.hints,hints,m.reports ? null : m.solution,guideEntries[m.guide-1].focus);
   }
 }
 function replaceQuery(value) {
@@ -208,10 +219,15 @@ function resume() {
   }
 }
 async function attempt(value) {
-  const answer = await send("attempt", value);
+  const report = crewReport();
+  const answer = await send("attempt", report ? {report:report.id, sql:value} : value);
   output = editor.state.doc.toString()===value ? answer : null;
+  if (report && ["partial","pass"].includes(answer.status)) {
+    hints = 0;
+    paint();
+  }
   renderResult();
-  tone(answer.status === "pass" ? "ok" : "bad", state.sound);
+  tone(["pass","partial"].includes(answer.status) ? "ok" : "bad", state.sound);
   if (answer.status === "pass") {
     document.querySelector(".segments").setAttribute("aria-label", state.completed + " missions completed");
     const bars = document.querySelectorAll(".segments i");
@@ -273,6 +289,12 @@ async function handler(action, el) {
     }
   }
   switch (action) {
+    case "crew-report":
+      selectedReport = el.dataset.report;
+      hints = 0; output = null; paint(); break;
+    case "restart-reports":
+      await send("restart-reports");
+      selectedReport = null; hints = 0; output = null; paint(); break;
     case "eng-start":
       await ensure();
       if (!state.engineering) await send("eng-start");
@@ -289,7 +311,7 @@ async function handler(action, el) {
         tone(output.product?"fabricate":output.error?"bad":output.advance?"ok":"click",state.sound);
         if(editor.state.doc.toString()!==value) output=null;
         refreshWorkbench();
-        if(step!==state.engineering.step) renderHints();
+        if(step!==state.engineering.step) { if(state.engineering.inspection) hints=0; renderHints(); }
       }
       break;
 
@@ -467,6 +489,7 @@ async function handler(action, el) {
     }
     case "export": {
       const data = await send("export");
+      data.language = language();
       const link = document.createElement("a"),
         url = URL.createObjectURL(
           new Blob([JSON.stringify(data, null, 2)], {
@@ -485,6 +508,7 @@ async function handler(action, el) {
       break;
     case "confirm-import":
       await send("import", pendingImport);
+      if (!hasPreference() && pendingImport.language) setLanguage(pendingImport.language);
       pendingImport = null;
       drafts.clear();
       hintMission = null;
@@ -586,8 +610,12 @@ ready = runtime
   .start(playtest)
   .then((s) => {
     state = s;
-    if (screen === "menu") paint();
-    else toolbar();
+    if (screen === "menu") {
+      const resumeButton=document.querySelector('[data-act="continue"]');
+      resumeButton.disabled=!state.started;
+      if (state.started) resumeButton.removeAttribute("title");
+    }
+    toolbar();
   })
   .catch((e) => {
     bootError = e;

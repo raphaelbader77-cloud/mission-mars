@@ -1,0 +1,251 @@
+[
+  {
+    "title": "Was uns bleibt",
+    "dialogue": "Wir können keine neuen Bauteile mehr bestellen. Was hier im Lager liegt, ist alles, was uns bleibt. Machen wir etwas daraus.",
+    "objectives": [
+      "Schick der Metallwerkstatt die vollständigen Lagerkarten aller vorhandenen Metalle."
+    ],
+    "lesson": "Das Inventar lesen",
+    "explanation": "Eine Lagerkarte entspricht einer Zeile. Die Spalten nennen Material, Menge und Kategorie. Mit WHERE kannst du eine Kategorie herausgreifen.",
+    "result": "Du erhältst die vollständigen Lagerkarten aller Verbundwerkstoffe.",
+    "hints": [
+      "Mehrere Materialien sind Metalle.",
+      "Suche die gemeinsame Kategorie der Metalle.",
+      "Vergleiche die Kategorie einer Lagerkarte mit einer Bedingung nach `WHERE`."
+    ]
+  },
+  {
+    "title": "Die Sonne anzapfen",
+    "dialogue": "Auch wenn die Batterien leer sind, braucht das Schiff Strom. Das Bergungsteam hat die Namen aller Solarteile und Anschlüsse mit 'Solar' beginnen lassen.",
+    "objectives": [
+      "Schick Alex die vollständigen Gerätekarten dieser Solarausrüstung."
+    ],
+    "lesson": "Wortanfänge erkennen",
+    "explanation": "LIKE vergleicht Text mit einem Muster. Ein Prozentzeichen steht für beliebig viele Zeichen, auch für gar keines.",
+    "result": "Das Beispiel findet alle Namen, die mit 'Thermal' beginnen, unabhängig vom Rest des Namens.",
+    "hints": [
+      "Was haben die ersten Zeichen dieser Etiketten gemeinsam?",
+      "Schau in `warehouse` nach. Mit `LIKE` kannst du einen gemeinsamen Anfang beschreiben.",
+      "Schreibe den Wortanfang und danach `%` gemeinsam in einfache Anführungszeichen."
+    ]
+  },
+  {
+    "title": "Die Augen des Schiffs",
+    "dialogue": "Der Navigation fehlt die Instrumentenliste. Selbst an einem defekten Sensor können wir erkennen, welchen Anschluss wir brauchen.",
+    "objectives": [
+      "Schick die vollständigen Gerätekarten für alle Teile, in deren Namen 'Sensor' vorkommt.",
+      "Auf der Buchse steht 'NS'. Dahinter ist Platz für genau ein weiteres Zeichen. Welche Gerätekarten passen?"
+    ],
+    "lesson": "Gerätecodes lesen",
+    "explanation": "LIKE vergleicht Text mit einem Muster. % steht für beliebig viele Zeichen, _ für genau eines. Beide Platzhalter gehören in die Anführungszeichen.",
+    "result": "Das Muster passt zu 'CB1' und 'CBX'. Bei 'CB12' ist ein Zeichen zu viel.",
+    "hints": [
+      [
+        "Vor und nach 'Sensor' können weitere Wörter stehen.",
+        "Vergleiche den Gerätenamen mit `LIKE`. Lass auf beiden Seiten weiteren Text zu.",
+        "Ein Muster wie `'%Wort%'` findet das Wort an jeder Stelle."
+      ],
+      [
+        "Vergleiche die Länge von 'NS2' und 'NS12'.",
+        "Untersuche den Gerätecode in `code`. Ein Unterstrich steht für genau ein Zeichen.",
+        "Beginne das Muster mit 'NS' und schliesse es mit genau einem `_` ab."
+      ]
+    ]
+  },
+  {
+    "title": "Metall für die Hülle",
+    "dialogue": "Das Schweissteam hat die Rumpfpläne geborgen. Für die Reparatur braucht es drei Metalle mit ganz unterschiedlichen Aufgaben.",
+    "objectives": [
+      "Bring dem Team die vollständigen Lagerkarten für Eisen ('Iron'), Kupfer ('Copper') und Aluminium."
+    ],
+    "lesson": "Eine Liste abgleichen",
+    "explanation": "IN prüft, ob ein Wert in einer Liste vorkommt. Das ersetzt mehrere mit OR verbundene Vergleiche derselben Spalte.",
+    "result": "Das Beispiel liefert die Lagerkarten für Glas und Silizium.",
+    "hints": [
+      "Der Plan nennt drei einzelne Materialien.",
+      "Prüfe mit `IN`, ob das Material in einer Namensliste vorkommt.",
+      "Trenne die Namen in den Klammern mit Kommas. Übernimm die Schreibweise aus dem Lager."
+    ]
+  },
+  {
+    "title": "Können wir dem trauen?",
+    "dialogue": "Bis zum Schichtwechsel schafft der Prüfstand eine Charge. Die besten Teile hat Alex bereits freigegeben.",
+    "objectives": [
+      "Schick die vollständigen Gerätekarten der Prüfcharge. Dazu gehören die Qualitätsstufen 85 bis und mit 95."
+    ],
+    "lesson": "Einen Bereich prüfen",
+    "explanation": "BETWEEN schliesst beide Grenzwerte ein. Nur Geräte innerhalb dieses Bereichs kommen auf den Prüfstand.",
+    "result": "Das Beispiel erfasst die Stufen 40 und 70 und alle Stufen dazwischen.",
+    "hints": [
+      "Auch die Stufen genau an den Grenzen gehören dazu.",
+      "Die Qualität ist in `warehouse` als Zahl in `quality` gespeichert.",
+      "Setze die beiden Grenzen in `BETWEEN Untergrenze AND Obergrenze` ein."
+    ]
+  },
+  {
+    "title": "Die letzte Lieferung",
+    "dialogue": "Der Fahrer reicht dir einen zerknitterten Lieferschein. Fünfzehn Einheiten Nickel haben es geschafft. Hinter ihm kommt kein zweiter Wagen.",
+    "objectives": [
+      "Buche alle 15 Einheiten als 'Nickel' in der Kategorie 'Metal'."
+    ],
+    "lesson": "Eine Lieferung erfassen",
+    "explanation": "Nenne die Zielspalten und gib für jede einen Wert in derselben Reihenfolge an. Inventar und Änderungsbeleg werden gemeinsam aktualisiert.",
+    "result": "Das Beispiel würde vier Einheiten Zink einbuchen. Dein Lieferschein nennt ein anderes Material.",
+    "hints": [
+      "Für dieses Material gibt es noch keine Lagerkarte.",
+      "Nutze `INSERT INTO` mit Material, Menge und Kategorie. Die Kennnummer vergibt die Datenbank.",
+      "Ordne die drei `VALUES` den Spalten zu. Text braucht Anführungszeichen, die Menge ist eine Zahl."
+    ]
+  },
+  {
+    "title": "Geborgene Rohstoffe",
+    "dialogue": "Aus einem stillgelegten Aufzugsmotor hat die Crew zehn weitere Einheiten Kupfer gewonnen. Die alte Lagerkarte liegt noch auf meinem Tisch.",
+    "objectives": [
+      "Trage das geborgene Kupfer beim bestehenden Bestand nach, damit die Werkstatt es verwenden kann."
+    ],
+    "lesson": "Bestand anpassen",
+    "explanation": "Mit SET kannst du aus dem bisherigen Wert einen neuen berechnen. Ohne WHERE würde dieselbe Änderung jede Zeile treffen.",
+    "result": "Das Beispiel würde zwei Einheiten Eisen zum Bestand hinzufügen. Andere Materialien behalten ihre Menge.",
+    "hints": [
+      "Das bisherige Kupfer liegt weiterhin im Regal.",
+      "Ändere den vorhandenen Datensatz mit `UPDATE`. Bestimme das Material mit `WHERE`.",
+      "Verwende rechts von `SET` die bisherige Menge und addiere den Fund."
+    ]
+  },
+  {
+    "title": "Nicht mehr zu retten",
+    "dialogue": "Zwei rote Etiketten kamen vom Prüfstand zurück. Ein Teil mit einer Qualität unter 30 könnte das Bordnetz kurzschliessen.",
+    "objectives": [
+      "Streiche alle Teile unter der Sicherheitsgrenze aus der Geräteliste. Die brauchbaren Teile müssen auf der Liste bleiben."
+    ],
+    "lesson": "Defekte Geräte entfernen",
+    "explanation": "DELETE entfernt ganze Zeilen. UPDATE ändert Werte innerhalb einer Zeile. DELETE ohne WHERE würde das Lagerverzeichnis leeren. Die Konsole nimmt unzulässige Änderungen zurück.",
+    "result": "Das Beispiel entfernt nur Geräte unter Stufe 10. Für deinen Auftrag gilt eine andere Grenze.",
+    "hints": [
+      "Ein ausgesondertes Gerät soll aus der Liste verschwinden.",
+      "Begrenze `DELETE` in der Gerätetabelle mit `WHERE`.",
+      "Prüfe `quality` mit einem strikten Kleiner-als-Vergleich. Stufe 30 ist sicher."
+    ]
+  },
+  {
+    "title": "Der erste Funke",
+    "dialogue": "Die letzte Fabrikbatterie hält keine Ladung mehr. Ohne Ersatz können wir nicht einmal die Verkabelung testen.",
+    "objectives": [
+      "Sorge dafür, dass eine neue Batterie im Regal liegt."
+    ],
+    "lesson": "Mehrere Zutaten bereitstellen",
+    "explanation": "Jedes Wertepaar in Klammern fügt eine Zeile hinzu. Erkennt die Station ein Rezept, verbraucht sie das Material, leert die Ablage und bucht das fertige Teil ein.",
+    "result": "Das Beispiel erfasst zwei Materialien in einer Anweisung. So kannst du auch zwei Zutaten gemeinsam bereitstellen.",
+    "hints": [
+      "Suche in den Fertigungsrezepten nach der Batterie ('Battery').",
+      "Trage die Zutaten in `crafting` ein. Die Station erkennt das vollständige Rezept selbst.",
+      "Beginne mit `INSERT INTO crafting (material, quantity) VALUES (…)`. Ergänze pro Zutat ein Wertepaar."
+    ]
+  },
+  {
+    "title": "Das Schiff erwacht",
+    "dialogue": "Im Regal liegt eine Batterie. Am Gerüst hängt ein dunkles Schiff. Ein loses Bauteil bringt noch kein Licht in die Kabine.",
+    "objectives": [
+      "Nimm das Strommodul des Schiffs in Betrieb."
+    ],
+    "lesson": "Bauen und einbauen",
+    "explanation": "Prüfe den Einbauplatz. Beim Einbau wird ein fertiges System aus dem Lager entnommen. Die Systemkarte hält fest, ob es eingebaut ist.",
+    "result": "Das Beispiel prüft den Zustand eines Systems vor dem Einbau.",
+    "hints": [
+      "Gehe im Rezeptbuch vom fertigen Strommodul aus rückwärts vor.",
+      "Baue die benötigten Zwischenprodukte in beliebiger Reihenfolge. Stelle dann die Zutaten für das Modul bereit.",
+      "Sobald das fertige Modul im Lager liegt, setze in seiner `spacecraft`-Zeile `installed` auf TRUE."
+    ]
+  },
+  {
+    "title": "Damit wir überleben",
+    "dialogue": "Die Kabine ist hell. Endlich sieht die Crew ihre Plätze. Jetzt fehlen noch Atemluft und ein sicherer Kurs zum Mars.",
+    "objectives": [
+      "Prüfe Bestand und Baupläne. Nimm dann Lebenserhaltung und Navigation in Betrieb. Du entscheidest, womit du beginnst."
+    ],
+    "lesson": "Zwei Systeme planen",
+    "explanation": "Ein Rezept kann selbst gefertigte Teile verlangen. Vergleiche Bauplan und Bestand, bevor du den nächsten Fertigungsauftrag erteilst.",
+    "result": "Das Beispiel liest den Bauplan eines bereits eingebauten Systems. Jede Zeile steht für eine Zutat.",
+    "hints": [
+      "Vergleiche die Baupläne mit den vorhandenen Bauteilen.",
+      "Öffne beide Inventarbereiche oder prüfe `inventory` und `recipes` per SQL. Fertige die fehlenden Teile.",
+      "Baue jedes System vollständig, bevor du es als eingebaut markierst. Pro Einbau wird ein fertiges System benötigt."
+    ]
+  },
+  {
+    "title": "Unsere Zukunft – Die Endabnahme",
+    "dialogue": "Unter Last ist ein Kabel ausgefallen. Die Schleusencrew braucht vor dem Ausrollen eine Ersatzdichtung. Verfolge die betroffenen Teile, prüfe die letzte Lieferung und schick mir die Freigabe.",
+    "lesson": "Den Start freigeben",
+    "explanation": "Die Abnahme folgt der Arbeit am Schiff. Prüfe die Gerätekarten, berichtige die Lagerbuchung und fertige das Ersatzteil, bevor du das Schiff abzeichnest.",
+    "result": "Der Bericht zeigt Geräte mit der höchsten Qualitätsstufe. Auch ein leeres Ergebnis kann eine gültige Prüfung sein.",
+    "labels": [
+      "Stromkreis verfolgen",
+      "Vorräte prüfen",
+      "Geräte einstufen",
+      "Lieferung buchen",
+      "Kits nachzählen",
+      "Defekte Teile aussondern",
+      "Ersatzdichtung fertigen",
+      "Systeme abzeichnen",
+      "Schiff freigeben"
+    ],
+    "objectives": [
+      "Verfolge den Solarstromkreis. Schick die vollständigen Gerätekarten aller Teile, deren Name mit 'Solar' beginnt.",
+      "Die Werkstatt braucht die Lagerkarten für Kupfer ('Copper'), Nickel und Lithium. Schick alle drei, auch bei leerem Regal.",
+      "Für einen zweiten Test brauchen wir die vollständigen Gerätekarten der Qualitätsstufen 85 bis und mit 95.",
+      "Auf dem Lieferschein stehen vier Einheiten 'Seal Kit' in der Kategorie 'Supply'. Buche die Lieferung ein.",
+      "In der geöffneten Kiste liegen fünf Kits. Berichtige die Menge auf dieser Lagerkarte.",
+      "Sondere alle Lagergeräte mit einer Qualität unter 30 aus. Das defekte Kabel darf nicht an Bord gelangen.",
+      "Fertige eine Ersatzdichtung für die Schleuse. Den Bauplan findest du im Rezeptbuch unter 'Hatch Seal'.",
+      "Bestätige die Prüfung aller eingebauten Systeme. Die Crew braucht ein funktionsfähiges Schiff und die fertige Ersatzdichtung.",
+      "Schick die vollständigen Systemkarten aller eingebauten und geprüften Systeme. Die Startleitung gleicht sie mit dem Schiff ab."
+    ],
+    "hints": [
+      [
+        "Lies die Anfänge der Etiketten.",
+        "Ein Muster kann einen gemeinsamen Anfang beschreiben.",
+        "Setze hinter das gemeinsame Wort einen Platzhalter innerhalb der Anführungszeichen."
+      ],
+      [
+        "Die Werkstatt nennt drei Materialien.",
+        "Prüfe die englischen Namen im Inventar.",
+        "Eine Liste oder drei Alternativen grenzen die gewünschten Lagerkarten ein."
+      ],
+      [
+        "Beide Grenzwerte zählen mit.",
+        "Prüfe die Zahlen in der Qualitätsspalte der Geräteliste.",
+        "Ein geschlossener Bereich oder zwei Vergleiche beschreiben die Prüfcharge."
+      ],
+      [
+        "Die Kiste enthält einen neuen Artikel.",
+        "Erstelle eine Lagerkarte mit Material, Menge und Kategorie.",
+        "Übernimm die beiden Textwerte vom Lieferschein. Die Menge ist eine Zahl."
+      ],
+      [
+        "Die Kiste hat bereits eine Lagerkarte.",
+        "Ändere die Menge auf genau dieser Karte.",
+        "Nutze das Material als Bedingung, damit der übrige Bestand erhalten bleibt."
+      ],
+      [
+        "Ein mangelhaftes Gerät muss aus der Liste verschwinden.",
+        "Entferne Gerätekarten unterhalb der Grenze.",
+        "Stufe 30 und alle höheren Stufen bleiben erhalten."
+      ],
+      [
+        "Suche in den Fertigungsrezepten nach 'Hatch Seal'.",
+        "Lege beide Zutaten auf die Fertigungsablage.",
+        "Eine Zeile pro Zutat genügt. Die Station erkennt das vollständige Rezept."
+      ],
+      [
+        "Alle drei Einbauplätze müssen belegt sein.",
+        "Suche bei den eingebauten Systemen nach dem Prüfvermerk.",
+        "Ändere nur eingebaute Systeme. Prüfe auch den Bestand der Ersatzdichtung."
+      ],
+      [
+        "Die Startleitung braucht die vollständigen Systemkarten.",
+        "Suche in `spacecraft` nach den beiden Wahrheitswerten.",
+        "Gib alle Spalten der Systeme aus, die beide Bedingungen erfüllen."
+      ]
+    ]
+  }
+]

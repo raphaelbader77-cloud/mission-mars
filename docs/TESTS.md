@@ -1,5 +1,11 @@
 # Testprotokoll · Kapitel 1 und 2
 
+## Zweisprachige Abschlussmissionen
+
+Der automatisierte Katalogvergleich prüft 753 Texte auf vorhandene deutsche Fassungen, Schweizer Orthografie und übereinstimmende Platzhalter. Darunter sind die Aufgaben, Dialoge und Hinweise aller 21 Missionen, die zehn SQL-Handbucheinträge, die Filmtexte, die alte Endabnahme und 398 Meldungen für Oberfläche, Tutorial, Rückmeldungen und Wortschatz. SQL-Beispiele, Datenbankwerte und Eigennamen werden in beiden Sprachen gemeinsam verwendet.
+
+Der Chromium-Test in `tests/bilingual.spec.js` startet mit `de-CH`, wechselt im Menü, in den Einstellungen, im Film, im Rundgang, in den Abschlussmissionen und im Rezeptbuch die Sprache. Er reicht die Crewberichte in umgekehrter Reihenfolge ein, lädt den Spielstand nach dem ersten Bericht und später mit einer halbfertigen Schleusendichtung neu und prüft die Übergabe an die Startleitung. Die Bildschirmaufnahmen im README stammen aus diesem Durchlauf. Der Pages-Workflow wiederholt den Test am öffentlichen Einstiegspunkt. Die regulären Browserdurchläufe testen zusätzlich beide Kapitel auf Englisch, die gesperrte Release-Konfiguration und den Export/Import älterer Spielstände.
+
 ## Durchgeführte Prüfungen
 
 | Bereich | Durchführung | Beobachtung |

@@ -20,7 +20,7 @@ const atlas = [
   "Navigation System",
 ];
 export function sprite(material) {
-  const index = atlas.indexOf(material);
+  const index = atlas.indexOf(material === "Hatch Seal" ? "Seal Kit" : material);
   return index < 0
     ? ""
     : `<i aria-hidden="true" class="stock-icon" style="--item:${index}"></i>`;

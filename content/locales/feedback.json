@@ -1,0 +1,282 @@
+{
+  "engineering.grammar": [
+    "Use the tables, values and operations in the engineering guide.",
+    "Verwende Tabellen, Werte und Anweisungen aus dem Werfthandbuch."
+  ],
+  "engineering.field": [
+    "Unknown field. Inspect the table columns before transmitting.",
+    "Unbekannte Spalte. Prüfe den Namen in der Tabellenübersicht."
+  ],
+  "engineering.whole": [
+    "Use whole numbers for engineering quantities.",
+    "Verwende für Mengen ganze Zahlen."
+  ],
+  "engineering.length": [
+    "Write a SQL statement of up to 3,500 characters.",
+    "Deine SQL-Anweisung darf bis zu 3500 Zeichen enthalten."
+  ],
+  "engineering.parse": [
+    "Check your SQL syntax, commas and single quotes.",
+    "Prüfe die SQL-Schreibweise, die Kommas und die einfachen Anführungszeichen."
+  ],
+  "engineering.table": [
+    "Choose a table in the engineering database.",
+    "Wähle eine Tabelle aus der Werftdatenbank."
+  ],
+  "engineering.lockTray": [
+    "Manufacturing opens with First Spark.",
+    "Die Fertigung öffnet im Auftrag «Der erste Funke»."
+  ],
+  "engineering.lockShip": [
+    "Assembly opens when the power system is commissioned.",
+    "Die Montage öffnet beim Auftrag für das Strommodul."
+  ],
+  "engineering.batch": [
+    "Run one operation at a time, or send consecutive crafting INSERT statements.",
+    "Führe einen Auftrag nach dem anderen aus. Mehrere INSERT-Anweisungen für die Fertigungsablage dürfen gemeinsam gesendet werden."
+  ],
+  "engineering.arity": [
+    "Supply one value for each destination column.",
+    "Gib für jede Zielspalte genau einen Wert an."
+  ],
+  "engineering.id": [
+    "Use DEFAULT for an automatically assigned id.",
+    "Verwende DEFAULT für eine automatisch vergebene Kennnummer."
+  ],
+  "engineering.where": [
+    "Missing WHERE. This would change every record. No changes were saved.",
+    "WHERE fehlt. Dadurch würden alle Zeilen geändert. Deine Daten sind unverändert."
+  ],
+  "engineering.protected": [
+    "This table is protected for the current work order. No changes were saved.",
+    "Diese Tabelle ist für den aktuellen Auftrag geschützt. Die Daten bleiben unverändert."
+  ],
+  "engineering.quantity": [
+    "Use a positive whole-number crafting quantity (1–999). No changes were saved.",
+    "Gib für die Fertigung eine ganze Zahl von 1 bis 999 an. Die Daten bleiben unverändert."
+  ],
+  "engineering.material": [
+    "That material is not in inventory. Check its name and capitalisation.",
+    "Dieses Material fehlt im Inventar. Prüfe Namen sowie Gross- und Kleinschreibung."
+  ],
+  "engineering.trayClear": [
+    "Tray cleared. No inventory consumed.",
+    "Ablage geleert. Der Lagerbestand bleibt gleich."
+  ],
+  "engineering.trayStage": [
+    "Tray staged for {product}. Add the remaining ingredients.",
+    "Zutaten für {product} liegen bereit. Ergänze die fehlenden Zutaten."
+  ],
+  "engineering.trayWrong": [
+    "No matching recipe. Stock is untouched. Correct the tray with UPDATE or DELETE.",
+    "Kein Rezept passt. Dein Lagerbestand bleibt erhalten. Berichtige die Ablage mit UPDATE oder DELETE."
+  ],
+  "engineering.made": [
+    "{product} manufactured and transferred to inventory.",
+    "{product} gefertigt und ins Lager gebucht."
+  ],
+  "engineering.missing": [
+    "Insufficient stock. You need {amount}. Edit or clear the tray.",
+    "Der Bestand reicht nicht. Es fehlen {amount}. Berichtige oder leere die Ablage."
+  ],
+  "engineering.need": [
+    "{n} more {item}",
+    "{n} Einheiten {item}"
+  ],
+  "engineering.installRequired": [
+    "Installation requires the matching manufactured system in inventory.",
+    "Für den Einbau muss das passende selbst gefertigte System im Lager liegen."
+  ],
+  "engineering.installNone": [
+    "No new system selected for installation.",
+    "Du hast kein neues System für den Einbau ausgewählt."
+  ],
+  "engineering.installed": [
+    "Installed {system}.",
+    "Eingebaut: {system}."
+  ],
+  "engineering.read": [
+    "Inspection returned {n} rows.",
+    "Die Prüfung ergab {n} Zeilen."
+  ],
+  "engineering.readWrong": [
+    "Inspection returned {n} rows. Check the requested table, columns and filter, including its boundaries.",
+    "Die Prüfung ergab {n} Zeilen. Prüfe Tabelle, Spalten und Filter einschliesslich der Grenzwerte."
+  ],
+  "engineering.readOk": [
+    "Inspection confirmed. Report sent to Alex.",
+    "Prüfung bestätigt. Alex hat deinen Bericht erhalten."
+  ],
+  "engineering.hatch": [
+    "The launch crew needs a hatch seal. Stock is untouched.",
+    "Die Startcrew braucht eine Schleusendichtung. Dein Bestand bleibt erhalten."
+  ],
+  "engineering.incorrect": [
+    "That operation does not match the work order. All changes were rolled back.",
+    "Diese Änderung passt nicht zum Auftrag. Die Datenbank hat alle Änderungen zurückgenommen."
+  ],
+  "engineering.recorded": [
+    "Work order recorded. Review the changes below.",
+    "Auftrag eingetragen. Unten siehst du die Änderungen."
+  ],
+  "engineering.consult": [
+    "{message} Check Stock on hand and Crafting Recipes in Inventory to confirm the manifest.",
+    "{message} Prüfe im Inventar den Lagerbestand und die Fertigungsrezepte, um die Übergabe zu bestätigen."
+  ],
+  "engineering.short": [
+    "Insufficient {material} in inventory.",
+    "Zu wenig {material} im Lager."
+  ],
+  "crew.distinct": [
+    "Use DISTINCT in this lesson so repeated roles collapse to one record.",
+    "Verwende in dieser Lektion DISTINCT, damit jeder Beruf nur einmal erscheint."
+  ],
+  "crew.fields": [
+    "Check the fields you selected and their order. The roster transmission needs {fields}.",
+    "Prüfe Auswahl und Reihenfolge der Spalten. Der Bericht braucht {fields}."
+  ],
+  "crew.types": [
+    "The returned field types differ from the expected roster types.",
+    "Die Datentypen der ausgegebenen Spalten passen nicht zum Bericht."
+  ],
+  "crew.rowCount": [
+    "Your query ran and returned {n} rows. The mission needs {total}. Check each condition, including its boundary.",
+    "Deine Abfrage ergab {n} Zeilen. Für diesen Bericht werden {total} benötigt. Prüfe jede Bedingung und ihren Grenzwert."
+  ],
+  "crew.different": [
+    "The row count matches, but some candidates differ. Check which people your filter includes.",
+    "Die Anzahl stimmt. Prüfe, welche Personen dein Filter einschliesst."
+  ],
+  "crew.probe": [
+    "The roster matches today, but the rule fails on a second training roster. Check the requested conditions, not candidate IDs.",
+    "Das Ergebnis passt zur aktuellen Besetzung. Mit anderen Bewerbungen schlägt die Regel fehl. Prüfe die Anforderungen unabhängig von den Kennnummern."
+  ],
+  "crew.nested": [
+    "Simplify this expression to fewer than 20 nested conditions.",
+    "Vereinfache den Ausdruck auf weniger als 20 verschachtelte Bedingungen."
+  ],
+  "crew.grammar": [
+    "For this chapter, use roster columns, values and comparisons.",
+    "Verwende in diesem Kapitel Spalten der Personalliste, Werte und Vergleiche."
+  ],
+  "crew.operator": [
+    "This operator is outside the flight roster lesson.",
+    "Dieser Operator gehört noch nicht zu den Möglichkeiten der Personalliste."
+  ],
+  "crew.empty": [
+    "Write a SELECT statement before running the query.",
+    "Schreibe zuerst eine SELECT-Anweisung."
+  ],
+  "crew.length": [
+    "Keep this chapter’s query below 1,801 characters.",
+    "Verwende in diesem Kapitel höchstens 1800 Zeichen."
+  ],
+  "crew.syntaxAt": [
+    "SQL could not be parsed at line {line}, column {col}. Check commas, quotes and the spelling of SELECT and FROM.",
+    "SQL konnte in Zeile {line}, Spalte {col} nicht gelesen werden. Prüfe Kommas, Anführungszeichen sowie SELECT und FROM."
+  ],
+  "crew.syntax": [
+    "SQL could not be parsed. Check commas, quotes and the spelling of SELECT and FROM.",
+    "SQL konnte nicht gelesen werden. Prüfe Kommas, Anführungszeichen sowie SELECT und FROM."
+  ],
+  "crew.readonly": [
+    "The roster accepts one read-only SELECT at a time.",
+    "Die Personalliste erlaubt jeweils eine lesende SELECT-Abfrage."
+  ],
+  "crew.select": [
+    "Use a single SELECT on astronauts. This chapter supports filtering, DISTINCT and sorting.",
+    "Verwende eine SELECT-Abfrage auf astronauts. Filtern, DISTINCT und Sortieren sind hier möglich."
+  ],
+  "crew.table": [
+    "Read from the astronauts table. Other tables and joins are locked in this chapter.",
+    "Lies die Tabelle astronauts. Andere Tabellen und Tabellenverknüpfungen sind hier gesperrt."
+  ],
+  "crew.columns": [
+    "Select between one and twelve roster fields.",
+    "Wähle eine bis zwölf Spalten der Personalliste."
+  ],
+  "crew.realFields": [
+    "Select actual fields from the roster so the result follows the data.",
+    "Wähle Spalten der Personalliste, damit das Ergebnis die tatsächlichen Daten zeigt."
+  ],
+  "crew.unknown": [
+    "Check the column names in Tables Overview. Put text values in single quotes.",
+    "Prüfe die Spaltennamen in der Tabellenübersicht. Setze Textwerte in einfache Anführungszeichen."
+  ],
+  "crew.compatible": [
+    "Compare fields of compatible types. Experience is a number and role is text.",
+    "Vergleiche passende Datentypen. Erfahrung ist eine Zahl und der Beruf ein Text."
+  ],
+  "crew.type": [
+    "Check the value type. Use a number for experience and TRUE or FALSE for availability.",
+    "Prüfe den Datentyp. Erfahrung ist eine Zahl, Verfügbarkeit ist TRUE oder FALSE."
+  ],
+  "crew.timeout": [
+    "This query exceeded the time limit. Try a simpler condition.",
+    "Die Abfrage dauerte zu lange. Probiere eine einfachere Bedingung."
+  ],
+  "save.unsupported": [
+    "This file is not a supported Mission Mars save.",
+    "Diese Datei enthält keinen unterstützten Mission-Mars-Spielstand."
+  ],
+  "save.incomplete": [
+    "The save is incomplete.",
+    "Der Spielstand ist unvollständig."
+  ],
+  "save.invalid": [
+    "The save contains an invalid field.",
+    "Der Spielstand enthält ein ungültiges Feld."
+  ],
+  "save.sequence": [
+    "The save contains an invalid mission sequence.",
+    "Die Missionsreihenfolge im Spielstand ist ungültig."
+  ],
+  "save.progress": [
+    "The save contains inconsistent progress.",
+    "Der Fortschritt im Spielstand ist widersprüchlich."
+  ],
+  "save.crew": [
+    "The flight crew is inconsistent with the mission log.",
+    "Die Besatzung passt nicht zum Missionsprotokoll."
+  ],
+  "save.engineering": [
+    "Missing engineering record.",
+    "Das Werftprotokoll fehlt."
+  ],
+  "save.engineeringIncomplete": [
+    "Incomplete engineering record.",
+    "Das Werftprotokoll ist unvollständig."
+  ],
+  "save.engineeringUnsupported": [
+    "Unsupported engineering record.",
+    "Dieses Werftprotokoll wird nicht unterstützt."
+  ],
+  "save.engineeringInvalid": [
+    "Inconsistent engineering record.",
+    "Das Werftprotokoll ist widersprüchlich."
+  ],
+  "boot.lock": [
+    "Mission Mars is already open in another tab. Close that tab and reload.",
+    "Mission Mars ist bereits in einem anderen Tab geöffnet. Schliesse ihn und lade die Seite neu."
+  ],
+  "boot.requires": [
+    "Open Mission Mars on localhost or HTTPS in a browser with Web Locks.",
+    "Öffne das Spiel über HTTPS oder localhost in einem Browser mit Unterstützung für Web Locks."
+  ],
+  "boot.error": [
+    "The flight computer could not load.",
+    "Der Bordcomputer konnte nicht starten."
+  ],
+  "dev.picker": [
+    "{mode} · Mission picker",
+    "{mode} · Missionsauswahl"
+  ],
+  "challenge.reportDone": [
+    "✓ {label}",
+    "✓ {label}"
+  ],
+  "chapter.fields": [
+    "Column information",
+    "Spalteninformationen"
+  ]
+}

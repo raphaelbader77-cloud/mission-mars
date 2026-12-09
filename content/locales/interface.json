@@ -1,0 +1,634 @@
+{
+  "header.menu": [
+    "ARES main menu",
+    "ARES-Hauptmenü"
+  ],
+  "header.brand": [
+    "FLIGHT SYSTEMS",
+    "FLUGSYSTEME"
+  ],
+  "header.online": [
+    "SYSTEM ONLINE",
+    "SYSTEM BEREIT"
+  ],
+  "header.guide": [
+    "SQL guide",
+    "SQL-Handbuch"
+  ],
+  "header.on": [
+    "SFX ON",
+    "TON EIN"
+  ],
+  "header.off": [
+    "SFX OFF",
+    "TON AUS"
+  ],
+  "header.sound": [
+    "Toggle sound",
+    "Ton umschalten"
+  ],
+  "settings": [
+    "Settings",
+    "Einstellungen"
+  ],
+  "menu.label": [
+    "Mission Mars main menu",
+    "Hauptmenü von Mission Mars"
+  ],
+  "menu.art": [
+    "An ARES spacecraft flies above the cratered orange surface of Mars.",
+    "Ein ARES-Raumschiff überfliegt die orangefarbene Kraterlandschaft des Mars."
+  ],
+  "menu.project": [
+    "PROJECT ARES",
+    "PROJEKT ARES"
+  ],
+  "menu.orbit": [
+    "ORBITAL VIEW / 01",
+    "UMLAUFBAHN / 01"
+  ],
+  "menu.subtitle": [
+    "THE LAST HOPE",
+    "DIE LETZTE HOFFNUNG"
+  ],
+  "menu.earth": [
+    "Earth, 2187. Our future is on Mars.",
+    "Erde, 2187. Unsere Zukunft liegt auf dem Mars."
+  ],
+  "menu.console": [
+    "Take the systems console. Assemble the expedition.",
+    "Übernimm die Konsole. Stell die Expedition zusammen."
+  ],
+  "menu.new": [
+    "New Game",
+    "Neues Spiel"
+  ],
+  "menu.continue": [
+    "Continue",
+    "Weiter"
+  ],
+  "menu.disabled": [
+    "Start a new game to create a save",
+    "Starte ein neues Spiel, um einen Spielstand anzulegen"
+  ],
+  "menu.path": [
+    "ARES–01 / FLIGHT PATH",
+    "ARES–01 / FLUGBAHN"
+  ],
+  "menu.planet": [
+    "EARTH",
+    "ERDE"
+  ],
+  "menu.tools": [
+    "Flight terminal tools",
+    "Werkzeuge der Flugkonsole"
+  ],
+  "menu.chapters": [
+    "Chapter Selection",
+    "Kapitelauswahl"
+  ],
+  "menu.directory": [
+    "Mission directory",
+    "Missionsverzeichnis"
+  ],
+  "menu.guide": [
+    "SQL Guide",
+    "SQL-Handbuch"
+  ],
+  "menu.reference": [
+    "Field reference",
+    "Nachschlagewerk"
+  ],
+  "menu.credits": [
+    "Credits",
+    "Mitwirkende"
+  ],
+  "menu.team": [
+    "Project personnel",
+    "Projektteam"
+  ],
+  "footer.control": [
+    "EARTH CONTROL",
+    "BODENSTATION"
+  ],
+  "flight.chapter": [
+    "CHAPTER 01 · THE CHOSEN FEW",
+    "KAPITEL 01 · DIE BESATZUNG"
+  ],
+  "yard.chapter": [
+    "CHAPTER 02 · BUILDING THE FUTURE",
+    "KAPITEL 02 · WIR BAUEN DIE ZUKUNFT"
+  ],
+  "tour.open": [
+    "Interface tour",
+    "Rundgang"
+  ],
+  "flight.heading": [
+    "ACT {act} / OPERATION {number} OF {total}",
+    "AKT {act} / EINSATZ {number} VON {total}"
+  ],
+  "flight.act1": [
+    "I · THE CANDIDATES",
+    "I · DIE BEWERBUNG"
+  ],
+  "flight.act2": [
+    "II · FINDING THE RIGHT PEOPLE",
+    "II · DIE ENGERE AUSWAHL"
+  ],
+  "flight.act3": [
+    "III · THE FINAL SELECTION",
+    "III · DIE ENTSCHEIDUNG"
+  ],
+  "flight.segments": [
+    "{number} missions completed",
+    "{number} Missionen abgeschlossen"
+  ],
+  "flight.objective": [
+    "MISSION OBJECTIVE",
+    "MISSIONSZIEL"
+  ],
+  "flight.learning": [
+    "Learning · {topic}",
+    "Lernhilfe · {topic}"
+  ],
+  "flight.focus": [
+    "NEW SYNTAX · {syntax}",
+    "NEUE SYNTAX · {syntax}"
+  ],
+  "flight.review": [
+    "REVIEW · Combine your filters",
+    "WIEDERHOLUNG · Filter kombinieren"
+  ],
+  "flight.link": [
+    "Read on W3Schools ↗",
+    "Bei W3Schools weiterlesen ↗"
+  ],
+  "console.name": [
+    "SQL console",
+    "SQL-Konsole"
+  ],
+  "console.run": [
+    "Run Query",
+    "Abfrage ausführen"
+  ],
+  "console.reset": [
+    "Reset Query",
+    "Abfrage zurücksetzen"
+  ],
+  "console.clear": [
+    "Clear",
+    "Leeren"
+  ],
+  "console.tables": [
+    "Tables Overview",
+    "Tabellenübersicht"
+  ],
+  "console.results": [
+    "Query results",
+    "Abfrageergebnis"
+  ],
+  "console.wait": [
+    "· Awaiting transmission",
+    "· Warte auf Übertragung"
+  ],
+  "console.replay": [
+    "Previously completed · replay this assignment at any time.",
+    "Schon abgeschlossen · Du kannst diesen Einsatz erneut spielen."
+  ],
+  "console.placeholder": [
+    "Write your SQL here…",
+    "Schreibe hier deine SQL-Abfrage …"
+  ],
+  "console.query": [
+    "SQL query",
+    "SQL-Abfrage"
+  ],
+  "console.next": [
+    "Next mission",
+    "Nächste Mission"
+  ],
+  "console.crew": [
+    "View flight crew",
+    "Besatzung ansehen"
+  ],
+  "feedback.complete": [
+    "ASSIGNMENT COMPLETE",
+    "EINSATZ ABGESCHLOSSEN"
+  ],
+  "feedback.partial": [
+    "REPORT FILED",
+    "BERICHT EINGEGANGEN"
+  ],
+  "feedback.review": [
+    "QUERY RAN · REVIEW THE RESULT",
+    "ABFRAGE AUSGEFÜHRT · ERGEBNIS PRÜFEN"
+  ],
+  "feedback.readonly": [
+    "READ-ONLY ROSTER",
+    "PERSONALLISTE MIT LESEZUGRIFF"
+  ],
+  "feedback.pg": [
+    "POSTGRESQL FEEDBACK",
+    "RÜCKMELDUNG VON POSTGRESQL"
+  ],
+  "feedback.ready": [
+    "CONSOLE READY",
+    "KONSOLE BEREIT"
+  ],
+  "feedback.sql": [
+    "CHECK YOUR SQL",
+    "PRÜFE DEINE ABFRAGE"
+  ],
+  "feedback.rows": [
+    "QUERY RESULT · {n} ROWS",
+    "ERGEBNIS · {n} ZEILEN"
+  ],
+  "feedback.empty": [
+    "Awaiting SQL transmission.",
+    "Warte auf deine SQL-Abfrage."
+  ],
+  "feedback.partialMessage": [
+    "Report filed with the director.",
+    "Dein Bericht liegt der Direktorin vor."
+  ],
+  "final.label": [
+    "Final Challenge",
+    "Abschlussmission"
+  ],
+  "final.progress": [
+    "Final Challenge · {n} / {total}",
+    "Abschlussmission · {n} / {total}"
+  ],
+  "final.reset": [
+    "Restart reports",
+    "Berichte neu beginnen"
+  ],
+  "final.list": [
+    "Inspection checklist",
+    "Prüfliste"
+  ],
+  "final.manifest": [
+    "FLIGHT MANIFEST / APPROVED",
+    "BESATZUNGSLISTE / GENEHMIGT"
+  ],
+  "final.crew": [
+    "CHAPTER 01 COMPLETE",
+    "KAPITEL 01 ABGESCHLOSSEN"
+  ],
+  "final.summary": [
+    "Crew selection: Complete · Database operations: {n}/{total} · Spacecraft construction: Pending",
+    "Crew ausgewählt · Datenbankeinsätze: {n}/{total} · Schiffbau ausstehend"
+  ],
+  "final.pilot": [
+    "Flight pilot",
+    "Pilot für den Flug"
+  ],
+  "final.years": [
+    "{name} · {n} years",
+    "{name} · {n} Jahre"
+  ],
+  "final.log": [
+    "SQL flight record",
+    "SQL-Einsatzprotokoll"
+  ],
+  "final.topics": [
+    "SELECT · FROM · DISTINCT · WHERE · comparison operators · AND · OR · NOT",
+    "SELECT · FROM · DISTINCT · WHERE · Vergleichsoperatoren · AND · OR · NOT"
+  ],
+  "final.werft": [
+    "CHAPTER 02 · ENGINEERING OPEN",
+    "KAPITEL 02 · WERFT FREIGEGEBEN"
+  ],
+  "final.construction": [
+    "Source materials and assemble the spacecraft at the engineering facility.",
+    "Beschaffe Material und baue in der Werft das Raumschiff zusammen."
+  ],
+  "final.yardContinue": [
+    "Continue Chapter 2",
+    "Kapitel 2 fortsetzen"
+  ],
+  "final.yardEnter": [
+    "Enter Chapter 2",
+    "Kapitel 2 starten"
+  ],
+  "final.replay": [
+    "Replay missions",
+    "Missionen wiederholen"
+  ],
+  "home": [
+    "Main menu",
+    "Hauptmenü"
+  ],
+  "back": [
+    "Back",
+    "Zurück"
+  ],
+  "skip": [
+    "Skip",
+    "Überspringen"
+  ],
+  "next": [
+    "Next",
+    "Weiter"
+  ],
+  "return": [
+    "Return",
+    "Zurückkehren"
+  ],
+  "cancel": [
+    "Cancel",
+    "Abbrechen"
+  ],
+  "guide.syntax": [
+    "GENERAL SYNTAX",
+    "ALLGEMEINE SYNTAX"
+  ],
+  "guide.example": [
+    "EXAMPLE",
+    "BEISPIEL"
+  ],
+  "guide.learned": [
+    "LEARNED",
+    "GELERNT"
+  ],
+  "guide.note": [
+    "FIELD NOTE",
+    "MERKBLATT"
+  ],
+  "guide.search": [
+    "Search the field reference",
+    "Im Handbuch suchen"
+  ],
+  "guide.searchBox": [
+    "Search commands or topics…",
+    "Befehle oder Themen suchen …"
+  ],
+  "guide.noMatch": [
+    "No entries match this search.",
+    "Keine passenden Einträge gefunden."
+  ],
+  "guide.common": [
+    "Common mistake.",
+    "Häufiger Fehler."
+  ],
+  "guide.link": [
+    "W3Schools reference ↗",
+    "Bei W3Schools nachlesen ↗"
+  ],
+  "guide.worked": [
+    "Show worked solution",
+    "Beispiellösung anzeigen"
+  ],
+  "nova.name": [
+    "NOVA ASSISTANCE",
+    "NOVA-HILFE"
+  ],
+  "nova.hint": [
+    "Reveal hint {n} of 3",
+    "Hinweis {n} von 3 anzeigen"
+  ],
+  "nova.end": [
+    "All hints revealed",
+    "Alle Hinweise angezeigt"
+  ],
+  "nova.first": [
+    "1 · Small clue",
+    "1 · Erster Anhaltspunkt"
+  ],
+  "nova.second": [
+    "2 · Technical direction",
+    "2 · Technischer Hinweis"
+  ],
+  "nova.third": [
+    "3 · Detailed assistance",
+    "3 · Ausführliche Hilfe"
+  ],
+  "directory.status": [
+    "CHAPTER 01 · {n}/{total} COMPLETE",
+    "KAPITEL 01 · {n}/{total} ABGESCHLOSSEN"
+  ],
+  "directory.yard": [
+    "CHAPTER 02 · {status}",
+    "KAPITEL 02 · {status}"
+  ],
+  "directory.complete": [
+    "COMPLETE",
+    "ABGESCHLOSSEN"
+  ],
+  "directory.unlocked": [
+    "UNLOCKED",
+    "FREIGEGEBEN"
+  ],
+  "directory.locked": [
+    "LOCKED",
+    "GESPERRT"
+  ],
+  "directory.open": [
+    "OPEN",
+    "OFFEN"
+  ],
+  "directory.replay": [
+    "REPLAY",
+    "WIEDERHOLEN"
+  ],
+  "directory.pending": [
+    "PLANNED CHAPTERS",
+    "GEPLANTE KAPITEL"
+  ],
+  "directory.expansion": [
+    "Coming in a future expansion.",
+    "Folgt in einer späteren Erweiterung."
+  ],
+  "directory.build": [
+    "Build and install the systems that will take the crew to Mars.",
+    "Baue die Systeme, die unsere Crew zum Mars bringen, und installiere sie im Schiff."
+  ],
+  "directory.order": [
+    "Engineering work order {n} of 12.",
+    "Werftauftrag {n} von 12."
+  ],
+  "settings.sound": [
+    "Sound effects",
+    "Geräusche"
+  ],
+  "settings.soundBody": [
+    "Terminal tones and mission signals",
+    "Konsolentöne und Missionssignale"
+  ],
+  "settings.motion": [
+    "Motion effects",
+    "Bewegungseffekte"
+  ],
+  "settings.motionBody": [
+    "System reduced-motion preference takes priority.",
+    "Die Systemeinstellung für reduzierte Bewegung hat Vorrang."
+  ],
+  "settings.on": [
+    "On",
+    "Ein"
+  ],
+  "settings.off": [
+    "Off",
+    "Aus"
+  ],
+  "settings.volume": [
+    "Cinematic music volume",
+    "Musiklautstärke für Filmszenen"
+  ],
+  "settings.music": [
+    "Music volume",
+    "Musiklautstärke"
+  ],
+  "settings.score": [
+    "Music",
+    "Musik"
+  ],
+  "settings.intro": [
+    "Replay introduction",
+    "Einführung wiederholen"
+  ],
+  "settings.tour": [
+    "Replay tutorial",
+    "Rundgang wiederholen"
+  ],
+  "settings.replay": [
+    "Replay · {title}",
+    "Wiederholen · {title}"
+  ],
+  "settings.local": [
+    "LOCAL SAVE",
+    "LOKALER SPIELSTAND"
+  ],
+  "settings.saveBody": [
+    "Clearing browser data can erase your flight record. Keep an export to move your crew to another device.",
+    "Beim Löschen der Browserdaten kann dein Spielstand verloren gehen. Mit einem Export kannst du deine Crew auf ein anderes Gerät mitnehmen."
+  ],
+  "settings.export": [
+    "Export Save",
+    "Spielstand exportieren"
+  ],
+  "settings.import": [
+    "Import Save",
+    "Spielstand importieren"
+  ],
+  "settings.reset": [
+    "Reset Progress",
+    "Fortschritt zurücksetzen"
+  ],
+  "dialog.close": [
+    "Close dialog",
+    "Fenster schliessen"
+  ],
+  "tables.scroll": [
+    "Scrollable data table",
+    "Scrollbare Datentabelle"
+  ],
+  "tables.rows": [
+    "{n} rows",
+    "{n} Zeilen"
+  ],
+  "tables.columnInfo": [
+    "Column information",
+    "Spalteninformationen"
+  ],
+  "tables.col": [
+    "Column",
+    "Spalte"
+  ],
+  "tables.type": [
+    "Type",
+    "Datentyp"
+  ],
+  "tables.key": [
+    "Key",
+    "Schlüssel"
+  ],
+  "tables.primary": [
+    "Primary key",
+    "Primärschlüssel"
+  ],
+  "tables.references": [
+    "References {field}",
+    "Verweis auf {field}"
+  ],
+  "credits.brand": [
+    "PROJECT ARES / FLIGHT SYSTEMS",
+    "PROJEKT ARES / FLUGSYSTEME"
+  ],
+  "credits.about": [
+    "A Swiss Gymnasium computer science project for two students. Original story, training missions and pixel artwork created for Project ARES with AI assistance.",
+    "Ein Informatikprojekt von zwei Schweizer Gymnasiasten. Geschichte, Missionen und Pixelgrafiken entstanden mit KI-Unterstützung für Projekt ARES."
+  ],
+  "credits.system": [
+    "FLIGHT COMPUTER",
+    "BORDCOMPUTER"
+  ],
+  "credits.art": [
+    "ART & AUDIO",
+    "GRAFIK UND TON"
+  ],
+  "credits.licence": [
+    "Original pixel landscapes, crew sprites and portraits. The eight story illustrations were created for this chapter. The cinematic score and terminal sounds are synthesized on your device. Press Start 2P, Barlow and IBM Plex Mono are bundled under the SIL Open Font License.",
+    "Landschaften, Figuren und Porträts sind eigens gestaltete Pixelgrafiken. Acht Illustrationen begleiten die Geschichte dieses Kapitels. Musik und Konsolentöne entstehen auf deinem Gerät. Die mitgelieferten Schriften Press Start 2P, Barlow und IBM Plex Mono stehen unter der SIL Open Font License."
+  ],
+  "credits.reference": [
+    "FIELD REFERENCE",
+    "NACHSCHLAGEWERK"
+  ],
+  "credits.source": [
+    "Lessons include optional further reading from W3Schools. SQL Island inspired the learn-by-playing format.",
+    "Die Lernhilfen verweisen zum Weiterlesen auf W3Schools. SQL Island war das Vorbild für das Lernen im Spiel."
+  ],
+  "film.flight": [
+    "Flight transmission",
+    "Übertragung der Flugleitung"
+  ],
+  "film.yard": [
+    "Engineering transmission",
+    "Übertragung der Werft"
+  ],
+  "film.continue": [
+    "Continue transmission",
+    "Übertragung fortsetzen"
+  ],
+  "film.workstation": [
+    "Open workstation",
+    "Arbeitsplatz öffnen"
+  ],
+  "film.skip": [
+    "Skip Intro",
+    "Einführung überspringen"
+  ],
+  "tour.skip": [
+    "Skip Tutorial",
+    "Rundgang überspringen"
+  ],
+  "tour.start": [
+    "Start writing",
+    "Abfrage schreiben"
+  ],
+  "roles.director": [
+    "Mission Director",
+    "Missionsdirektorin"
+  ],
+  "roles.nova": [
+    "Onboard Intelligence",
+    "Bordintelligenz"
+  ],
+  "roles.chief": [
+    "Chief engineer",
+    "Leitender Ingenieur"
+  ],
+  "help.english": [
+    "Language",
+    "Sprache"
+  ],
+  "guide.vocabulary": [
+    "SQL vocabulary",
+    "SQL-Wortschatz"
+  ],
+  "guide.values": [
+    "Use the English spelling inside SQL.",
+    "Verwende in SQL die englische Schreibweise."
+  ]
+}

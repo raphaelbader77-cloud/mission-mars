@@ -1,0 +1,334 @@
+{
+  "yard.heading": [
+    "ARES ENGINEERING / WORK ORDER {n} OF 12",
+    "ARES-WERFT / AUFTRAG {n} VON 12"
+  ],
+  "yard.step": [
+    "MISSION OBJECTIVE · {n} / {total}",
+    "MISSIONSZIEL · {n} / {total}"
+  ],
+  "yard.tutorials": [
+    "Engineering tutorials",
+    "Rundgänge durch die Werft"
+  ],
+  "yard.guide": [
+    "Engineering SQL guide",
+    "SQL-Handbuch der Werft"
+  ],
+  "yard.guideEmpty": [
+    "Use SELECT and WHERE to inspect material records.",
+    "Mit SELECT und WHERE kannst du Materialkarten prüfen."
+  ],
+  "yard.completed": [
+    "CHAPTER 2 COMPLETE",
+    "KAPITEL 2 ABGESCHLOSSEN"
+  ],
+  "yard.future": [
+    "BUILDING THE FUTURE",
+    "WIR BAUEN DIE ZUKUNFT"
+  ],
+  "yard.sunrise": [
+    "The completed ship reaches the launchpad",
+    "Das fertige Schiff erreicht die Startrampe"
+  ],
+  "yard.crew": [
+    "Crew",
+    "Besatzung"
+  ],
+  "yard.ship": [
+    "Spacecraft",
+    "Raumschiff"
+  ],
+  "yard.power": [
+    "Power systems",
+    "Stromversorgung"
+  ],
+  "yard.life": [
+    "Life support",
+    "Lebenserhaltung"
+  ],
+  "yard.ready": [
+    "Ready",
+    "Bereit"
+  ],
+  "yard.online": [
+    "Online",
+    "In Betrieb"
+  ],
+  "yard.launch": [
+    "Launch",
+    "Start"
+  ],
+  "yard.pending": [
+    "Pending",
+    "Ausstehend"
+  ],
+  "yard.next": [
+    "Next Chapter – Liftoff",
+    "Nächstes Kapitel – Abheben"
+  ],
+  "inventory": [
+    "Inventory",
+    "Inventar"
+  ],
+  "inventory.stock": [
+    "Stock on hand",
+    "Lagerbestand"
+  ],
+  "inventory.recipes": [
+    "Crafting Recipes",
+    "Fertigungsrezepte"
+  ],
+  "inventory.sections": [
+    "Inventory sections",
+    "Inventarbereiche"
+  ],
+  "inventory.future": [
+    "The first build sheet arrives when the Crafting Station opens.",
+    "Den ersten Bauplan erhältst du, sobald die Fertigungsstation öffnet."
+  ],
+  "inventory.component": [
+    "Manufactured component",
+    "Gefertigtes Bauteil"
+  ],
+  "inventory.raw": [
+    "Raw material",
+    "Rohstoff"
+  ],
+  "inventory.needed": [
+    "{n} needed",
+    "Benötigt: {n}"
+  ],
+  "inventory.have": [
+    "{n} in stock",
+    "Vorrätig: {n}"
+  ],
+  "inventory.missing": [
+    "{n} in stock · missing {short}",
+    "Vorrätig: {n} · Es fehlen {short}"
+  ],
+  "station.title": [
+    "Crafting Station",
+    "Fertigungsstation"
+  ],
+  "station.tray": [
+    "SQL input tray",
+    "SQL-Fertigungsablage"
+  ],
+  "station.empty": [
+    "Tray empty",
+    "Ablage leer"
+  ],
+  "station.match": [
+    "Recipe match · {items}",
+    "Passendes Rezept · {items}"
+  ],
+  "station.noMatch": [
+    "No matching recipe",
+    "Kein passendes Rezept"
+  ],
+  "station.insert": [
+    "Stage materials with INSERT INTO crafting.",
+    "Lege Materialien mit INSERT INTO crafting bereit."
+  ],
+  "station.book": [
+    "Open crafting recipes",
+    "Fertigungsrezepte öffnen"
+  ],
+  "station.made": [
+    "{item} · manufactured",
+    "{item} · gefertigt"
+  ],
+  "station.quantity": [
+    "{item} × {n}",
+    "{item} × {n}"
+  ],
+  "assembly.title": [
+    "Spacecraft Assembly",
+    "Raumschiffmontage"
+  ],
+  "assembly.count": [
+    "{n} / 3 installed",
+    "{n} von 3 eingebaut"
+  ],
+  "assembly.art": [
+    "ARES spacecraft in the engineering bay",
+    "Das ARES-Raumschiff in der Werft"
+  ],
+  "assembly.verified": [
+    "Verified",
+    "Geprüft"
+  ],
+  "assembly.installed": [
+    "Installed",
+    "Eingebaut"
+  ],
+  "assembly.missing": [
+    "Missing",
+    "Fehlt"
+  ],
+  "yard.nextMission": [
+    "Transfer to launch control",
+    "An die Startleitung übergeben"
+  ],
+  "yard.done": [
+    "Work order complete",
+    "Auftrag abgeschlossen"
+  ],
+  "yard.receipt": [
+    "Transmission receipt",
+    "Auftragsbeleg"
+  ],
+  "yard.saved": [
+    "Report saved. Engineering is ready for the next operation.",
+    "Bericht gespeichert. Die Werft ist für den nächsten Auftrag bereit."
+  ],
+  "yard.added": [
+    "+{n} added",
+    "+{n} eingebucht"
+  ],
+  "yard.removed": [
+    "removed · {n} units",
+    "Ausgebucht · {n} Einheiten"
+  ],
+  "yard.reset": [
+    "Restore mission checkpoint",
+    "Missionsanfang wiederherstellen"
+  ],
+  "yard.restart": [
+    "Restart Chapter 2",
+    "Kapitel 2 neu starten"
+  ],
+  "yard.resetQuestion": [
+    "Restore this mission?",
+    "Diesen Auftrag zurücksetzen?"
+  ],
+  "yard.resetBody": [
+    "Restore stock, the tray and work orders to the beginning of this mission.",
+    "Bestand, Fertigungsablage und Aufträge werden auf den Stand zu Missionsbeginn zurückgesetzt."
+  ],
+  "yard.resetAction": [
+    "Restore mission",
+    "Auftrag zurücksetzen"
+  ],
+  "yard.restartQuestion": [
+    "Restart Chapter 2?",
+    "Kapitel 2 neu starten?"
+  ],
+  "yard.restartBody": [
+    "Return to the first warehouse inspection with fresh supplies. Your flight crew stays on the manifest.",
+    "Du beginnst die erste Lagerinspektion mit dem ursprünglichen Bestand. Deine Besatzung bleibt eingetragen."
+  ],
+  "yard.restartAction": [
+    "Restart engineering",
+    "Werft neu starten"
+  ],
+  "crew.newQuestion": [
+    "Start a new game?",
+    "Neues Spiel beginnen?"
+  ],
+  "crew.newBody": [
+    "This replaces your local flight record. Export your current save in Settings to keep a copy.",
+    "Dein lokaler Spielstand wird ersetzt. Exportiere ihn in den Einstellungen, wenn du eine Kopie behalten möchtest."
+  ],
+  "crew.newAction": [
+    "Start New Game",
+    "Neues Spiel beginnen"
+  ],
+  "save.exported": [
+    "Flight record exported.",
+    "Spielstand exportiert."
+  ],
+  "save.restored": [
+    "Flight record restored.",
+    "Spielstand wiederhergestellt."
+  ],
+  "save.resetQuestion": [
+    "Reset progress?",
+    "Fortschritt zurücksetzen?"
+  ],
+  "save.resetBody": [
+    "This clears your crew and completed assignments on this device.",
+    "Dadurch werden die Besatzung und die abgeschlossenen Aufträge auf diesem Gerät gelöscht."
+  ],
+  "save.resetDone": [
+    "Local progress reset.",
+    "Lokaler Fortschritt zurückgesetzt."
+  ],
+  "save.importQuestion": [
+    "Restore flight record?",
+    "Spielstand wiederherstellen?"
+  ],
+  "save.importBody": [
+    "Importing replaces the current local save.",
+    "Der Import ersetzt deinen lokalen Spielstand."
+  ],
+  "save.large": [
+    "Save files must be smaller than 8 MiB.",
+    "Spielstände müssen kleiner als 8 MiB sein."
+  ],
+  "save.json": [
+    "This file is not valid JSON.",
+    "Die Datei enthält keine gültigen JSON-Daten."
+  ],
+  "boot.connect": [
+    "Connecting to ARES",
+    "Verbindung zu ARES"
+  ],
+  "boot.start": [
+    "Starting the local Python interpreter and flight database…",
+    "Die lokale Python-Umgebung und die Flugdatenbank starten …"
+  ],
+  "boot.offline": [
+    "Flight computer offline",
+    "Bordcomputer offline"
+  ],
+  "boot.retry": [
+    "Retry connection",
+    "Erneut verbinden"
+  ],
+  "boot.unavailable": [
+    "Flight computer unavailable. Open New Game for details.",
+    "Bordcomputer nicht erreichbar. Öffne «Neues Spiel» für weitere Angaben."
+  ],
+  "dev.choose": [
+    "Choose a mission to open its starting checkpoint in your playtest save.",
+    "Wähle eine Mission. Du beginnst beim zugehörigen Kontrollpunkt deines Testspielstands."
+  ],
+  "dev.chapters": [
+    "Chapters",
+    "Kapitel"
+  ],
+  "dev.replay": [
+    "Replay chapter {n} introduction",
+    "Einführung zu Kapitel {n} wiederholen"
+  ],
+  "dev.restart": [
+    "Restart current mission",
+    "Aktuelle Mission neu starten"
+  ],
+  "dev.reset": [
+    "Reset playtest save",
+    "Testspielstand zurücksetzen"
+  ],
+  "dev.exit": [
+    "Exit Developer Mode",
+    "Entwicklermodus verlassen"
+  ],
+  "dev.resetQuestion": [
+    "Reset playtest save?",
+    "Testspielstand zurücksetzen?"
+  ],
+  "dev.resetBody": [
+    "Clear the crew, warehouse and mission progress in this playtest.",
+    "Besatzung, Lager und Missionsfortschritt dieses Testspiels löschen."
+  ],
+  "dev.chapter": [
+    "{n} · {chapter}",
+    "{n} · {chapter}"
+  ],
+  "chapter.placeStory": [
+    "{place}. {story}",
+    "{place}. {story}"
+  ]
+}

@@ -1,6 +1,6 @@
 # Mission Mars
 
-Mission Mars ist ein englischsprachiges SQL-Adventure für den Informatikunterricht und ein Projekt von zwei Schülern eines Schweizer Gymnasiums. Im Jahr 2187 sind grosse Teile der Erde durch Umweltverschmutzung unbewohnbar geworden. Als Mission Systems Officer wählst du mit NOVA die vierköpfige Besatzung für die erste dauerhafte Marskolonie von Project ARES aus. Kapitel 1 enthält eine interaktive Einführung und neun Aufgaben mit echten PostgreSQL-Abfragen. In Kapitel 2 baust du mit Alex Chen in zwölf weiteren Missionen das Raumschiff.
+Mission Mars ist ein SQL-Adventure auf Englisch und Deutsch für den Informatikunterricht und ein Projekt von zwei Schülern eines Schweizer Gymnasiums. Im Jahr 2187 sind grosse Teile der Erde durch Umweltverschmutzung unbewohnbar geworden. Als Mission Systems Officer wählst du mit NOVA die vierköpfige Besatzung für die erste dauerhafte Marskolonie von Project ARES aus. Kapitel 1 enthält eine interaktive Einführung und neun Aufgaben mit echten PostgreSQL-Abfragen. In Kapitel 2 baust du mit Alex Chen in zwölf weiteren Missionen das Raumschiff.
 
 ## Sofort spielen
 
@@ -9,6 +9,18 @@ Mission Mars ist ein englischsprachiges SQL-Adventure für den Informatikunterri
 3. Für spätere Sitzungen dasselbe Browserprofil und dieselbe Adresse verwenden. **Continue** setzt den lokalen Flug fort.
 
 Zum lokalen Spielen zuerst `npm ci` und `npm run build` im Projektordner ausführen. `python3 play.py` öffnet den fertigen Build unter `http://127.0.0.1:8084/`. Unter Windows lautet der Befehl `py -3 play.py`. Mit **Ctrl+C** endet der lokale Dateiserver. Die Browser-Laufzeit benötigt HTTPS oder localhost für Web Locks und den Zugriff auf den Spielstand.
+
+## Sprache und Abschlussmissionen
+
+Oben in der Konsole kannst du jederzeit zwischen **English** und **Deutsch** wechseln, auch während eines Rundgangs oder einer Übertragung. Beim ersten Besuch entscheidet die Browsersprache. Im SQL-Handbuch erklärt ein Wortschatz die englischen Datenbankwerte. Beide Sprachen verwenden dieselben Tabellen, Rezepte und Spielstände.
+
+In **Projekt ARES – Die endgültige Crew** prüfst du die Berufsabdeckung und die erste Wache in beliebiger Reihenfolge. Beide Berichte führen zur unterschriebenen Passagierliste. In **Unsere Zukunft – Die Endabnahme** prüfst du die Ausrüstung, bereinigst den Lagerbestand und fertigst eine Schleusendichtung. Erst die geprüften Systeme und das tatsächlich gefertigte Ersatzteil ermöglichen die Übergabe. Die Prüfliste zeigt, welche Aufgaben noch offen sind.
+
+| Ansicht | English | Deutsch |
+|---|---|---|
+| Hauptmenü | [Menü](docs/screenshots/menu-en.webp) | [Menü](docs/screenshots/menu-de.webp) |
+| Endgültige Crew | [Crew](docs/screenshots/crew-final-en.webp) | [Crew](docs/screenshots/crew-final-de.webp) |
+| Endabnahme | [Werft](docs/screenshots/inspection-en.webp) | [Werft](docs/screenshots/inspection-de.webp) · [Mobil](docs/screenshots/inspection-mobile-de.webp) |
 
 ## Building the Future spielen
 
@@ -25,7 +37,7 @@ Ein erfolgreicher Pull-Request-Build bietet das Archiv **mission-mars-playable-p
 | SQL ausführen | **Run Query** oder **Ctrl+Enter** bzw. **⌘+Enter** |
 | Leeren oder neu beginnen | **Clear** leert den Editor. **Reset Query** setzt zusätzlich Hinweise und Rückmeldung der Aufgabe zurück. |
 | Filmszenen | **Next** und **Back** blättern durch die Einleitung. **Settings** bietet Wiederholungen der Einleitung, der Tour und bereits gesehener Übertragungen. Die Musiklautstärke ist separat regelbar. |
-| Hinweise | NOVA gibt drei freiwillige Hinweise zum aktuellen Auftragsschritt. In Kapitel 1 lässt sich danach eine Musterlösung öffnen. |
+| Hinweise | NOVA gibt drei freiwillige Hinweise zum aktuellen Auftragsschritt. In den Lernmissionen von Kapitel 1 lässt sich danach eine Musterlösung öffnen. Abschlussmissionen bieten nur Hinweise. |
 | Tabelle untersuchen | **Tables Overview** öffnet in beiden Kapiteln die freigeschalteten Tabellen. Eine Tabelle aufklappen für die Datensätze, **Column information** für Feldtypen und Schlüssel. |
 | Themen nachschlagen | **SQL Guide** durchsucht Erklärungen, Beispiele und typische Fehler |
 | Aufgabe wiederholen | **Chapter Selection** bzw. **Mission directory**, danach eine abgeschlossene Aufgabe auswählen |

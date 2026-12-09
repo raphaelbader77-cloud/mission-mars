@@ -1,0 +1,134 @@
+{
+  "game.start": [
+    "Start a game first.",
+    "Starte zuerst ein Spiel."
+  ],
+  "game.intro": [
+    "Complete the briefing first.",
+    "Schliesse zuerst die Einführung ab."
+  ],
+  "game.frame": [
+    "Invalid archive frame.",
+    "Diese Archivszene ist ungültig."
+  ],
+  "game.transmission": [
+    "No transmission is pending.",
+    "Es liegt keine Übertragung vor."
+  ],
+  "game.volume": [
+    "Invalid music volume.",
+    "Ungültige Musiklautstärke."
+  ],
+  "game.lock": [
+    "Complete the preceding assignment to open this mission.",
+    "Schliesse den vorherigen Auftrag ab, um diese Mission zu öffnen."
+  ],
+  "game.nextFilm": [
+    "Open the pending transmission before the next operation.",
+    "Öffne vor dem nächsten Einsatz die ausstehende Übertragung."
+  ],
+  "game.noChallenge": [
+    "No active crew challenge.",
+    "Es ist keine Abschlussmission der Crew geöffnet."
+  ],
+  "game.sign": [
+    "Complete the two crew reports before signing the manifest.",
+    "Reiche beide Crewberichte ein, bevor du die Passagierliste bestätigst."
+  ],
+  "game.specialist": [
+    "Roster data is missing a flight specialist.",
+    "In der Personalliste fehlt eine benötigte Fachkraft."
+  ],
+  "game.pilot": [
+    "Choose a qualified pilot after the final assignment.",
+    "Wähle nach dem letzten Auftrag einen qualifizierten Piloten."
+  ],
+  "game.settings": [
+    "Unknown setting.",
+    "Unbekannte Einstellung."
+  ],
+  "game.command": [
+    "Unknown flight command.",
+    "Unbekannter Flugbefehl."
+  ],
+  "save.reports": [
+    "Invalid crew reports.",
+    "Die gespeicherten Crewberichte sind ungültig."
+  ],
+  "save.cinematic": [
+    "Invalid cinematic settings.",
+    "Die gespeicherten Filmeinstellungen sind ungültig."
+  ],
+  "save.pending": [
+    "Invalid pending transmission.",
+    "Die gespeicherte Übertragung ist ungültig."
+  ],
+  "save.oldMission": [
+    "Invalid legacy mission sequence.",
+    "Die Missionsfolge im älteren Spielstand ist ungültig."
+  ],
+  "save.briefing": [
+    "The briefing flag is inconsistent.",
+    "Der gespeicherte Stand der Einführung ist widersprüchlich."
+  ],
+  "yard.start": [
+    "Start engineering first.",
+    "Starte zuerst einen Werftauftrag."
+  ],
+  "yard.restored": [
+    "Mission checkpoint restored.",
+    "Missionsanfang wiederhergestellt."
+  ],
+  "yard.noOrder": [
+    "No active engineering assignment.",
+    "Es ist kein Werftauftrag geöffnet."
+  ],
+  "yard.noFilm": [
+    "No pending transmission.",
+    "Es liegt keine Übertragung vor."
+  ],
+  "yard.firstFrame": [
+    "At the first frame.",
+    "Du bist bereits am Anfang der Szene."
+  ],
+  "yard.noTour": [
+    "Tutorial unavailable.",
+    "Dieser Rundgang ist noch nicht verfügbar."
+  ],
+  "yard.noSection": [
+    "Unknown inventory section.",
+    "Unbekannter Inventarbereich."
+  ],
+  "yard.notDone": [
+    "Complete the current assignment first.",
+    "Schliesse zuerst den aktuellen Auftrag ab."
+  ],
+  "yard.film": [
+    "Continue the transmission to open the next work order.",
+    "Setze die Übertragung fort, um den nächsten Auftrag zu öffnen."
+  ],
+  "yard.separate": [
+    "The work order is complete. Send the next operation separately.",
+    "Der Auftrag ist abgeschlossen. Schick den nächsten Arbeitsschritt separat."
+  ],
+  "yard.command": [
+    "Unknown engineering command.",
+    "Unbekannter Werftbefehl."
+  ],
+  "yard.handover": [
+    "Finish the crew handover before entering engineering.",
+    "Schliesse die Übergabe der Crew ab, bevor du die Werft betrittst."
+  ],
+  "yard.devMission": [
+    "Choose a playable chapter and mission.",
+    "Wähle ein spielbares Kapitel und eine Mission."
+  ],
+  "yard.languageError": [
+    "Database request failed. Check your values and the table columns.",
+    "Die Datenbank konnte die Anweisung nicht ausführen. Prüfe die Werte und Spaltennamen."
+  ],
+  "table.types": [
+    "References {field}",
+    "Verweis auf {field}"
+  ]
+}
