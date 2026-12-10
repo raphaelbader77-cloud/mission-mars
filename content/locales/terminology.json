@@ -114,5 +114,117 @@
   "doctor": [
     "Doctor",
     "Medizin (Doctor)"
+  ],
+  "equipment.solar.cell": [
+    "Solar Cell",
+    "Solarzelle (Solar Cell)"
+  ],
+  "equipment.solar.panel": [
+    "Solar Panel",
+    "Solarmodul (Solar Panel)"
+  ],
+  "equipment.solar.cable": [
+    "Solar Cable",
+    "Solarkabel (Solar Cable)"
+  ],
+  "equipment.oxygen.tank": [
+    "Oxygen Tank",
+    "Sauerstofftank (Oxygen Tank)"
+  ],
+  "equipment.fuel.tank": [
+    "Fuel Tank",
+    "Treibstofftank (Fuel Tank)"
+  ],
+  "equipment.damaged.battery": [
+    "Damaged Battery",
+    "Beschädigte Batterie (Damaged Battery)"
+  ],
+  "equipment.damaged.sensor": [
+    "Damaged Sensor",
+    "Beschädigter Sensor (Damaged Sensor)"
+  ],
+  "equipment.navigation.sensor": [
+    "Navigation Sensor",
+    "Navigationssensor (Navigation Sensor)"
+  ],
+  "equipment.thermal.shield": [
+    "Thermal Shield",
+    "Hitzeschild (Thermal Shield)"
+  ],
+  "equipment.solar.charger": [
+    "Solar Charger",
+    "Solarladegerät (Solar Charger)"
+  ],
+  "equipment.portable.solar.lamp": [
+    "Portable Solar Lamp",
+    "Tragbare Solarlampe (Portable Solar Lamp)"
+  ],
+  "equipment.sensor.mount": [
+    "Sensor Mount",
+    "Sensorhalterung (Sensor Mount)"
+  ],
+  "equipment.pressure.sensor.kit": [
+    "Pressure Sensor Kit",
+    "Drucksensor-Set (Pressure Sensor Kit)"
+  ],
+  "equipment.sensor.cable": [
+    "Sensor Cable",
+    "Sensorkabel (Sensor Cable)"
+  ],
+  "equipment.oxygen.valve": [
+    "Oxygen Valve",
+    "Sauerstoffventil (Oxygen Valve)"
+  ],
+  "equipment.repair.tools": [
+    "Repair Tools",
+    "Werkzeugkasten (Repair Tools)"
+  ],
+  "equipment.steel.bracket": [
+    "Steel Bracket",
+    "Stahlwinkel (Steel Bracket)"
+  ],
+  "equipment.worn.fuse": [
+    "Worn Fuse",
+    "Abgenutzte Sicherung (Worn Fuse)"
+  ],
+  "equipment.broken.relay": [
+    "Broken Relay",
+    "Defektes Relais (Broken Relay)"
+  ],
+  "equipment.window.seal": [
+    "Window Seal",
+    "Fensterdichtung (Window Seal)"
+  ],
+  "equipment.pipe.seal": [
+    "Pipe Seal",
+    "Rohrdichtung (Pipe Seal)"
+  ],
+  "equipment.power.switch": [
+    "Power Switch",
+    "Stromschalter (Power Switch)"
+  ],
+  "biologist": [
+    "Biologist",
+    "Biologe (Biologist)"
+  ],
+  "architect": [
+    "Architect",
+    "Architekt (Architect)"
+  ],
+  "teacher": [
+    "Teacher",
+    "Lehrperson (Teacher)"
+  ],
+  "cook": [
+    "Cook",
+    "Koch (Cook)"
+  ],
+  "journalist": [
+    "Journalist",
+    "Journalist"
+  ],
+  "rejected": [
+    "rejected",
+    "keine medizinische Freigabe (rejected)"
   ]
 }

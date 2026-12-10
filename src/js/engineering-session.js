@@ -1,7 +1,7 @@
 import data from "../../content/engineering.json" with { type: "json" };
 import { inspectSQL } from "./engineering-sql.js";
 import {
-  seedTables,
+  seedTables, expandWarehouse,
   localTables,
   snapshot,
   unlockRecipes,
@@ -20,14 +20,23 @@ const initial = () => ({
   inspected: [],
   done: false,
 });
+export function engineeringLesson(s) {
+  if (s.mission === 12 && !s.airlock) return s.inspection ? data.archivedInspection : data.legacyInspection;
+  return data.missions[s.mission - 1];
+}
 export const tourIds = {
   1: "inventory",
   6: "changes",
   9: "manufacturing",
   10: "assembly",
 };
-export const filmFor = { 6: "delivery", 11: "power" };
-const writable = (mission, step, name, type, inspection) => {
+export const filmFor = { 6: "delivery", 11: "power", 12: "alarm" };
+const writable = (mission, step, name, type, inspection, airlock) => {
+  if (mission === 12 && airlock) {
+    if (step === 1) return name === "inventory" && type === "insert";
+    if (step === 2) return name === "crafting" && ["insert","update","delete"].includes(type);
+    return step === 3 && name === "spacecraft" && type === "update";
+  }
   if (mission === 12 && inspection) {
     if (step === 6) return name === "crafting" && ["insert","update","delete"].includes(type);
     return [[3,"inventory","insert"],[4,"inventory","update"],[5,"warehouse","delete"],[7,"spacecraft","update"]]
@@ -128,7 +137,7 @@ export class EngineeringSession {
       if (
         !Array.isArray(entry) ||
         entry.length !== 2 ||
-        !["start", "scene", "tour", "run", "next", "consult"].includes(entry[0])
+        !["start", "upgrade", "scene", "tour", "run", "next", "consult"].includes(entry[0])
       )
         throw new Error("Unsupported engineering record.");
       const length = this.events.length;
@@ -137,11 +146,21 @@ export class EngineeringSession {
         throw new Error("Inconsistent engineering record.");
     }
   }
+  async upgrade(tx) {
+    const s=this.state;
+    if (!s || s.modern || s.mission === 12) return;
+    await expandWarehouse(tx, s.mission > 8 || (s.mission === 8 && s.passed));
+    s.modern = true;
+    this.rows = await snapshot(tx);
+    this.events.push(["upgrade",null]);
+  }
   async command(tx, action, value = null, replay = false) {
     if (action === "reset-mission") {
       if (!this.state) throw new Error("Start engineering first.");
       const keep = this.events.slice(0, this.checkpoint);
+      const modern = this.state.modern;
       await this.restore(tx, keep);
+      if (modern) await this.upgrade(tx);
       return { message: "Mission checkpoint restored." };
     }
     if (action === "restart") {
@@ -152,12 +171,15 @@ export class EngineeringSession {
     }
     if (action === "start") {
       if (this.state) return {};
-      await seedTables(tx);
-      this.state = initial();
+      if (!replay) value = "assembly-v2";
+      const modern = value === "assembly-v2";
+      await seedTables(tx, modern);
+      this.state = {...initial(), modern};
       this.rows = await snapshot(tx);
     } else {
       const s = this.state;
       if (!s || s.done) throw new Error("No active engineering assignment.");
+      if (action === "upgrade") { await this.upgrade(tx); return {}; }
       if (action === "scene") {
         if (!s.scene || !["back", "next", "skip"].includes(value))
           throw new Error("No pending transmission.");
@@ -204,7 +226,12 @@ export class EngineeringSession {
         if (s.mission === 12) s.scene = "ending";
         else {
           if (s.mission === 11) {
-            if (!replay) value = "inspection";
+            if (!replay) value = s.modern ? "airlock" : "inspection";
+            s.airlock = value === "airlock";
+            if (s.airlock) {
+              for (const schema of ["engineering","engineering_probe"])
+                await tx.exec("UPDATE "+schema+".warehouse SET quality=15 WHERE item='Hatch Seal'");
+            }
             s.inspection = value === "inspection";
             if (s.inspection) await tx.exec(`UPDATE engineering.warehouse SET quality=24 WHERE item='Solar Cable';
               UPDATE engineering_probe.spacecraft SET verified=true WHERE system IN ('Power Module','Life Support');
@@ -213,8 +240,8 @@ export class EngineeringSession {
           s.mission++;
           s.step = 0;
           s.passed = false;
-          s.scene = filmFor[s.mission] ?? null;
-          if (s.mission !== 12 || s.inspection) await unlockRecipes(tx, s.mission);
+          s.scene = s.mission === 12 && !s.airlock ? null : filmFor[s.mission] ?? null;
+          if (s.mission !== 12 || s.inspection || s.airlock) await unlockRecipes(tx, s.mission);
           this.rows = await snapshot(tx);
         }
       } else if (action === "run") {
@@ -249,7 +276,7 @@ export class EngineeringSession {
       before = this.rows;
     let report = {},
       after = before;
-    const lesson = s.mission === 12 && !s.inspection ? data.legacyInspection : data.missions[s.mission - 1];
+    const lesson = engineeringLesson(s);
     if (stmt.type === "select") {
       const reference = lesson.queries[s.step];
       report = await readReport(tx, stmt, reference);
@@ -259,7 +286,7 @@ export class EngineeringSession {
       )
         report.match = false;
     } else {
-      if (!writable(s.mission, s.step, stmt.name, stmt.type, s.inspection))
+      if (!writable(s.mission, s.step, stmt.name, stmt.type, s.inspection,s.airlock))
         throw new Error(
           "This table is protected for the current work order. No changes were saved.",
         );

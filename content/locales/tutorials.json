@@ -24,8 +24,8 @@
     "Schreibe hier deine eigene Abfrage. Mit der Sprache SQL stellst du der Flugdatenbank Fragen."
   ],
   "flight.tables": [
-    "A database holds related information in tables. In astronauts, each row is one person. Each column holds one attribute. Expand the table in Tables Overview to see its records and columns.",
-    "Eine Datenbank ordnet zusammengehörige Informationen in Tabellen. In astronauts steht jede Zeile für eine Person. Jede Spalte enthält eine Angabe über sie. Klappe die Tabelle in der Tabellenübersicht auf, um ihre Einträge und Spalten zu sehen."
+    "A database holds related information in tables. In applicants, each row is one person. Each column holds one attribute. Expand the table in Tables Overview to see its records and columns.",
+    "Eine Datenbank ordnet zusammengehörige Informationen in Tabellen. In applicants steht jede Zeile für eine Person. Jede Spalte enthält eine Angabe über sie. Klappe die Tabelle in der Tabellenübersicht auf, um ihre Einträge und Spalten zu sehen."
   ],
   "flight.run": [
     "Transmit your query to PostgreSQL here, or press Ctrl+Enter (⌘+Enter on Mac).",
@@ -45,11 +45,11 @@
   ],
   "yard.stock": [
     "Open Inventory for the material, category and available units on each stock card. Close it to return to your query.",
-    "Im Inventar zeigt jede Lagerkarte das Material, die Kategorie und die verfügbare Menge. Schliesse das Inventar, um zu deiner Abfrage zurückzukehren."
+    "Im Inventar zeigt jede Materialangabe das Material, die Kategorie und die verfügbare Menge. Schliesse das Inventar, um zu deiner Abfrage zurückzukehren."
   ],
   "yard.console": [
     "Engineering console",
-    "Werftkonsole"
+    "Baukonsole"
   ],
   "yard.consoleText": [
     "Write a SELECT to send Alex the requested rows. The table browser lists the columns and records.",
@@ -97,6 +97,6 @@
   ],
   "yard.installText": [
     "Use UPDATE on spacecraft to install a system. Engineering checks for a physical unit and removes it from stock.",
-    "Baue ein System mit UPDATE in spacecraft ein. Die Werft prüft, ob ein fertiges Exemplar im Lager liegt, und bucht es beim Einbau aus."
+    "Baue ein System mit UPDATE in spacecraft ein. Die Montagehalle prüft, ob ein fertiges Exemplar im Lager liegt, und bucht es beim Einbau aus."
   ]
 }

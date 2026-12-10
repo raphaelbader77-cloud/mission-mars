@@ -38,7 +38,7 @@ for (const [path, entries] of Object.entries(dictionaries)) {
   for (const [id,[en,de]] of Object.entries(entries)) register(feature+"."+id,en,de);
 }
 const sources = {crew,guide,cinematics:film,chapters,engineering:yard.missions,
-  "engineering-scenes":yard.scenes,legacy:yard.legacyInspection};
+  "engineering-scenes":yard.scenes,legacy:yard.legacyInspection,archived:yard.archivedInspection};
 function indexContent(key, en, de) {
   if (de == null) return;
   if (typeof de === "string") { register(key,en,de); return; }

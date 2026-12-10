@@ -1,6 +1,6 @@
 """Python domain objects. These classes also run in the team's desktop Python."""
 from collections import Counter
-from dataclasses import dataclass, fields
+from dataclasses import dataclass, fields, field
 import json
 
 
@@ -83,16 +83,17 @@ class GameState:
     pending_film: int = 0
     volume: int = 40
 
+    crew_ids: list = field(default_factory=list)
     final_reports: int = 0
 
     def pack(self):
-        return {"format": "mission-mars", "version": 3, "roster": "ares-13-v1",
+        return {"format": "mission-mars", "version": 3, "roster": "ares-25-v2",
                 "state": {f.name: getattr(self, f.name) for f in fields(self)
                           if f.name != "final_reports" or self.final_reports}}
 
     @classmethod
     def restore(cls, payload, total):
-        if not isinstance(payload, dict) or payload.get("format") != "mission-mars" or type(payload.get("version")) is not int or payload["version"] not in (1, 2, 3) or payload.get("roster") != "ares-13-v1":
+        if not isinstance(payload, dict) or payload.get("format") != "mission-mars" or type(payload.get("version")) is not int or payload["version"] not in (1, 2, 3) or payload.get("roster") not in ("ares-13-v1", "ares-25-v2"):
             raise ValueError("This file is not a supported Mission Mars save.")
         raw = payload.get("state")
         legacy = payload["version"] == 1
@@ -104,7 +105,9 @@ class GameState:
             if raw.get("intro_seen") is False and "tour_seen" in raw:
                 raw["tour_seen"] = False
         if isinstance(raw, dict):
-            raw = dict({"final_reports": 0}, **raw)
+            raw = {"final_reports": 0, "crew_ids": [], **raw}
+            if payload["roster"] == "ares-13-v1":
+                raw["final_reports"] = 0
         defaults = cls()
         if not isinstance(raw, dict) or set(raw) != {f.name for f in fields(cls)}:
             raise ValueError("The save is incomplete.")
@@ -131,5 +134,12 @@ class GameState:
             raise ValueError("The briefing flag is inconsistent.")
         if state.pilot not in (["brown", "wilson"] if state.completed == total else [""]):
             raise ValueError("The flight crew is inconsistent with the mission log.")
+        canonical = [1, 2, 4, 6, 11]
+        if payload["roster"] == "ares-13-v1" and state.completed == total:
+            state.crew_ids, state.pilot = canonical, "brown"
+        if any(type(i) is not int for i in state.crew_ids) or state.crew_ids != (canonical if state.completed == total else []):
+            raise ValueError("Invalid crew selection.")
+        if state.completed == total and state.pilot != "brown":
+            raise ValueError("Invalid crew selection.")
         return state
 

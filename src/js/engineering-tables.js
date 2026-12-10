@@ -5,7 +5,7 @@ const definitions = {
   inventory:
     "id integer PRIMARY KEY, material text UNIQUE NOT NULL, quantity integer NOT NULL CHECK(quantity BETWEEN 0 AND 999), category text NOT NULL",
   warehouse:
-    "id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, item text UNIQUE NOT NULL, quantity integer NOT NULL, quality integer NOT NULL, code text NOT NULL",
+    "id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, item text UNIQUE NOT NULL, quantity integer NOT NULL, quality integer NOT NULL CHECK(quality BETWEEN 0 AND 100), code text NOT NULL",
   crafting:
     "material text NOT NULL REFERENCES inventory(material), quantity integer NOT NULL CHECK(quantity BETWEEN 1 AND 999)",
   recipes:
@@ -20,7 +20,7 @@ const ordering = {
   recipes: "product, material",
   spacecraft: "system",
 };
-export async function seedTables(tx) {
+export async function seedTables(tx, modern = true) {
   for (const schema of ["engineering", "engineering_probe"]) {
     await tx.exec("CREATE SCHEMA IF NOT EXISTS " + schema);
     await tx.exec("SET LOCAL search_path TO " + schema + ", pg_catalog");
@@ -41,7 +41,7 @@ export async function seedTables(tx) {
         "INSERT INTO inventory(material,quantity,category) VALUES($1,$2,$3)",
         row,
       );
-    for (const row of data.warehouse)
+    for (const row of (modern ? data.warehouse : data.warehouse.slice(0,10)))
       await tx.query(
         "INSERT INTO warehouse(item,quantity,quality,code) VALUES($1,$2,$3,$4)",
         row,
@@ -52,9 +52,18 @@ export async function seedTables(tx) {
       await tx.exec(`INSERT INTO inventory(material,quantity,category) VALUES('Cobalt',9,'Metal'),('Quartz',10,'Other');
         INSERT INTO warehouse(item,quantity,quality,code) VALUES ('Solar Sensor Array',2,95,'NSY'),('Old Solar Cell',1,84,'NS'),('Sensor Array',3,70,'NS33'),('Field Optics',3,69,'NSS'),('Spare Relay',4,85,'XX1');
         UPDATE spacecraft SET installed=true WHERE system='Power Module'`);
+      if (modern) await tx.exec("INSERT INTO warehouse(item,quantity,quality,code) VALUES ('Seal Ring',1,81,'SR2'),('Spare Seal Strip',2,93,'SS1')");
     }
   }
   await localTables(tx);
+}
+// Version-one event logs must first replay against their original ten items.
+export async function expandWarehouse(tx, disposed) {
+  for (const schema of ["engineering","engineering_probe"])
+    for (const row of data.warehouse.slice(10)) {
+      if (disposed && row[2] < 30) continue;
+      await tx.query("INSERT INTO "+schema+".warehouse(item,quantity,quality,code) VALUES($1,$2,$3,$4) ON CONFLICT(item) DO NOTHING",row);
+    }
 }
 export const localTables = (tx) =>
   tx.exec(

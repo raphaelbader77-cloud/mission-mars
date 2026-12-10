@@ -20,10 +20,16 @@ const atlas = [
   "Navigation System",
 ];
 export function sprite(material) {
-  const index = atlas.indexOf(material === "Hatch Seal" ? "Seal Kit" : material);
+  const index = atlas.indexOf(material);
   return index < 0
-    ? ""
+    ? `<img class="stock-icon equipment-icon" src="${new URL("art/equipment/"+encodeURIComponent(material.toLowerCase().replaceAll(" ","-"))+".png",document.baseURI).href}" alt="">`
     : `<i aria-hidden="true" class="stock-icon" style="--item:${index}"></i>`;
+}
+export function itemGrid(rows) {
+  return '<div class="item-grid">'+rows.map(row => {
+    const item=row.material ?? row.item;
+    return `<div class="item-cell">${sprite(item)}<span><strong>${esc(item)}</strong> <b>× ${row.quantity}</b>${row.quality != null ? '<small><span>Quality</span> · '+row.quality+'/100</small>' : ''}</span></div>`;
+  }).join("")+'</div>';
 }
 export function recipeIndex(rows) {
   const products = new Map();
@@ -46,7 +52,7 @@ function recipeCards(rows) {
     Array.from(
       products,
       ([product, parts]) =>
-        `<article><h3>${sprite(product)} ${esc(product)}</h3>${Array.from(
+        `<article><h3>${sprite(product)} ${esc(product)}</h3><p class="availability">${Array.from(parts).every(([item,n])=>(stock.get(item)??0)>=n) ? "Enough materials" : "Materials missing"}</p>${Array.from(
           parts,
           ([item, needed]) => {
             const have = stock.get(item) ?? 0;

@@ -4,7 +4,7 @@
   "objectives": [
     "Schick die vollständigen Systemkarten aller noch ausstehenden Einbauten.",
     "Schick alle Gerätekarten mit einer Qualität unter der Startgrenze von 70.",
-    "Schick die vollständigen Lagerkarten der Materialien mit weniger als zehn Einheiten.",
+    "Schick die vollständigen Lagerdaten der Materialien mit weniger als zehn Einheiten.",
     "Die letzte Kiste enthält vier Einheiten 'Seal Kit'. Buche sie unter 'Supply'.",
     "Bestätige bei allen eingebauten Systemen die Prüfung für den Start."
   ],

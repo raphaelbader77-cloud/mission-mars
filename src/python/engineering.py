@@ -22,22 +22,36 @@ class RecipeBook:
         for row in rows:
             self.recipes.setdefault(row["product"], {})[row["material"]] = row["quantity"]
 
-    def match(self, tray, stock):
+    def match(self, tray, stock, batches=True):
         staged = Counter()
         for row in tray:
-            staged[row["material"]] += row["quantity"]
-        for product, ingredients in self.recipes.items():
-            if staged == ingredients:
-                missing = [f"{n-stock.get(m, 0)} more {m}" for m, n in ingredients.items() if stock.get(m, 0) < n]
-                if missing:
-                    return None, "Insufficient stock. You need " + ", ".join(missing) + ". Edit or clear the tray."
-                return product, f"{product} manufactured and transferred to inventory."
+            amount = row["quantity"]
+            if type(amount) is not int or amount <= 0:
+                raise ValueError("Use a positive whole number for every ingredient.")
+            staged[row["material"]] += amount
         if not staged:
-            return None, "Tray cleared. No inventory consumed."
-        possible = [p for p, recipe in self.recipes.items() if all(n <= recipe.get(m, 0) for m, n in staged.items())]
+            return None, 0, "Tray cleared. No inventory consumed."
+        matches, possible = [], []
+        for product, recipe in self.recipes.items():
+            if not staged.keys() <= recipe.keys():
+                continue
+            possible.append(product)
+            if staged.keys() != recipe.keys():
+                continue
+            amount = min(staged[k] // n for k, n in recipe.items())
+            if amount and (batches or amount == 1) and all(staged[k] == n * amount for k,n in recipe.items()):
+                matches.append((product, amount))
+        if len(matches) > 1:
+            return None, 0, "These ingredients match more than one recipe. Check the Recipe Book."
+        if matches:
+            product, amount = matches[0]
+            missing = [f"{n-stock.get(k,0)} more {k}" for k,n in staged.items() if stock.get(k,0) < n]
+            if missing:
+                return None, 0, "Insufficient stock. You need " + ", ".join(missing) + ". Edit or clear the tray."
+            return product, amount, f"{product} × {amount} manufactured."
         if possible:
-            return None, "Tray staged for " + " or ".join(possible) + ". Add the remaining ingredients."
-        return None, "No matching recipe. Stock is untouched. Correct the tray with UPDATE or DELETE."
+            return None, 0, "Check the ingredient quantities for " + " / ".join(possible) + ". Stock is unchanged."
+        return None, 0, "No matching recipe. Stock is untouched. Correct the tray with UPDATE or DELETE."
 
 
 class SpacecraftAssembly:
@@ -72,7 +86,10 @@ class EngineeringChapter:
         op, name = stmt["type"], stmt["name"]
         lesson = self.data["missions"][m-1]
         inspection = m == 12 and s.get("inspection")
-        if m == 12 and not inspection:
+        airlock = m == 12 and s.get("airlock")
+        if inspection:
+            lesson = self.data["archivedInspection"]
+        elif m == 12 and not airlock:
             lesson = self.data["legacyInspection"]
         result = dict(message="", stock=[], clear=False, advance=False, changed=False)
         def advance():
@@ -101,18 +118,23 @@ class EngineeringChapter:
                     result["message"] = "Inspection confirmed. Report sent to Alex."
                 else:
                     result["message"] += " Check the requested table, columns and filter, including its boundaries."
-        elif name == "crafting" and (m in (9, 10, 11) or (inspection and step == 6)):
+        elif name == "crafting" and (m in (9, 10, 11) or ((inspection and step == 6) or (airlock and step == 2))):
             book = RecipeBook(after["recipes"])
-            product, result["message"] = book.match(after["crafting"], Inventory.stock(after["inventory"]))
+            product, count, result["message"] = book.match(after["crafting"], Inventory.stock(after["inventory"]), s.get("modern", False))
             result["changed"] = True
             if product:
-                if inspection and product != "Hatch Seal":
+                if (inspection or airlock) and product != "Hatch Seal":
                     raise ValueError("The launch crew needs a hatch seal. Stock is untouched.")
                 category = "System" if product in self.data["systems"] else "Component"
-                result["stock"] = [[k,-n,None] for k,n in book.recipes[product].items()] + [[product,1,category]]
-                result.update(clear=True, product=product)
-                s["made"][product] = s["made"].get(product, 0) + 1
-                if (m == 9 and product == "Battery") or inspection:
+                result["stock"] = [[k,-n*count,None] for k,n in book.recipes[product].items()] + [[product,count,category]]
+                result.update(clear=True, product=product, amount=count)
+                s["made"][product] = s["made"].get(product, 0) + count
+                if (m == 9 and product == "Battery") or inspection or airlock:
+                    if airlock:
+                        if count != 1 or s.get("repaired"):
+                            raise ValueError("Only one replacement seal is needed.")
+                        result["stock"].append([product,-1,None])
+                        s["repaired"] = s["pressurePassed"] = True
                     advance()
         elif name == "spacecraft" and op == "update" and m in (10, 11):
             installed = SpacecraftAssembly.install(before[name], after[name], Inventory.stock(before["inventory"]), s["made"], m)
@@ -122,7 +144,12 @@ class EngineeringChapter:
                 advance()
         else:
             valid = False
-            if (m == 6 or (m == 12 and step == 3)) and name == "inventory" and op == "insert":
+            if airlock and step == 1 and name == "inventory" and op == "insert":
+                valid = Inventory.delivery(before[name], after[name], "Seal Kit", 2, "Supply")
+            elif airlock and step == 3 and name == "spacecraft" and op == "update":
+                valid = (s.get("repaired") and s.get("pressurePassed") and s["made"].get("Hatch Seal") == 1
+                         and SpacecraftAssembly.released(after[name], s["made"], self.data["systems"]))
+            elif (m == 6 or (m == 12 and step == 3)) and name == "inventory" and op == "insert":
                 item = ("Nickel",15,"Metal") if m == 6 else ("Seal Kit",4,"Supply")
                 valid = Inventory.delivery(before[name], after[name], *item)
             elif inspection and step == 4 and name == "inventory" and op == "update":
@@ -139,7 +166,7 @@ class EngineeringChapter:
             result["message"] = "Work order recorded. Review the changes below."
             advance()
         if m == 11 and all(r["installed"] for r in after["spacecraft"]):
-            if set(s["inspected"]) == {"inventory", "recipes"}:
+            if s.get("modern") or set(s["inspected"]) == {"inventory", "recipes"}:
                 advance()
             else:
                 result["message"] += " Check Stock on hand and Crafting Recipes in Inventory to confirm the manifest."

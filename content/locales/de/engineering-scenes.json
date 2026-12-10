@@ -3,22 +3,22 @@
     [
       null,
       "Verlassene Fabriken unter einem verschmutzten Himmel.",
-      "Die Fabriken, die unsere Welt in Gang hielten, stehen still. Rohstoffe sind knapp. Die Lieferketten sind zusammengebrochen."
+      "Viele Fabriken stehen still. Neue Teile sind schwer zu bekommen."
     ],
     [
       null,
       "Das unfertige ARES-Raumschiff über einem Geflecht aus Gerüsten.",
-      "Tief in der ARES-Werft steht die letzte Hoffnung der Menschheit. Ein unfertiges Raumschiff."
+      "In der Montagehalle von Projekt ARES steht unser Raumschiff. Doch es ist noch nicht bereit für die Reise zum Mars."
     ],
     [
       null,
       "Eine Fachkraft birgt Elektronik aus einer defekten Maschine.",
-      "Keine Fabrik wird uns Nachschub liefern. Wir müssen mit dem bauen, was übrig ist. Jedes Bauteil zählt."
+      "Wir holen brauchbare Teile aus alten Maschinen. Jedes Bauteil zählt."
     ],
     [
       null,
       "Alex Chen blickt aus dem Kontrollraum auf das Schiff.",
-      "Die Werft ist bereit. Die Besatzung wartet. Jetzt liegt es an dir, ihr ein Schiff zu geben, das den Mars erreichen kann."
+      "Willkommen in der Montagehalle! Ich bin Alex Chen, einer der Ingenieure unserer Crew. Der Rumpf unseres Raumschiffs steht bereits, aber drei wichtige Systeme fehlen noch: die Stromversorgung, die Lebenserhaltung und die Navigation. Da viele Fabriken ihren Betrieb eingestellt haben, müssen wir diese Systeme aus den Materialien und Bauteilen herstellen, die uns noch zur Verfügung stehen. Gemeinsam machen wir unser Raumschiff startbereit."
     ]
   ],
   "delivery": [
@@ -29,8 +29,8 @@
     ],
     [
       null,
-      "Ein beladener Transporter erreicht die Werft.",
-      "Vielleicht ist das die letzte Lieferung, die uns von der Erde erreicht."
+      "Ein beladener Transporter erreicht die Montagehalle.",
+      "Obwohl viele Fabriken geschlossen wurden, konnten wir noch einige Materialien organisieren. Vielleicht ist das die letzte Lieferung, die uns vor dem Start erreicht."
     ]
   ],
   "power": [
@@ -45,6 +45,13 @@
       null,
       "Bei Sonnenaufgang rollt das fertige Raumschiff auf die Startrampe.",
       "Generationenlang haben wir der Erde alles genommen.\n\nJetzt haben wir aus dem wenigen, das noch übrig ist, etwas Aussergewöhnliches gebaut.\n\nEin Raumschiff. Eine Chance. Eine Zukunft.\n\nAls Nächstes lassen wir alles zurück."
+    ]
+  ],
+  "alarm": [
+    [
+      null,
+      "Rotes Warnlicht in der Montagehalle.",
+      "Ein Alarm ertönt. Der Luftdruck sinkt. Alex ruft dich zur Luftschleuse."
     ]
   ]
 }

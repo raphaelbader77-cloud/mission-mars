@@ -1,7 +1,7 @@
 {
   "engineering.grammar": [
     "Use the tables, values and operations in the engineering guide.",
-    "Verwende Tabellen, Werte und Anweisungen aus dem Werfthandbuch."
+    "Verwende Tabellen, Werte und Anweisungen aus dem Handbuch."
   ],
   "engineering.field": [
     "Unknown field. Inspect the table columns before transmitting.",
@@ -21,10 +21,10 @@
   ],
   "engineering.table": [
     "Choose a table in the engineering database.",
-    "Wähle eine Tabelle aus der Werftdatenbank."
+    "Wähle eine Tabelle aus der Datenbank."
   ],
   "engineering.lockTray": [
-    "Manufacturing opens with First Spark.",
+    "The Crafting Station opens in mission 9.",
     "Die Fertigung öffnet im Auftrag «Der erste Funke»."
   ],
   "engineering.lockShip": [
@@ -184,12 +184,12 @@
     "Die Personalliste erlaubt jeweils eine lesende SELECT-Abfrage."
   ],
   "crew.select": [
-    "Use a single SELECT on astronauts. This chapter supports filtering, DISTINCT and sorting.",
-    "Verwende eine SELECT-Abfrage auf astronauts. Filtern, DISTINCT und Sortieren sind hier möglich."
+    "Use a single SELECT on applicants. This chapter supports filtering, DISTINCT and sorting.",
+    "Verwende eine SELECT-Abfrage auf applicants. Filtern, DISTINCT und Sortieren sind hier möglich."
   ],
   "crew.table": [
-    "Read from the astronauts table. Other tables and joins are locked in this chapter.",
-    "Lies die Tabelle astronauts. Andere Tabellen und Tabellenverknüpfungen sind hier gesperrt."
+    "Read from the applicants table. Other tables and joins are locked in this chapter.",
+    "Lies die Tabelle applicants. Andere Tabellen und Tabellenverknüpfungen sind hier gesperrt."
   ],
   "crew.columns": [
     "Select between one and twelve roster fields.",
@@ -241,19 +241,19 @@
   ],
   "save.engineering": [
     "Missing engineering record.",
-    "Das Werftprotokoll fehlt."
+    "Das Bauprotokoll fehlt."
   ],
   "save.engineeringIncomplete": [
     "Incomplete engineering record.",
-    "Das Werftprotokoll ist unvollständig."
+    "Das Bauprotokoll ist unvollständig."
   ],
   "save.engineeringUnsupported": [
     "Unsupported engineering record.",
-    "Dieses Werftprotokoll wird nicht unterstützt."
+    "Dieses Bauprotokoll wird nicht unterstützt."
   ],
   "save.engineeringInvalid": [
     "Inconsistent engineering record.",
-    "Das Werftprotokoll ist widersprüchlich."
+    "Das Bauprotokoll ist widersprüchlich."
   ],
   "boot.lock": [
     "Mission Mars is already open in another tab. Close that tab and reload.",

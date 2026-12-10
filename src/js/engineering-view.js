@@ -1,3 +1,4 @@
+import {engineeringLesson} from "./engineering-session.js";
 import {glossary} from "./i18n.js";
 import data from "../../content/engineering.json";
 import { art, btn, esc, icon, num, table } from "./ui-kit.js";
@@ -13,16 +14,8 @@ export const artwork = (name) =>
   new URL("art/engineering/" + name + ".webp", document.baseURI).href;
 export const tours = {
   inventory: [
-    [
-      "#inventory-button",
-      "Stock on hand",
-      "Open Inventory for the material, category and available units on each stock card. Close it to return to your query.",
-    ],
-    [
-      "#eng-console",
-      "Engineering console",
-      "Write a SELECT to send Alex the requested rows. The table browser lists the columns and records.",
-    ],
+    ["[data-act=tables]", "Your workplace", "Material storage (inventory) holds materials for building. The equipment warehouse (warehouse) holds recovered parts that still need checking."],
+    ["#inventory-button", "Building the ship", "Crafting Station (crafting) holds the ingredients you enter. Recipe Book (recipes) shows what each part needs. Spacecraft (spacecraft) shows which systems are installed and checked.", null, [["Material storage","inventory"],["Equipment warehouse","warehouse"],["Crafting Station","crafting"],["Recipe Book","recipes"],["Spacecraft","spacecraft"]]],
   ],
   changes: [
     [
@@ -37,21 +30,10 @@ export const tours = {
     ],
   ],
   manufacturing: [
-    [
-      "#station",
-      "Crafting Station",
-      "Stage ingredients by inserting rows into crafting. You can correct the tray with UPDATE or DELETE. A matching recipe runs immediately.",
-    ],
-    [
-      "#book-button",
-      "Crafting Recipes",
-      "Open Crafting Recipes in Inventory to compare the build sheets with real stock. The book also tells you which parts must be made first.",
-    ],
-    [
-      "#inventory-button",
-      "Manufactured stock",
-      "Finished parts appear alongside raw materials and can feed the next recipe.",
-    ],
+    ["#book-button", "Read the recipe", "Each recipe shows a product and the amount of every ingredient it needs."],
+    ["#inventory-button", "Check material storage", "Compare the recipe with the materials you have. Only material storage supplies the Crafting Station."],
+    ["#eng-console", "Enter the ingredients", "Use INSERT INTO crafting. This example shows how to make a metal frame. It does not use any of your materials.", "INSERT INTO crafting (material, quantity)\nVALUES ('Iron', 3), ('Aluminium', 2);"],
+    ["#station", "Automatic manufacturing", "When the recipe matches, the station takes the materials, adds the new part to storage and clears the tray. The item pictures and receipt show what changed. You do not need to update your material storage yourself. The Crafting Station does this automatically."],
   ],
   assembly: [
     [
@@ -79,7 +61,7 @@ export function tourMenu(s) {
 }
 export function engineeringFilm(s) {
   const [pic, alt, text] = data.scenes[s.scene][s.frame];
-  return `<section class="film framed eng-film" aria-label="Engineering transmission"><div class="film-image"><img width="512" height="288" src="${artwork(pic)}" alt="${esc(alt)}"></div><div class="film-copy"><p id="frame-title" tabindex="-1">${esc(text)}</p><div class="film-controls"><div class="buttons">${s.frame ? btn("eng-back", "Back", "secondary") : ""}${btn("eng-forward", "Continue", "primary")}${btn("eng-skip", "Skip", "linkbutton")}</div></div></div></section>`;
+  return `<section class="film framed eng-film ${s.scene === "alarm" ? "pressure-alarm" : ""}" aria-label="Engineering transmission"><div class="film-image"><img width="512" height="288" src="${artwork(pic)}" alt="${esc(alt)}"></div><div class="film-copy"><p id="frame-title" tabindex="-1">${esc(text)}</p><div class="film-controls"><div class="buttons">${s.frame ? btn("eng-back", "Back", "secondary") : ""}${btn("eng-forward", "Continue", "primary")}${btn("eng-skip", "Skip", "linkbutton")}</div></div></div></section>`;
 }
 export function engineeringEnd() {
   return `<section class="framed finale"><img class="end-art" src="${artwork("sunrise")}" alt="The completed ship reaches the launchpad"><div class="briefbody"><span class="eyebrow">CHAPTER 2 COMPLETE</span><h2>BUILDING THE FUTURE</h2><dl class="launch-manifest">${Object.entries(
@@ -89,7 +71,7 @@ export function engineeringEnd() {
       "Power systems": "Online",
       "Life support": "Online",
       Navigation: "Online",
-      Launch: "Pending",
+      Launch: "Cleared",
     },
   )
     .map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`)
@@ -112,7 +94,7 @@ function station(s) {
       ([, parts]) =>
         Object.keys(counts).length &&
         Object.entries(counts).every(
-          ([k, n]) => parts.has(k) && n <= parts.get(k),
+          ([k, n]) => parts.has(k) && n > 0,
         ),
     )
     .map(([product]) => product);
@@ -152,10 +134,10 @@ export function engineeringFeedback(s, out) {
       return `<li class="delta ${c.kind}"><strong>${esc(c.key)}</strong><span>${esc(desc)}</span></li>`;
     })
     .join("");
-  return `<section id="eng-result" class="panel eng-result${feedbackClasses(out?.accepted)}" aria-live="polite">${heading(s.passed ? "Work order complete" : "Transmission receipt")}${out ? `<p class="${out.error ? "short" : ""}">${esc(out.message)}</p>${out.help ? "<p>"+esc(out.help)+"</p>" : ""}${out.product ? fabricationReceipt(out.product, s.rows.recipes) : ""}${changes ? "<ul>" + changes + "</ul>" : ""}${out.preview ? table(out.preview.columns, out.preview.rows) : ""}` : "<p>" + (s.passed ? "Report saved. Engineering is ready for the next operation." : "Awaiting SQL transmission.") + "</p>"}${s.passed ? btn("eng-next", s.mission === 12 ? "Transfer to launch control" : "Next mission", "primary") : ""}</section>`;
+  return `<section id="eng-result" class="panel eng-result${feedbackClasses(out?.accepted)}" aria-live="polite">${heading(s.passed ? "Work order complete" : "Transmission receipt")}${s.passed && engineeringLesson(s).reward ? "<p>"+learningText(engineeringLesson(s).reward)+"</p>" : ""}${out ? `<p class="${out.error ? "short" : ""}">${esc(out.message)}</p>${out.help ? "<p>"+esc(out.help)+"</p>" : ""}${out.product ? fabricationReceipt(out.product, s.rows.recipes) : ""}${changes ? "<ul>" + changes + "</ul>" : ""}${out.preview ? table(out.preview.columns, out.preview.rows) : ""}` : "<p>" + (s.passed ? "Report saved. Engineering is ready for the next operation." : "Awaiting SQL transmission.") + "</p>"}${s.passed ? btn("eng-next", s.mission === 12 ? "Transfer to launch control" : "Next mission", "primary") : ""}</section>`;
 }
 export function engineeringScreen(s, out) {
-  const m = s.mission === 12 && !s.inspection ? data.legacyInspection : data.missions[s.mission - 1];
+  const m = engineeringLesson(s);
   const scene =
     s.mission <= 5
       ? "warehouse"
@@ -168,9 +150,9 @@ export function engineeringScreen(s, out) {
             : "power";
   return `<nav class="breadcrumb">${btn("chapters", "Mission directory", "linkbutton")} <span>/</span> CHAPTER 02 · BUILDING THE FUTURE ${btn("eng-tours", "Interface tour", "linkbutton")} ${btn("inventory", "Inventory", "secondary", 'id="inventory-button"')}</nav>
   <section class="eng-head framed"><img src="${artwork(scene)}" alt=""><div><span class="eyebrow">ARES ENGINEERING &nbsp; / &nbsp; WORK ORDER ${num(s.mission)} OF 12</span><h2>${esc(m.title)}</h2><div class="segments">${data.missions.map((_, i) => `<i class="${i + 1 < s.mission || (i + 1 === s.mission && s.passed) ? "done" : i + 1 === s.mission ? "active" : ""}"></i>`).join("")}</div></div></section>
-  <div class="workarea engineering"><section class="left-pane"><div class="panel briefing-panel"><div class="speech"><img src="${art("chen")}" alt=""><div><strong>Alex Chen</strong> <small>Chief engineer</small><p>${learningText(m.dialogue)}</p></div></div><div class="objective"><span class="eyebrow">${m.labels ? "Final Challenge" : "MISSION OBJECTIVE"}${m.objectives.length > 1 ? " · " + (s.inspection && s.step<3 ? (s.inspections?.length ?? 0)+1 : s.step+1) + " / " + m.objectives.length : ""}</span><h3>${learningText(m.objectives[s.step])}</h3>${m.labels ? `<details class="challenge-list"><summary>Inspection checklist</summary><ol>${m.labels.map((label,i)=>`<li aria-current="${i===s.step}">${(i<3 ? s.inspections?.includes(i) : i<s.step) || s.passed ? "✓ " : ""}<span>${esc(label)}</span>${s.step<3 && i<3 ? " · "+learningText(m.objectives[i]) : ""}</li>`).join("")}</ol></details>` : ""}</div></div>
+  <div class="workarea engineering"><section class="left-pane"><div class="panel briefing-panel"><div class="speech"><img src="${art("chen")}" alt=""><div><strong>Alex Chen</strong> <small>Chief engineer</small><p>${learningText(m.phaseDialogue?.[s.step] ?? (s.step && m.followup ? m.followup : m.dialogue))}</p></div></div><div class="objective"><span class="eyebrow">${m.labels ? "Final Challenge" : "MISSION OBJECTIVE"}${m.objectives.length > 1 ? " · " + (s.inspection && s.step<3 ? (s.inspections?.length ?? 0)+1 : s.step+1) + " / " + m.objectives.length : ""}</span><h3>${learningText(m.objectives[s.step])}</h3>${s.mission===6 || (s.airlock && s.step===1) ? '<div class="delivery-slip"><strong>Delivery</strong><code>'+ (s.mission===6 ? "'Nickel' × 15 · 'Metal'" : "'Seal Kit' × 2 · 'Supply'") + '</code></div>' : ""}${s.airlock ? '<p class="repair-state">'+(s.repaired ? "New seal fitted · Pressure stable" : "Air leak · Launch on hold")+'</p>' : ""}${m.labels ? `<details class="challenge-list"><summary>${s.airlock ? "Repair progress" : "Inspection checklist"}</summary><ol>${m.labels.map((label,i)=>`<li aria-current="${i===s.step}">${(s.inspection && i<3 ? s.inspections?.includes(i) : i<s.step) || s.passed ? "✓ " : ""}<span>${esc(label)}</span>${s.inspection && s.step<3 && i<3 ? " · "+learningText(m.objectives[i]) : ""}</li>`).join("")}</ol></details>` : ""}</div></div>
   <details class="panel lesson" ${m.focus.length ? "open" : ""}><summary>${icon("book", 16)} Learning · ${esc(m.lesson)}</summary>${lessonBody(m)}</details>
   ${assistance()}</section><section class="right-pane">
   <section class="panel editorpanel" id="eng-console">${heading("SQL console", "POSTGRESQL")}<div id="editor"></div><div class="editorbar">${btn("eng-run", icon("play", 13) + "Run Query", "primary", s.passed ? "disabled" : "")}${btn("clear", "Clear", "linkbutton")}${btn("tables", "Tables Overview", "linkbutton")}<span class="micro key">CTRL / ⌘ ↵</span></div></section>
-  ${engineeringFeedback(s, out)}${s.mission >= 9 ? station(s) : ""}${s.mission >= 10 ? assembly(s) : ""}</section></div><div class="eng-recovery">${btn("eng-reset-prompt", "Restore mission checkpoint", "linkbutton")}${btn("eng-restart-prompt", "Restart Chapter 2", "linkbutton")}</div>`;
+  ${engineeringFeedback(s, out)}${s.mission >= 9 ? station(s) : ""}${assembly(s)}</section></div><div class="eng-recovery">${btn("eng-reset-prompt", "Restore mission checkpoint", "linkbutton")}${btn("eng-restart-prompt", "Restart Chapter 2", "linkbutton")}</div>`;
 }

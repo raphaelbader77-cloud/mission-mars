@@ -1,0 +1,76 @@
+{
+  "title": "Unsere Zukunft – Die Endabnahme",
+  "dialogue": "Unter Last ist ein Kabel ausgefallen. Die Schleusencrew braucht vor dem Ausrollen eine Ersatzdichtung. Verfolge die betroffenen Teile, prüfe die letzte Lieferung und schick mir die Freigabe.",
+  "lesson": "Den Start freigeben",
+  "explanation": "Die Abnahme folgt der Arbeit am Schiff. Prüfe die Gerätekarten, berichtige die Lagerbuchung und fertige das Ersatzteil, bevor du das Schiff abzeichnest.",
+  "result": "Der Bericht zeigt Geräte mit der höchsten Qualitätsstufe. Auch ein leeres Ergebnis kann eine gültige Prüfung sein.",
+  "labels": [
+    "Stromkreis verfolgen",
+    "Vorräte prüfen",
+    "Geräte einstufen",
+    "Lieferung buchen",
+    "Kits nachzählen",
+    "Defekte Teile aussondern",
+    "Ersatzdichtung fertigen",
+    "Systeme abzeichnen",
+    "Schiff freigeben"
+  ],
+  "objectives": [
+    "Verfolge den Solarstromkreis. Schick die vollständigen Gerätekarten aller Teile, deren Name mit 'Solar' beginnt.",
+    "Die Werkstatt braucht die Lagerdaten für Kupfer ('Copper'), Nickel und Lithium. Schick alle drei, auch bei leerem Regal.",
+    "Für einen zweiten Test brauchen wir die vollständigen Gerätekarten der Qualitätsstufen 85 bis und mit 95.",
+    "Auf dem Lieferschein stehen vier Einheiten 'Seal Kit' in der Kategorie 'Supply'. Buche die Lieferung ein.",
+    "In der geöffneten Kiste liegen fünf Kits. Berichtige die Menge auf dieser Materialangabe.",
+    "Sondere alle Lagergeräte mit einer Qualität unter 30 aus. Das defekte Kabel darf nicht an Bord gelangen.",
+    "Fertige eine Ersatzdichtung für die Schleuse. Den Bauplan findest du im Rezeptbuch unter 'Hatch Seal'.",
+    "Bestätige die Prüfung aller eingebauten Systeme. Die Crew braucht ein funktionsfähiges Schiff und die fertige Ersatzdichtung.",
+    "Schick die vollständigen Systemkarten aller eingebauten und geprüften Systeme. Die Startleitung gleicht sie mit dem Schiff ab."
+  ],
+  "hints": [
+    [
+      "Lies die Anfänge der Etiketten.",
+      "Ein Muster kann einen gemeinsamen Anfang beschreiben.",
+      "Setze hinter das gemeinsame Wort einen Platzhalter innerhalb der Anführungszeichen."
+    ],
+    [
+      "Die Werkstatt nennt drei Materialien.",
+      "Prüfe die englischen Namen im Inventar.",
+      "Eine Liste oder drei Alternativen grenzen die gewünschten Lagerdaten ein."
+    ],
+    [
+      "Beide Grenzwerte zählen mit.",
+      "Prüfe die Zahlen in der Qualitätsspalte der Geräteliste.",
+      "Ein geschlossener Bereich oder zwei Vergleiche beschreiben die Gruppe."
+    ],
+    [
+      "Die Kiste enthält einen neuen Artikel.",
+      "Erstelle eine Materialangabe mit Material, Menge und Kategorie.",
+      "Übernimm die beiden Textwerte vom Lieferschein. Die Menge ist eine Zahl."
+    ],
+    [
+      "Die Kiste hat bereits eine Materialangabe.",
+      "Ändere die Menge auf genau dieser Karte.",
+      "Nutze das Material als Bedingung, damit der übrige Bestand erhalten bleibt."
+    ],
+    [
+      "Ein mangelhaftes Gerät muss aus der Liste verschwinden.",
+      "Entferne Gerätekarten unterhalb der Grenze.",
+      "Stufe 30 und alle höheren Stufen bleiben erhalten."
+    ],
+    [
+      "Suche in den Fertigungsrezepten nach 'Hatch Seal'.",
+      "Lege beide Zutaten auf die Fertigungsablage.",
+      "Eine Zeile pro Zutat genügt. Die Station erkennt das vollständige Rezept."
+    ],
+    [
+      "Alle drei Einbauplätze müssen belegt sein.",
+      "Suche bei den eingebauten Systemen nach dem Prüfvermerk.",
+      "Ändere nur eingebaute Systeme. Prüfe auch den Bestand der Ersatzdichtung."
+    ],
+    [
+      "Die Startleitung braucht die vollständigen Systemkarten.",
+      "Suche in `spacecraft` nach den beiden Wahrheitswerten.",
+      "Gib alle Spalten der Systeme aus, die beide Bedingungen erfüllen."
+    ]
+  ]
+}

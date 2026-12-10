@@ -37,11 +37,11 @@ function engineeringPrerequisites(mission) {
 }
 
 function engineeringCheckpoint(target) {
-  const events = [["start", null], ["scene", "skip"]];
+  const events = [["start", "assembly-v2"], ["scene", "skip"]];
   for (let mission = 1; mission <= target; mission++) {
     if (filmFor[mission]) events.push(["scene", "skip"]);
     if (tourIds[mission]) events.push(["tour", tourIds[mission]]);
-    if (mission < target) events.push(...engineeringPrerequisites(mission), ["next", mission === 11 ? "inspection" : null]);
+    if (mission < target) events.push(...engineeringPrerequisites(mission), ["next", mission === 11 ? "airlock" : null]);
   }
   return events;
 }
@@ -53,7 +53,7 @@ export function missionCheckpoint(previous, { chapter, mission }) {
   const state = {
     ...previous.state, started: true, intro_seen: true, tour_seen: true, intro_frame: cinematics.intro.length - 1,
     current: inYard ? flight.length : mission, completed: inYard ? flight.length : mission - 1,
-    pending_film: 0, pilot: inYard ? "brown" : "",
+    crew_ids: inYard ? [1,2,4,6,11] : [], pending_film: 0, pilot: inYard ? "brown" : "",
   };
   delete state.final_reports;
   const save = { format: previous.format, roster: previous.roster, version: 3, state };

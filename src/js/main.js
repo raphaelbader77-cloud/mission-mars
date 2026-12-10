@@ -1,4 +1,5 @@
 import { cinematic, welcomeFrame, score } from "./cinematic.js";
+import {engineeringLesson} from "./engineering-session.js";
 import {engineeringScreen, engineeringFilm, engineeringEnd, engineeringFeedback, engineeringGuide, tourMenu, tours, tourAt} from "./engineering-view.js";
 import { inventorySection } from "./inventory-view.js";
 import engineeringContent from "../../content/engineering.json";
@@ -152,9 +153,19 @@ function renderResult() {
 function renderHints() {
   if (screen === "engineering") {
     const {mission,step}=state.engineering;
-    const m=mission===12 && !state.engineering.inspection ? engineeringContent.legacyInspection : engineeringContent.missions[mission-1];
+    const m=engineeringLesson(state.engineering);
     const lines=Array.isArray(m.hints[0]) ? m.hints[step] : m.hints;
-    showHints(lines,hints,null,m.focus);
+    const flight=state.engineering;
+    const remaining=flight.rows.spacecraft.filter(r=>!r.installed && (mission===11 || r.system==="Power Module"));
+    if ([10,11].includes(mission) && remaining.length) {
+      const target=remaining.find(r=>flight.rows.inventory.some(i=>i.material===r.system && i.quantity>0)) ?? remaining[0];
+      const stock=new Map(flight.rows.inventory.map(i=>[i.material,i.quantity]));
+      const missing=flight.rows.recipes.filter(r=>r.product===target.system && (stock.get(r.material)??0)<r.quantity);
+      const clue=stock.get(target.system)>0 ? "Ready to install: "+target.system : missing.length
+        ? "Still needed for "+target.system+": "+missing.map(r=>r.material+" × "+(r.quantity-(stock.get(r.material)??0))).join(", ")
+        : "Ingredients ready for "+target.system;
+      showHints([clue,...lines.slice(1)],hints,null,m.focus);
+    } else showHints(lines,hints,null,m.focus);
   } else {
     const m=mission();
     showHints(crewReport()?.hints ?? m.hints,hints,m.reports ? null : m.solution,guideEntries[m.guide-1].focus);
@@ -194,6 +205,7 @@ function engineeringTour(id) {
 }
 function engineeringResume() {
   const s=state.engineering;
+  if (s.scene === "alarm" && !s.frame) tone("bad",state.sound);
   enter(s.scene ? "engineering-film" : s.done ? "engineering-end" : "engineering");
   const id=tourAt(s.mission);
   if(screen==="engineering" && id && !s.tours.includes(id)) engineeringTour(id);
@@ -201,7 +213,7 @@ function engineeringResume() {
 function refreshWorkbench() {
   const template=document.createElement("template");
   template.innerHTML=engineeringScreen(state.engineering,output);
-  for(const selector of [".eng-head .segments",".engineering .objective","#eng-result","#station","#assembly"]) {
+  for(const selector of [".eng-head .segments",".engineering .speech",".engineering .objective","#eng-result","#station","#assembly"]) {
     const current=document.querySelector(selector), replacement=template.content.querySelector(selector);
     if(current && replacement && (selector==="#eng-result" || current.outerHTML!==replacement.outerHTML))
       current.replaceWith(replacement);
@@ -311,7 +323,8 @@ async function handler(action, el) {
         tone(output.product?"fabricate":output.error?"bad":output.advance?"ok":"click",state.sound);
         if(editor.state.doc.toString()!==value) output=null;
         refreshWorkbench();
-        if(step!==state.engineering.step) { if(state.engineering.inspection) hints=0; renderHints(); }
+        if(step!==state.engineering.step) hints=0;
+        renderHints();
       }
       break;
 
@@ -429,11 +442,12 @@ async function handler(action, el) {
         const {rows,mission}=state.engineering;
         const visible=["inventory","warehouse"];
         if(mission>=9) visible.push("crafting","recipes");
-        if(mission>=10) visible.push("spacecraft");
-        tablesOverview(visible.map(table=>({table,columns:engineeringFields[table],rows:rows[table]})));
+        visible.push("spacecraft");
+        const flight = await send("inspect");
+        tablesOverview([...visible.map(table=>({table,columns:engineeringFields[table],rows:rows[table]})),flight.find(t=>t.table==="crew")]);
       } else {
-        databaseCache ??= await send("inspect");
-        tablesOverview([databaseCache]);
+        databaseCache = await send("inspect");
+        tablesOverview(databaseCache);
       }
       break;
     case "run":
@@ -487,9 +501,10 @@ async function handler(action, el) {
       if (open) settings(state);
       break;
     }
+    case "export-backup":
     case "export": {
-      const data = await send("export");
-      data.language = language();
+      const data = await send(action);
+      if (action==="export") data.language = language();
       const link = document.createElement("a"),
         url = URL.createObjectURL(
           new Blob([JSON.stringify(data, null, 2)], {
@@ -497,7 +512,7 @@ async function handler(action, el) {
           }),
         );
       link.href = url;
-      link.download = dev ? "mission-mars-playtest.json" : "mission-mars-save.json";
+      link.download = action==="export-backup" ? "mission-mars-original.json" : dev ? "mission-mars-playtest.json" : "mission-mars-save.json";
       link.click();
       setTimeout(() => URL.revokeObjectURL(url), 3000);
       notify("Flight record exported.");
@@ -580,10 +595,6 @@ document.addEventListener("change", async (e) => {
     if (e.target.matches(".score-volume")) {
       await send("volume", Number(e.target.value));
       document.querySelectorAll(".score-volume").forEach(input => input.value = state.volume);
-    }
-    if (e.target.id === "pilot") {
-      await send("pilot", e.target.value);
-      paint();
     }
     if (e.target.id === "file" && e.target.files.length) {
       const file = e.target.files[0];

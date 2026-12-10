@@ -9,7 +9,7 @@
     "name": "SELECT · FROM",
     "explanation": "Mit SQL stellst du der Datenbank Fragen. Nach SELECT stehen die gewünschten Angaben, nach FROM steht die Tabelle. Mit * erhältst du alle Spalten.",
     "mistake": "Den Tabellennamen findest du in der Tabellenübersicht. Für alle Spalten setzt du * hinter SELECT.",
-    "result": "SELECT und FROM sind SQL-Schlüsselwörter. `astronauts` ist die Tabelle und `name` eine Spalte. Du erhältst eine Namensliste."
+    "result": "SELECT und FROM sind SQL-Schlüsselwörter. `applicants` ist die Tabelle und `name` eine Spalte. Du erhältst eine Namensliste."
   },
   {
     "name": "Spalten auswählen",

@@ -9,13 +9,14 @@ class Game:
         self.state = GameState.restore(saved, self.total) if saved else GameState()
         people = [
             ("morgan","Dr. Elena Morgan","Mission Director"), ("nova","NOVA","Onboard Intelligence"),
-            ("chen","Alex Chen","Engineer"), ("reyes","Dr. Maya Reyes","Scientist"),
+            ("player","Player","Mission Systems Officer"), ("miller","Sarah Miller","Engineer"),
+            ("chen","Alex Chen","Engineer"), ("reyes","Maya Reyes","Scientist"),
             ("kim","Daniel Kim","Doctor"), ("brown","Oliver Brown","Pilot"), ("wilson","James Wilson","Pilot")]
         self.people = {p[0]: Character(*p) for p in people}
 
     def snapshot(self):
         state = self.state
-        crew = ["chen","reyes","kim",state.pilot] if state.completed == self.total else []
+        crew = ["player"] + [{1:"chen",2:"miller",4:"reyes",6:"kim",11:"brown"}[i] for i in state.crew_ids]
         return dict(state.pack()["state"], crew=[vars(self.people[k]) for k in crew],
                     learned=list(range(1, state.completed + 1)), total=self.total,
                     characters={k: vars(person) for k, person in self.people.items()})
@@ -79,16 +80,16 @@ class Game:
                 if s.completed in (3, 6, self.total):
                     s.pending_film = s.completed
                 if s.completed == self.total:
-                    names = {row[0] for row in answer["preview"]["rows"]}
-                    required = {"Alex Chen","Maya Reyes","Daniel Kim","James Wilson","Oliver Brown"}
-                    if not required <= names:
-                        raise ValueError("Roster data is missing a flight specialist.")
+                    ids = {person.name: key for key, person in
+                           [(1,self.people["chen"]), (2,self.people["miller"]), (4,self.people["reyes"]),
+                            (6,self.people["kim"]), (11,self.people["brown"])]}
+                    rows = answer["preview"]["rows"]
+                    selected = sorted(ids[row[0]] for row in rows if row[0] in ids)
+                    if selected != sorted(ids.values()) or len(rows) != 5:
+                        raise ValueError("Invalid crew selection.")
+                    s.crew_ids = selected
                     s.pilot = "brown"
             return answer
-        elif action == "pilot":
-            if s.completed != self.total or value not in ("brown","wilson"):
-                raise ValueError("Choose a qualified pilot after the final assignment.")
-            s.pilot = value
         elif action == "settings":
             if not isinstance(value, dict) or not set(value) <= {"sound","motion"} or any(type(v) != bool for v in value.values()):
                 raise ValueError("Unknown setting.")
