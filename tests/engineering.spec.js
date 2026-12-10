@@ -60,7 +60,7 @@ test("a veteran crew builds the full spacecraft in the browser", async ({
     buffer: Buffer.from(JSON.stringify(legacy)),
   });
   await button("Continue").click();
-  await expect(page.locator(".crewgrid")).toContainText("James Wilson");
+  await expect(page.locator(".crewgrid")).toContainText("Sarah Miller");
   await button("Enter Chapter 2").click();
   for (const [i, scene] of data.scenes.opening.entries()) {
     await expect(page.locator(".eng-film #frame-title")).toHaveText(scene[2]);
@@ -83,7 +83,7 @@ test("a veteran crew builds the full spacecraft in the browser", async ({
     }
     await button("Continue").click();
   }
-  await expect(page.locator(".nova-tour")).toContainText("Stock on hand");
+  await expect(page.locator(".nova-tour")).toContainText("Your workplace");
   await skipTour();
   for (let m = 1; m <= 12; m++) {
     await expect(
@@ -111,6 +111,11 @@ test("a veteran crew builds the full spacecraft in the browser", async ({
         .first()
         .click();
       await expect(page.getByRole("dialog")).toContainText("Solar Panel");
+      const cells=page.locator(".table-entry[open] .item-cell");
+      await expect(cells).toHaveCount(data.warehouse.length);
+      await expect.poll(()=>cells.locator("img").evaluateAll(images=>images.every(i=>i.complete && i.naturalWidth>0))).toBe(true);
+      await cells.nth(12).evaluate(el=>el.scrollIntoView({block:"center"}));
+      await shot("warehouse-items");
       await button("Close dialog").click();
       await expect(editor).toHaveText("SELECT material");
       await expect(button("Reveal hint 2 of 3")).toBeVisible();
@@ -130,7 +135,8 @@ test("a veteran crew builds the full spacecraft in the browser", async ({
           "rgb(77, 139, 112)",
         );
         if (m === 3 && step === 0) {
-          await expect(page.locator(".objective code")).toHaveText("'NS'");
+          await expect(page.locator(".speech code")).toHaveText("'NS'");
+          await button("Reveal hint 1 of 3").click();
           await expect(page.locator("#hint-log")).toContainText("'NS12'");
           await page.getByLabel("SQL query").fill("SELECT *");
           await expect(page.locator("#eng-result")).not.toHaveClass(/pass/);
@@ -162,11 +168,11 @@ test("a veteran crew builds the full spacecraft in the browser", async ({
     if (m === 9) {
       await button("Next").click();
       await expect(page.locator(".nova-tour")).toContainText(
-        "Crafting Recipes",
+        "Check material storage",
       );
       await skipTour();
       await button("Interface tour").click();
-      await button("Crafting Station").click();
+      await button("Read the recipe").click();
       await skipTour();
       await button("Open crafting recipes").click();
       await expect(page.getByRole("dialog")).toContainText("2 needed");
@@ -234,15 +240,11 @@ test("a veteran crew builds the full spacecraft in the browser", async ({
       await shot("engineering-console", true);
     }
     if (m === 12) {
-      for (const sql of data.missions[11].queries.slice(0,3)) await run(sql);
-      await run(
-        "INSERT INTO inventory(material,quantity,category) VALUES('Seal Kit',4,'Supply')",
-      );
-      await run("UPDATE inventory SET quantity=5 WHERE material='Seal Kit'");
-      await run("DELETE FROM warehouse WHERE quality<30");
+      await run(data.missions[11].queries[0]);
+      await run("INSERT INTO inventory(material,quantity,category) VALUES('Seal Kit',2,'Supply')");
       await run("INSERT INTO crafting VALUES('Seal Kit',2),('Nickel',1)");
+      await expect(page.locator(".repair-state")).toContainText("Pressure stable");
       await run("UPDATE spacecraft SET verified=TRUE WHERE installed");
-      await run(data.missions[11].queries.at(-1));
     }
     await button(
       m === 12 ? "Transfer to launch control" : "Next mission",
@@ -252,6 +254,11 @@ test("a veteran crew builds the full spacecraft in the browser", async ({
         await expect(page.locator("#frame-title")).toHaveText(scene[2]);
         await button("Continue").click();
       }
+    }
+    if(m===11) {
+      await expect(page.locator(".pressure-alarm")).toBeVisible();
+      await shot("pressure-alarm");
+      await button("Skip").click();
     }
     if (m === 10) {
       await expect(page.locator("#frame-title")).toContainText("she's alive");
@@ -263,7 +270,7 @@ test("a veteran crew builds the full spacecraft in the browser", async ({
   );
   await shot("engineering-launchpad", true);
   await button("Continue").click();
-  await expect(page.locator(".launch-manifest")).toContainText("LaunchPending");
+  await expect(page.locator(".launch-manifest")).toContainText("LaunchCleared");
   await page.reload();
   await button("Continue").click();
   await expect(

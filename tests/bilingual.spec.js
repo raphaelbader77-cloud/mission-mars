@@ -72,12 +72,9 @@ test("bilingual flight deck keeps editor, tutorials, inventory and inspection ch
   await expect(act(p,"next")).toHaveText("Besatzung ansehen");
   await jump(p,2,12);
   const q=yard.missions[11].queries;
-  const steps=[q[0],"SELECT * FROM inventory WHERE material='Copper' OR material='Lithium' OR material='Nickel'",
-    "SELECT * FROM warehouse WHERE quality>=85 AND quality<=95",
-    "INSERT INTO inventory(material,quantity,category) VALUES('Seal Kit',4,'Supply')",
-    "UPDATE inventory SET quantity=quantity+1 WHERE material='Seal Kit'","DELETE FROM warehouse WHERE 30>quality"];
+  const steps=[q[0],"INSERT INTO inventory(material,quantity,category) VALUES('Seal Kit',2,'Supply')"];
   for(const [i,sql] of steps.entries()){
-    await submit(p,sql,2); await expect(p.locator(".objective .eyebrow")).toContainText((i+2)+" / 9");
+    await submit(p,sql,2); await expect(p.locator(".objective .eyebrow")).toContainText((i+2)+" / 4");
   }
   await submit(p,"INSERT INTO crafting VALUES ('Nickel',1)",2);
   await expect(p.locator("#station")).toContainText("Nickel × 1");
@@ -90,7 +87,7 @@ test("bilingual flight deck keeps editor, tutorials, inventory and inspection ch
   await expect(p.locator("#station")).toContainText("Nickel × 1");
   await lang(p,"de"); await p.setViewportSize({width:390,height:844});
   await p.locator(".challenge-list summary").click();
-  await expect(p.locator(".challenge-list li")).toHaveCount(9);
+  await expect(p.locator(".challenge-list li")).toHaveCount(4);
   expect(await p.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   await p.screenshot({path:info.outputPath("inspection-mobile-de.png"),fullPage:true});
   await p.setViewportSize({width:1280,height:850});
@@ -100,9 +97,9 @@ test("bilingual flight deck keeps editor, tutorials, inventory and inspection ch
   await submit(p,"INSERT INTO crafting VALUES ('Seal Kit',2)",2);
   await expect(p.locator(".manufactured")).toContainText("gefertigt");
   await submit(p,"UPDATE spacecraft SET verified=true WHERE installed",2);
-  await expect(p.locator(".objective .eyebrow")).toContainText("9 / 9");
-  await submit(p,q.at(-1),2); await act(p,"eng-next").click();
+  await expect(p.locator(".objective .eyebrow")).toContainText("4 / 4");
+  await act(p,"eng-next").click();
   await expect(first).toContainText("Eine Zukunft");
-  await act(p,"eng-forward").click(); await expect(p.locator(".launch-manifest")).toContainText("Ausstehend");
+  await act(p,"eng-forward").click(); await expect(p.locator(".launch-manifest")).toContainText("Freigegeben");
   expect(errors).toEqual([]);
 });

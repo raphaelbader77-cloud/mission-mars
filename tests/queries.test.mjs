@@ -7,26 +7,26 @@ import { Database } from "../src/js/database.js";
 import missions from "../content/missions.json" with { type: "json" };
 
 const alternatives = [
-  " SeLeCt  a.*  \n FROM astronauts AS a ORDER BY id DESC ; ",
-  "SELECT a.name AS badge, a.role FROM astronauts a ORDER BY a.name DESC",
-  " select  distinct a.role  FROM astronauts a ORDER BY a.role DESC ",
-  "SELECT * FROM astronauts WHERE ('Engineer' = role)",
-  "SELECT * FROM astronauts WHERE 8 <= experience",
-  "SELECT * FROM astronauts WHERE available AND 5 <= experience AND 'Engineer' = role",
-  "SELECT * FROM astronauts WHERE role IN ('Scientist','Doctor')",
-  "SELECT * FROM astronauts WHERE medical_status <> 'pending'",
-  "SELECT name AS candidate,role FROM astronauts WHERE available AND 6 <= experience AND 'cleared' = medical_status",
+  " SeLeCt  a.*  \n FROM applicants AS a ORDER BY id DESC ; ",
+  "SELECT a.name AS badge, a.role FROM applicants a ORDER BY a.name DESC",
+  " select  distinct a.role  FROM applicants a ORDER BY a.role DESC ",
+  "SELECT * FROM applicants WHERE ('Engineer' = role)",
+  "SELECT * FROM applicants WHERE 8 <= experience",
+  "SELECT * FROM applicants WHERE available AND 8 <= experience AND 'Engineer' = role",
+  "SELECT * FROM applicants WHERE role IN ('Scientist','Doctor')",
+  "SELECT * FROM applicants WHERE medical_status <> 'pending'",
+  "SELECT name AS candidate,role FROM applicants WHERE role IN ('Pilot','Engineer','Scientist','Doctor') AND available AND 8 <= experience AND 'cleared' = medical_status",
 ];
 const incomplete = [
-  "SELECT * FROM astronauts WHERE available",
-  "SELECT name, role FROM astronauts WHERE available",
-  "SELECT role FROM astronauts",
-  "SELECT * FROM astronauts WHERE role='Doctor'",
-  "SELECT * FROM astronauts WHERE experience > 8",
-  "SELECT * FROM astronauts WHERE role='Engineer' AND experience>=5",
-  "SELECT * FROM astronauts WHERE role='Scientist'",
-  "SELECT * FROM astronauts WHERE medical_status='pending'",
-  "SELECT name,role FROM astronauts WHERE available AND experience>=6",
+  "SELECT * FROM applicants WHERE available",
+  "SELECT name, role FROM applicants WHERE available",
+  "SELECT role FROM applicants",
+  "SELECT * FROM applicants WHERE role='Doctor'",
+  "SELECT * FROM applicants WHERE experience > 8",
+  "SELECT * FROM applicants WHERE role='Engineer' AND experience>=5",
+  "SELECT * FROM applicants WHERE role='Scientist'",
+  "SELECT * FROM applicants WHERE medical_status='pending'",
+  "SELECT name,role FROM applicants WHERE available AND experience>=6",
 ];
 
 test("Chapter 1 through the production Python–PostgreSQL bridge", async (t) => {
@@ -59,10 +59,10 @@ test("Chapter 1 through the production Python–PostgreSQL bridge", async (t) =>
         const tryQuery = async (sql) => (await call("attempt", m.reports ? {report:"manifest",sql} : sql)).answer;
         for (const [query, status] of [
           ["", "empty"],
-          [" SELEC * FROM astronauts", "syntax"],
-          ["UPDATE astronauts SET experience=0", "restricted"],
-          ["SELECT id FROM astronauts", "review"],
-          ["SELECT unknown_field FROM astronauts", "database"],
+          [" SELEC * FROM applicants", "syntax"],
+          ["UPDATE applicants SET experience=0", "restricted"],
+          ["SELECT id FROM applicants", "review"],
+          ["SELECT unknown_field FROM applicants", "database"],
           [incomplete[m.id - 1], "review"],
           [m.solution, "pass"],
           [alternatives[m.id - 1], "pass"],
@@ -85,6 +85,17 @@ test("Chapter 1 through the production Python–PostgreSQL bridge", async (t) =>
         }
       });
     }
+    await t.test("medical checks and job grouping reject near misses", async () => {
+      const checks=[
+        [8, "SELECT * FROM applicants WHERE medical_status='cleared'"],
+        [9, "SELECT name,role FROM applicants WHERE available AND medical_status='cleared' AND experience>=8"],
+        [9, "SELECT name,role FROM applicants WHERE role='Pilot' OR role='Engineer' OR role='Scientist' OR role='Doctor' AND available AND medical_status='cleared' AND experience>=8"],
+      ];
+      for(const [id,sql] of checks) {
+        await call("select",id);
+        assert.equal((await call("attempt",id===9 ? {report:"manifest",sql}:sql)).answer.status,"review");
+      }
+    });
     await t.test(
       "a roster-specific shortcut fails the second dataset",
       async () => {
@@ -92,7 +103,7 @@ test("Chapter 1 through the production Python–PostgreSQL bridge", async (t) =>
         const report = (
           await call(
             "attempt",
-            "SELECT * FROM astronauts WHERE id IN (1,2,4,6,10,11,13)",
+            "SELECT * FROM applicants WHERE id IN (1,2,4,6,10,11,12,13,14,16,17,19,21,22,24)",
           )
         ).answer;
         assert.equal(report.status, "review");
@@ -104,12 +115,12 @@ test("Chapter 1 through the production Python–PostgreSQL bridge", async (t) =>
       async () => {
         const reference = missions[1].solution;
         for (const input of [
-          "DELETE FROM astronauts",
-          "SELECT 1 FROM astronauts",
+          "DELETE FROM applicants",
+          "SELECT 1 FROM applicants",
           "SELECT * FROM public.game_save",
-          "SELECT * FROM astronauts; SELECT * FROM astronauts",
-          "SELECT * FROM astronauts a, astronauts b",
-          "SELECT * FROM astronauts WHERE length(name) > 0",
+          "SELECT * FROM applicants; SELECT * FROM applicants",
+          "SELECT * FROM applicants a, applicants b",
+          "SELECT * FROM applicants WHERE length(name) > 0",
           "x".repeat(1801),
         ]) {
           assert.equal(
@@ -118,20 +129,21 @@ test("Chapter 1 through the production Python–PostgreSQL bridge", async (t) =>
             input,
           );
         }
-        assert.equal((await db.inspect()).rows.length, 13);
+        assert.equal((await db.inspect())[0].rows.length, 25);
       },
     );
     await t.test(
       "save serialization preserves settings, replay position and active crew",
       async () => {
-        await call("pilot", "wilson");
+        assert.equal((await db.inspect())[1].rows.length,1);
         await call("settings", { sound: false });
         const exported = (await call("export")).answer;
         await db.save(exported);
         await call("reset");
         const restored = await call("import", await db.readSave());
         assert.equal(restored.state.completed, 9);
-        assert.equal(restored.state.crew[3].name, "James Wilson");
+        assert.equal(restored.state.crew.length, 6);
+        assert.deepEqual((await db.inspect())[1].rows.map(r=>r[0]),[0,1,2,4,6,11]);
         assert.equal(restored.state.sound, false);
         assert.equal(restored.state.current, 5);
       },

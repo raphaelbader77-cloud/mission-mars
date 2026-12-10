@@ -63,7 +63,7 @@ test("entire flight log survives export, reset, import and reload", async ({
     await expect(page.locator("#frame-title")).toHaveText(scene.text, { timeout: 30000 });
     await expect(page.locator(".film h2, .film .eyebrow, .film-source")).toHaveCount(0);
     const art = page.getByAltText(scene.alt);
-    await expect.poll(() => art.evaluate(img => img.naturalWidth)).toBe(512);
+    await expect.poll(() => art.evaluate(img => img.naturalWidth)).toBe(scene.art==="nova" ? 48 : 512);
     if (index === 1) {
       await button("Back").click();
       await expect(page.locator("#frame-title")).toHaveText(film.intro[0].text);
@@ -108,8 +108,8 @@ test("entire flight log survives export, reset, import and reload", async ({
       await expect(
         page.getByRole("heading", { name: "Tables Overview" }),
       ).toBeVisible();
-      const entry=page.locator(".table-entry");
-      await expect(entry).toHaveCount(1);
+      const entry=page.locator(".table-entry").first();
+      await expect(page.locator(".table-entry")).toHaveCount(2);
       await entry.locator("summary").first().click();
       await expect(entry).toContainText("Alex Chen");
       await entry.getByText("Column information").click();
@@ -125,7 +125,7 @@ test("entire flight log survives export, reset, import and reload", async ({
       await expect(page.locator(".hintbox pre")).toHaveText(m.solution);
       await button("Reset Query").click();
       await expect(button("Reveal hint 1 of 3")).toBeVisible();
-      await editor.fill("SELEC * FROM astronauts");
+      await editor.fill("SELEC * FROM applicants");
       await button("Run Query").click();
       await expect(page.locator("#result")).toContainText("CHECK YOUR SQL");
       await button("Clear").click();
@@ -166,12 +166,12 @@ test("entire flight log survives export, reset, import and reload", async ({
   await button("Replay · " + film.milestones[3].title).click();
   await expect(page.locator("#frame-title")).toHaveText(film.milestones[3].text);
   await button("Return").click();
-  await expect(page.locator(".sprites img")).toHaveCount(4);
+  await expect(page.locator(".sprites img")).toHaveCount(6);
   await expect.poll(() => page.locator(".sprites img").evaluateAll(
     (sprites) => sprites.every((image) => image.naturalWidth > 0),
   )).toBe(true);
-  await page.getByLabel("Flight pilot").selectOption("wilson");
-  await expect(page.locator(".crewgrid")).toContainText("James Wilson");
+  await expect(page.locator(".crewgrid")).toContainText("Player");
+  await expect(page.locator(".crewgrid")).toContainText("Sarah Miller");
   expect(await page.evaluate(() => window.playedFrequencies)).toEqual(expect.arrayContaining([392, 523, 659]));
   await button("Toggle sound").click();
   await expect(button("Toggle sound")).toContainText("SFX OFF");
@@ -191,7 +191,7 @@ test("entire flight log survives export, reset, import and reload", async ({
   await expect(button("Continue")).toBeEnabled();
   await page.reload();
   await button("Continue").click();
-  await expect(page.locator(".crewgrid")).toContainText("James Wilson");
+  await expect(page.locator(".crewgrid")).toContainText("Sarah Miller");
   await expect(button("Toggle sound")).toContainText("SFX OFF");
   await button("Settings").click();
   await page.locator("input[type=file]").setInputFiles({
@@ -202,14 +202,14 @@ test("entire flight log survives export, reset, import and reload", async ({
   await button("Close dialog").click();
   await button("Replay missions").click();
   await page
-    .getByRole("button", { name: /01 The Candidate Database REPLAY/ })
+    .getByRole("button", { name: /01 The Applicants REPLAY/ })
     .click();
   await expect(
-    page.getByRole("heading", { name: "The Candidate Database" }),
+    page.getByRole("heading", { name: "The Applicants" }),
   ).toBeVisible();
   await page.reload();
   await button("Continue").click();
-  await expect(page.getByRole("heading",{name:"The Candidate Database"})).toBeVisible();
+  await expect(page.getByRole("heading",{name:"The Applicants"})).toBeVisible();
   await page.setViewportSize({width:390,height:844});
   await expect(page.getByLabel("SQL query")).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
