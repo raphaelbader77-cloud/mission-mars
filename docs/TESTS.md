@@ -2,34 +2,36 @@
 
 ## Zweisprachige Abschlussmissionen
 
-Der automatisierte Katalogvergleich prüft 753 Texte auf vorhandene deutsche Fassungen, Schweizer Orthografie und übereinstimmende Platzhalter. Darunter sind die Aufgaben, Dialoge und Hinweise aller 21 Missionen, die zehn SQL-Handbucheinträge, die Filmtexte, die alte Endabnahme und 398 Meldungen für Oberfläche, Tutorial, Rückmeldungen und Wortschatz. SQL-Beispiele, Datenbankwerte und Eigennamen werden in beiden Sprachen gemeinsam verwendet.
+Der automatisierte Katalogvergleich prüft 814 Texte auf vorhandene deutsche Fassungen, Schweizer Orthografie und übereinstimmende Platzhalter. Darunter sind die Aufgaben, Dialoge und Hinweise aller 21 Missionen, die zehn SQL-Handbucheinträge, die Filmtexte, die alte Endabnahme und 462 Meldungen für Oberfläche, Tutorial, Rückmeldungen und Wortschatz. SQL-Beispiele, Datenbankwerte und Eigennamen werden in beiden Sprachen gemeinsam verwendet.
 
 Der Chromium-Test in `tests/bilingual.spec.js` startet mit `de-CH`, wechselt im Menü, in den Einstellungen, im Film, im Rundgang, in den Abschlussmissionen und im Rezeptbuch die Sprache. Er reicht die Crewberichte in umgekehrter Reihenfolge ein, lädt den Spielstand nach dem ersten Bericht und später mit einer halbfertigen Schleusendichtung neu und prüft die Übergabe an die Startleitung. Die Bildschirmaufnahmen im README stammen aus diesem Durchlauf. Der Pages-Workflow wiederholt den Test am öffentlichen Einstiegspunkt. Die regulären Browserdurchläufe testen zusätzlich beide Kapitel auf Englisch, die gesperrte Release-Konfiguration und den Export/Import älterer Spielstände.
+
+Zwei vollständige reguläre Durchläufe in `tests/expedition.spec.js` beginnen auf einem leeren Spielstand, einer auf Deutsch und einer auf Englisch. Beide erreichen über alle 21 Missionen die Startfreigabe und laden danach den abgeschlossenen Spielstand erneut. Die letzten zwei Systeme verwenden drei gemeinsam hergestellte Platinen. Der Integrationstest prüft zusätzlich falsche Mengenverhältnisse, ungenügenden Vorrat, die Qualitätsgrenze 30, das Verbot einer frühen Startfreigabe und den einmaligen Verbrauch der neuen Dichtung. Die Browserprüfungen laufen in Chromium auf Desktop- und simulierten Mobilgrössen.
 
 ## Durchgeführte Prüfungen
 
 | Bereich | Durchführung | Beobachtung |
 |---|---|---|
 | Machbarkeit | Separater Browserprototyp, Erststart und Reload | Pyodide validierte die Zeilen in Python. PGlite meldete SQLSTATE 42601 nach absichtlich falschem SQL. Die Folgeabfrage war erfolgreich. Zwei zusammen gespeicherte Zähler blieben nach Reload konsistent. |
-| Python-Modell | Sechs unittest-Tests | Sperren, Importvalidierung, Reihenfolge, NULL, Typen, Dubletten und Inhaltsreferenzen bestanden. |
-| SQL und Laufzeitgrenze | Node-Test mit echtem Pyodide und PGlite | Der gemeinsame Node-Testlauf für beide Kapitel bestand mit 19 gezählten Tests. Neun SQL-Missionen wurden jeweils mit neun Eingaben geprüft. |
+| Python-Modell | Acht unittest-Tests | Sperren, Importvalidierung, Reihenfolge, NULL, Typen, Dubletten und Inhaltsreferenzen bestanden. |
+| SQL und Laufzeitgrenze | Node-Test mit echtem Pyodide und PGlite | Der gemeinsame Node-Testlauf für beide Kapitel bestand mit 22 gezählten Tests. Neun SQL-Missionen wurden jeweils mit neun Eingaben geprüft. |
 | Spielbarkeit | Interaktiver Chromium-Durchlauf gegen den statisch ausgelieferten Produktionsbuild unter `/mission-mars/` | Bildfolge ohne Szeneüberschriften, Begrüssung, sieben Tutorialschritte, neun SQL-Aufgaben, drei Übertragungen und den Abschlussbildschirm mit vier Rollen erreicht. |
-| Sicherung und Wiederaufnahme | Separater automatisierter Chromium-Durchlauf | Pilot auf James Wilson gewechselt, Ton ausgeschaltet, JSON heruntergeladen, Fortschritt zurückgesetzt und dieselbe Datei importiert. Nach Reload erschienen derselbe Pilot und ausgeschalteter Ton. |
+| Sicherung und Wiederaufnahme | Separater automatisierter Chromium-Durchlauf | Sechs bestätigte Crewmitglieder geprüft, Ton ausgeschaltet, JSON heruntergeladen, Fortschritt zurückgesetzt und dieselbe Datei importiert. Nach Reload erschienen dieselbe Crew und die gespeicherte Toneinstellung. |
 | Wiederholung | Abgeschlossene Mission über Mission directory geöffnet | Der Editor öffnete die gewählte Leseaufgabe erneut, auch nach Reload und Continue. Ein ungültiger JSON-Import wurde abgewiesen; der vorhandene Spielstand blieb erhalten. |
 | Darstellung | Chromium mit Desktop-, Tablet- und Smartphone-Viewport | Bei 390 und 768 CSS-Pixeln waren das Hauptmenü und der durchsuchbare Guide bedienbar. Bei 390 Pixeln blieb auch der SQL-Editor sichtbar. Die Seite hatte keinen horizontalen Überlauf. |
-| Grafiken, Schriften und Ton | Lokale Bild- und Schriftdateien, Web Audio und SFX-Schalter geprüft | Titelgrafik sowie die vier Crew-Sprites wurden geladen. Die Schriftdateien für Barlow, IBM Plex Mono und Press Start 2P waren verfügbar. Chromium startete die Oszillatoren für die Spielsignale. Bei ausgeschaltetem Ton blieb der nächste Klick stumm. |
+| Grafiken, Schriften und Ton | Lokale Bild- und Schriftdateien, Web Audio und SFX-Schalter geprüft | Titelgrafik sowie die sechs Crew-Sprites wurden geladen. Die Schriftdateien für Barlow, IBM Plex Mono und Press Start 2P waren verfügbar. Chromium startete die Oszillatoren für die Spielsignale. Bei ausgeschaltetem Ton blieb der nächste Klick stumm. |
 | Build | `npm run build` | Vite erzeugte zwei statische HTML-Einstiege, lokale WASM-Dateien, Editor- und Worker-Bundles sowie die Assets. |
-| Browserfehler und Pfade | Sechs Playwright-Tests gegen den gebauten Produktions-Unterpfad `/mission-mars/` | Die Tests beobachten fehlgeschlagene Anfragen, HTTP-Fehler, JavaScript- und Konsolenfehler und HTTP-Anfragen ausserhalb des Unterpfads. |
+| Browserfehler und Pfade | Chromium-Tests gegen den gebauten Produktions-Unterpfad `/mission-mars/` | Die Tests beobachten fehlgeschlagene Anfragen, HTTP-Fehler, JavaScript- und Konsolenfehler und HTTP-Anfragen ausserhalb des Unterpfads. |
 
 Die neun Prüfungen je SQL-Mission umfassen eine leere Eingabe, einen Syntaxfehler, einen Schreibversuch, eine falsche Spalte im Ergebnis, eine unbekannte Spalte, ein inhaltlich falsches Ergebnis, die Referenzlösung, eine gleichwertige Alternative und abweichende Formatierung. Zusätzliche Prüfungen decken fest codierte IDs, Mehrfachanweisungen, Funktionsaufrufe und den Zugriff auf andere Tabellen ab. Die erste Mission beginnt im SQL-Editor. Ein separater Browsertest prüft auf einem Smartphone-Viewport das Überspringen, Wiederholen und automatische Starten der Tour, auch nach einem vorherigen Spiel.
 
 Der Browsertest verwendet die normale Editor-Tastenkombination, alle drei Hilfestufen, die heruntergeladene Datei und das Datei-Eingabefeld für den Import. Die akustische Qualität auf physischen Lautsprechern wurde nicht gemessen.
 
-## Werft und Startfreigabe
+## Montagehalle und Startfreigabe
 
 Der Integrationstest spielt alle zwölf Werftaufträge mit Pyodide und PGlite durch. Er prüft Grenzfälle für Wildcards und Qualitätswerte, gleichwertige Abfragen, fehlerhafte Schreibaufträge, Bestandsmangel, doppelte und verteilte Zutaten, Rollback eines fehlerhaften Stapels und die Sperre für den Einbau fehlender Systeme. Ein zweiter Aufbau vertauscht die Reihenfolge von Navigation und Lebenserhaltung.
 
-Der Chromium-Test importiert eine abgeschlossene Crew der Version 3, öffnet die Werft und reicht jeden Auftrag am SQL-Editor ein. Er stellt einen Spielstand mit teilweise gefüllter Werkbank aus IndexedDB und aus einer exportierten Datei wieder her, setzt den Missionscheckpoint zurück und erreicht nach der Schlussprüfung die Startfreigabe. Der Test prüft die gemeinsamen Tabellenkarten, die freiwilligen Hinweise, den grünen Erfolgsrahmen, beide Inventarbereiche und die Montageansicht bei 390 CSS-Pixeln. Der Durchlauf von Kapitel 1 startet weiterhin als neues Spiel und erreicht den Crew-Abschluss.
+Der Chromium-Test importiert eine abgeschlossene Crew der Version 3, öffnet die Montagehalle und reicht jeden Auftrag am SQL-Editor ein. Er stellt einen Spielstand mit teilweise gefüllter Werkbank aus IndexedDB und aus einer exportierten Datei wieder her, setzt den Missionscheckpoint zurück und erreicht nach der Schlussprüfung die Startfreigabe. Der Test prüft die gemeinsamen Tabellenkarten, die freiwilligen Hinweise, den grünen Erfolgsrahmen, beide Inventarbereiche und die Montageansicht bei 390 CSS-Pixeln. Der Durchlauf von Kapitel 1 startet weiterhin als neues Spiel und erreicht den Crew-Abschluss.
 
 Ein zusätzlicher Kompatibilitätstest importierte einen echten Export aus der vorherigen Werft-Version. Aus einer bereits eingelegten Einheit Kupfer und zwei neuen Einheiten Lithium entstand eine Batterie. Nach dem Neuladen standen 29 Kupfer, 10 Lithium und genau eine Batterie im Inventar. Bei 320, 390 und 768 CSS-Pixeln liess sich das Rezeptbuch ohne horizontalen Überlauf öffnen.
 
@@ -37,11 +39,11 @@ Ein zusätzlicher Kompatibilitätstest importierte einen echten Export aus der v
 
 ## Entwicklermodus
 
-Der Playtest-Build läuft beim Browsertest auf einem zweiten lokalen Port. Alle 21 Missionen werden in wechselnder Reihenfolge direkt geöffnet und jeweils über den SQL-Editor abgeschlossen. Im letzten Werftauftrag sind die drei Systeme eingebaut, die Abnahme steht aus und die letzte Lieferung fehlt. Der Test prüft auch die verbrauchten Rohstoffe.
+Der Playtest-Build läuft beim Browsertest auf einem zweiten lokalen Port. Alle 21 Missionen werden in wechselnder Reihenfolge direkt geöffnet und jeweils über den SQL-Editor abgeschlossen. Im letzten Bauauftrag sind die drei Systeme eingebaut. Die neu geprüfte Ersatzdichtung hat Qualität 15. Nickel liegt im Materiallager, Sarahs zwei Dichtungskits sind noch nicht erfasst. Der Test prüft auch die verbrauchten Rohstoffe.
 
 Ein zweiter Durchlauf verwendet einen gespeicherten regulären Werftauftrag mit einer Einheit Kupfer auf der Werkbank. Zwei Tabs auf demselben Ursprung verwenden parallel ihre eigenen Datenbanken. Beide Intros, Neustart, Wechsel zwischen Kapiteln, Export, Import, Neuladen und Zurücksetzen erhalten die Trennung. Nach dem Ausschalten des Entwicklermodus entspricht der reguläre Export dem ursprünglichen Spielstand.
 
-Beim Produktionsbuild prüft Playwright die ausgegebenen JavaScript-Dateien und öffnet ausdrücklich eine URL mit `?playtest=1`. Von einem neuen Spielstand aus ist genau die erste Mission wählbar. Erst nach ihrer Lösung wird die zweite Mission zugänglich. Der reguläre Spieldurchlauf prüft den späteren Übergang zur Werft.
+Beim Produktionsbuild prüft Playwright die ausgegebenen JavaScript-Dateien und öffnet ausdrücklich eine URL mit `?playtest=1`. Von einem neuen Spielstand aus ist genau die erste Mission wählbar. Erst nach ihrer Lösung wird die zweite Mission zugänglich. Der reguläre Spieldurchlauf prüft den späteren Übergang zur Montagehalle.
 
 ## Wiederholen
 
