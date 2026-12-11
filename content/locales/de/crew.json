@@ -1,129 +1,132 @@
 [
   {
-    "title": "Die Kandidatenkartei",
-    "dialogue": "Während der Evakuierung fiel das Hauptarchiv aus. Eine Sicherung der letzten Bewerbungsrunde ist gerade eingetroffen. Schauen wir nach, was erhalten ist.",
-    "task": "Stell für jede Person die vollständige Akte wieder her.",
+    "title": "Die Bewerber",
+    "dialogue": "Alle Bewerbungen sind in unserer Datenbank gespeichert. Verschaffen wir uns zuerst einen Überblick.",
+    "task": "Zeige alle Bewerber mit ihren vollständigen Daten an.",
     "hints": [
       "Eine vollständige Akte enthält alle erfassten Angaben zu einer Person.",
       "In der Tabellenübersicht siehst du, wo die Bewerbungsakten liegen.",
       "Mit `SELECT *` forderst du alle Spalten an. Ergänze `FROM` und den Tabellennamen."
     ],
-    "reward": "Die Akten sind da. Für die Auswahlkommission brauchen wir jetzt einen kürzeren Bericht."
+    "reward": "25 Bewerber für fünf freie Plätze. Jetzt müssen wir herausfinden, wer am besten für unsere Mission geeignet ist."
   },
   {
-    "title": "Ausweise für die Crew",
-    "dialogue": "Auf jedem Ausweis ist Platz für zwei Angaben. Das Team am Eingang muss wissen, wer vor ihm steht und welchen Beruf die Person ausübt.",
-    "task": "Erstelle pro Person einen Ausweis. Zuerst kommt der Name, danach der Beruf.",
+    "title": "Wer hat sich beworben?",
+    "dialogue": "Bevor wir die Bewerber genauer überprüfen, möchte ich eine einfache Übersicht erstellen. Dafür reichen uns zunächst ihre Namen und Berufe.",
+    "task": "Erstelle eine Liste mit den Namen und Berufen aller Bewerber.",
     "hints": [
       "Welche zwei Angaben aus einer Akte gehören auf den Ausweis?",
       "Schreibe die beiden Spalten nach `SELECT` in der gewünschten Reihenfolge.",
       "Beginne mit `SELECT name, …`. Den Spaltennamen für den Beruf findest du in der Tabellenübersicht."
     ],
-    "reward": "Die Ausweise sind fertig. Jetzt muss die Kommission wissen, welche Berufe vertreten sind."
+    "reward": "Sehr gut. Jetzt wissen wir, wer sich beworben hat und welchen Beruf die einzelnen Personen ausüben. Aber sind auch alle Berufe vertreten, die wir auf dem Mars brauchen?"
   },
   {
-    "title": "Berufe fürs Überleben",
-    "dialogue": "Für die Planung der Station zählen die verschiedenen Berufe. Fünf Menschen mit der gleichen Ausbildung decken immer noch nur einen Beruf ab.",
-    "task": "Melde der Planung alle vertretenen Berufe. Jeder Beruf soll genau einmal erscheinen.",
+    "title": "Haben wir die richtigen Fachkräfte?",
+    "dialogue": "Für unsere Mission brauchen wir mindestens einen Piloten, einen Ingenieur, einen Wissenschaftler und einen Arzt. Bevor wir mit der Auswahl beginnen, müssen wir sicherstellen, dass alle diese Berufe unter den Bewerbern vertreten sind.",
+    "task": "Finde heraus, welche verschiedenen Berufe unter den Bewerbern vertreten sind. Jeder Beruf soll nur einmal angezeigt werden.",
     "hints": [
       "Gesucht sind Tätigkeiten, auch wenn mehrere Menschen denselben Beruf ausüben.",
       "Schau dir die Berufsspalte an. Welche Einträge wiederholen sich?",
       "Setze `DISTINCT` zwischen `SELECT` und die benötigte Spalte."
     ],
-    "reward": "Die Werft kann die verfügbaren Fachrichtungen jetzt mit den Plänen für die erste Station abgleichen."
+    "reward": "Sehr gut! Alle vier Berufe, die wir für unsere erste Expedition benötigen, sind vertreten. Einige der anderen Bewerber könnten für spätere Missionen interessant sein. Doch momentan haben wir nur fünf freie Plätze."
   },
   {
-    "title": "Wer repariert die Pumpe?",
-    "dialogue": "Die Wasserpumpe der Teststation sitzt fest. Auf dem Mars muss jemand so eine Pumpe wieder in Gang bringen können.",
-    "task": "Schick uns die vollständigen Akten aller ausgebildeten Ingenieurinnen und Ingenieure.",
+    "title": "Technische Hilfe",
+    "dialogue": "Auf dem Mars können wir nicht einfach einen Techniker rufen, wenn etwas kaputtgeht. Wir brauchen Ingenieure, die unsere Station aufbauen und unsere Geräte reparieren können.",
+    "task": "Zeige die vollständigen Bewerbungsdaten aller Ingenieure an.",
     "hints": [
       "Wer könnte eine Pumpe reparieren?",
       "Prüfe die englische Schreibweise des Berufs und grenze die Auswahl mit `WHERE` ein.",
       "Beginne mit `SELECT *`. Vergleiche den Beruf mit der Bezeichnung in einfachen Anführungszeichen."
     ],
-    "reward": "Die technischen Akten sind da. Jetzt interessiert die Kommission, wer jahrelange Erfahrung mitbringt."
+    "reward": "Fünf Ingenieure haben sich beworben. Doch eine Ausbildung allein reicht nicht. Auf dem Mars müssen unsere Crewmitglieder auch schwierige Probleme selbstständig lösen können. Deshalb schauen wir uns als Nächstes die Berufserfahrung an."
   },
   {
     "title": "Erfahrung zählt",
-    "dialogue": "Eine Antwort von der Erde kann Minuten brauchen. Für den selbstständigen Dienst kommen alle mit mindestens acht Jahren Erfahrung infrage.",
-    "task": "Schick die vollständigen Akten aller Personen, die selbstständig Dienst leisten können.",
+    "dialogue": "Auf dem Mars können wir bei Problemen nicht auf schnelle Hilfe von der Erde hoffen. Unsere Crew muss schwierige Situationen selbstständig bewältigen können. Deshalb setzen wir für diese Expedition mindestens acht Jahre Berufserfahrung voraus.",
+    "task": "Zeige die vollständigen Bewerbungsdaten aller Personen mit ausreichend Berufserfahrung an.",
     "hints": [
       "Genau acht Jahre reichen aus.",
       "Vergleiche die Berufserfahrung mit dem geforderten Mindestwert.",
       "Mit einer Bedingung wie `experience >= …` zählt der Grenzwert mit."
     ],
-    "reward": "Die erfahrenen Fachkräfte stehen fest. Kläre jetzt, wer für den Abflug verfügbar ist."
+    "reward": "Gut, jetzt wissen wir, welche Bewerber genügend Erfahrung mitbringen. Allerdings stehen nicht alle für unsere Expedition zur Verfügung. Einige haben bereits andere Verpflichtungen."
   },
   {
-    "title": "Bereit für den Vortrupp",
-    "dialogue": "Der Vortrupp braucht technische Verstärkung. Die Stelle erfordert fünf Jahre Erfahrung. Wer anderswo gebunden ist, kann nicht mit.",
-    "task": "Gib der Direktorin die vollständigen Akten aller Personen, die diese Ingenieursstelle übernehmen können.",
+    "title": "Wer kann mitfliegen?",
+    "dialogue": "Einige unserer Ingenieure arbeiten bereits an anderen Projekten und können uns deshalb nicht zum Mars begleiten. Wir müssen herausfinden, welche Ingenieure genügend Erfahrung haben und für unsere Expedition verfügbar sind.",
+    "task": "Zeige die vollständigen Bewerbungsdaten aller verfügbaren Ingenieure mit mindestens acht Jahren Berufserfahrung an.",
     "hints": [
       "Drei Angaben entscheiden über die Eignung.",
       "Prüfe Beruf, Erfahrung und Verfügbarkeit gemeinsam.",
       "Verbinde drei Bedingungen mit `AND`. Die Verfügbarkeit wird als `TRUE` oder `FALSE` gespeichert."
     ],
-    "reward": "Die engere Auswahl liegt auf dem Tisch. Einen Moment, die Bodenstation schaltet sich ein."
+    "reward": "Sehr gut! Wir haben geeignete Ingenieure gefunden. Bevor wir sie endgültig in unsere Crew aufnehmen, müssen wir noch ihre medizinische Freigabe überprüfen. Doch zuerst kümmern wir uns um die anderen benötigten Fachkräfte."
   },
   {
-    "title": "Zwei Teams, eine Station",
-    "dialogue": "Die Bodenstation hat das Startfenster vorverlegt. Labor und Krankenstation teilen sich einen Raum. Beide Teams brauchen Zugang.",
-    "task": "Schick die vollständigen Akten aller Fachkräfte aus Wissenschaft oder Medizin.",
+    "title": "Forschung und Medizin",
+    "dialogue": "Unsere Ingenieure werden sich um den Aufbau der Station kümmern. Doch wir müssen den Mars auch erforschen, um beispielsweise Wasser und andere Ressourcen zu finden. Ausserdem brauchen wir medizinische Versorgung, falls jemand krank wird oder sich verletzt.",
+    "task": "Zeige die vollständigen Bewerbungsdaten aller Wissenschaftler und Ärzte an.",
     "hints": [
-      "Die Zugehörigkeit zu einem der beiden Teams genügt.",
+      "Beide Berufe können uns helfen.",
       "Vergleiche den Beruf zweimal. Einer der Vergleiche muss zutreffen.",
       "Beginne mit `role = 'Scientist' OR …` und ergänze den zweiten Vergleich."
     ],
-    "reward": "Die Zugänge sind geklärt. Vor der Unterschrift fehlt noch die medizinische Prüfung."
+    "reward": "Sehr gut! Auch für die Forschung und die medizinische Versorgung haben wir mögliche Kandidaten gefunden. Bevor wir unsere Crew zusammenstellen können, müssen wir überprüfen, wer gesundheitlich für eine Reise zum Mars geeignet ist."
   },
   {
-    "title": "Medizinische Freigabe",
-    "dialogue": "Die Flugmedizin hat einen Teil der Untersuchungen abgeschlossen. Die Direktorin will alle getroffenen Entscheidungen sehen, auch die ungünstigen.",
-    "task": "Schick die vollständigen Akten aller Personen, deren medizinische Beurteilung abgeschlossen ist.",
+    "title": "Die medizinische Untersuchung",
+    "dialogue": "Eine Reise zum Mars ist körperlich sehr anspruchsvoll. Deshalb müssen alle Bewerber eine medizinische Untersuchung durchlaufen. Bei einigen steht das Ergebnis noch aus. Bevor wir die endgültige Auswahl treffen, möchte ich wissen, bei wem die Untersuchung bereits abgeschlossen ist.",
+    "task": "Zeige die vollständigen Bewerbungsdaten aller Personen an, deren medizinische Untersuchung nicht mehr aussteht.",
     "hints": [
       "Eine abgeschlossene Beurteilung kann unterschiedlich ausfallen.",
       "Suche den Wert für eine offene Beurteilung und schliesse ihn aus.",
       "Mit `NOT (…)` kehrst du einen Vergleich um. Offen heisst hier `'pending'`."
     ],
-    "reward": "Die medizinischen Befunde sind übermittelt. Die Direktorin erwartet die endgültige Auswahl."
+    "reward": "Die medizinischen Ergebnisse liegen vor. Jetzt haben wir alle Informationen, die wir für unsere Entscheidung benötigen. Direktorin Morgan erwartet unsere endgültige Crew-Liste."
   },
   {
-    "title": "Projekt ARES – Die endgültige Crew",
-    "dialogue": "Heute Nacht schliesst die Luftschleuse. Bevor ich die Plätze vergebe, muss ich wissen, welche Berufe wir abdecken und wem ich die erste Wache anvertrauen kann.",
-    "task": "Schick für die Passagierliste alle verfügbaren Personen mit medizinischer Freigabe und mindestens sechs Jahren Erfahrung. Nenne zuerst den Namen, dann den Beruf.",
+    "title": "Die endgültige Crew",
+    "dialogue": "Die Vorbereitungen für unsere Expedition laufen. Doch bevor wir das Raumschiff fertigstellen können, müssen wir wissen, wer uns zum Mars begleitet. Neben dir haben wir noch fünf freie Plätze. Treffen wir die endgültige Auswahl.",
+    "task": "Erstelle die endgültige Crew-Liste.",
     "hints": [
-      "Die Liste selbst ist kurz. Jede Person muss aber alle drei Flugbedingungen erfüllen.",
-      "Wähle die zwei Angaben für den Ausweis. Prüfe dann Verfügbarkeit, medizinische Freigabe und Erfahrung.",
-      "Verbinde die drei Prüfungen mit `AND`. Sechs Jahre reichen aus. Die Freigabe heisst `'cleared'`."
+      "Welche vier Berufe braucht die Crew?",
+      "Zeige Namen und Berufe. Alle müssen die drei Flugbedingungen erfüllen.",
+      "Setze die Berufe in Klammern. Ergänze die weiteren Bedingungen mit `AND`."
     ],
-    "reward": "Die Besatzung steht. Projekt ARES hat sein Expeditionsteam. Gute Arbeit!",
+    "reward": "Sechs Plätze, sechs Personen. Die Crew steht fest. Alex erwartet dich in der Montagehalle.",
     "reports": [
       {
-        "label": "Berufe an Bord",
-        "task": "Welche Berufe stehen heute Abend zur Verfügung? Nenne jeden Beruf einmal. Zähle nur verfügbare Personen mit medizinischer Freigabe.",
+        "label": "Verfügbare Fachkräfte",
+        "task": "Zeige die Berufe dieser Bewerber an, ohne Wiederholungen.",
         "hints": [
-          "Gesucht sind Berufe. Mehrere Personen können denselben Beruf haben.",
-          "Prüfe Verfügbarkeit und medizinische Freigabe zusammen.",
-          "Gib nur den Beruf aus. Gleiche Berufe gehören in eine einzige Zeile."
-        ]
+          "Welche Berufe können mitfliegen?",
+          "Überprüfe die drei Flugbedingungen zusammen.",
+          "Zeige jeden Beruf einmal. Genau acht Jahre zählen."
+        ],
+        "dialogue": "Zuerst möchte ich wissen, welche Berufe uns tatsächlich zur Verfügung stehen. Berücksichtige nur Bewerber, die verfügbar sind, eine medizinische Freigabe besitzen und mindestens acht Jahre Berufserfahrung haben."
       },
       {
-        "label": "Erste Wache",
-        "task": "Schick die vollständigen Akten der Fachkräfte aus Flugdienst oder Ingenieurwesen für die erste Wache. Schliesse alle aus, die verhindert sind, keine medizinische Freigabe haben oder weniger als acht Jahre Erfahrung mitbringen.",
+        "label": "Das Raumschiff vorbereiten",
+        "task": "Zeige die vollständigen Bewerbungsdaten der geeigneten Piloten und Ingenieure. Schliesse alle Personen mit weniger als acht Jahren Erfahrung aus und berücksichtige die übrigen Flugbedingungen.",
         "hints": [
-          "Eine Person aus dem Flugdienst oder aus dem Ingenieurwesen kann die Wache übernehmen.",
-          "Fasse die beiden möglichen Berufe zusammen, bevor du die gemeinsamen Anforderungen prüfst.",
-          "Vergleiche die Erfahrung mit acht Jahren. Genau acht Jahre genügen."
-        ]
+          "Wer kann das Schiff bauen oder testen?",
+          "Gruppiere die zwei Berufe vor den drei Flugbedingungen.",
+          "Setze die beiden Alternativen in Klammern. Acht Jahre genügen."
+        ],
+        "dialogue": "Bevor wir abfliegen können, müssen wir unser Raumschiff fertigstellen und testen. Dafür brauchen wir unsere Piloten und Ingenieure. Ich möchte mir die vollständigen Bewerbungen dieser Personen ansehen."
       },
       {
-        "label": "Passagierliste",
-        "task": "Schick für die Passagierliste alle verfügbaren Personen mit medizinischer Freigabe und mindestens sechs Jahren Erfahrung. Nenne zuerst den Namen, dann den Beruf.",
+        "label": "Die Crew bestätigen",
+        "task": "Erstelle die endgültige Crew-Liste.",
         "hints": [
-          "Die Liste selbst ist kurz. Jede Person muss aber alle drei Flugbedingungen erfüllen.",
-          "Wähle die zwei Angaben für den Ausweis. Prüfe dann Verfügbarkeit, medizinische Freigabe und Erfahrung.",
-          "Verbinde die drei Prüfungen mit `AND`. Sechs Jahre reichen aus. Die Freigabe heisst `'cleared'`."
-        ]
+          "Welche vier Berufe braucht die Crew?",
+          "Zeige Namen und Berufe. Alle müssen die drei Flugbedingungen erfüllen.",
+          "Setze die Berufe in Klammern. Ergänze die weiteren Bedingungen mit `AND`."
+        ],
+        "dialogue": "Wir haben alles überprüft. Jetzt können wir unsere Crew zusammenstellen. Zur Erinnerung: Für diese erste Expedition benötigen wir Piloten, Ingenieure, Wissenschaftler und Ärzte. Alle müssen unsere drei Anforderungen erfüllen. Erstelle die endgültige Namens- und Berufsliste, damit wir die Besatzung offiziell bekannt geben können."
       }
     ]
   }

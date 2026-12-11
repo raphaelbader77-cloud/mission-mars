@@ -14,7 +14,7 @@ MISSIONS = json.loads((ROOT / "content/missions.json").read_text())
 
 class DomainTests(unittest.IsolatedAsyncioTestCase):
     def test_save_contract(self):
-        state = GameState(started=True, completed=9, current=4, pilot="wilson", intro_seen=True)
+        state = GameState(started=True, completed=9, current=4, pilot="brown", crew_ids=[1,2,4,6,11], intro_seen=True)
         self.assertEqual(GameState.restore(state.pack(), 9), state)
         for changes in [{"completed": 11}, {"current": False}, {"pilot":"chen"}, {"started":False}, {"intro_seen":False}]:
             changed = state.pack()
@@ -29,11 +29,13 @@ class DomainTests(unittest.IsolatedAsyncioTestCase):
                               intro_seen=True,pilot="wilson" if completed == 10 else "")
             payload = state.pack()
             payload["version"] = 1
+            payload["roster"] = "ares-13-v1"
+            del payload["state"]["crew_ids"]
             for key in ("tour_seen", "intro_frame", "pending_film", "volume"):
                 del payload["state"][key]
             new = GameState.restore(payload,9)
             self.assertEqual((new.completed,new.current,new.pilot),
-                             (max(0,completed-1),max(1,current-1),state.pilot))
+                             (max(0,completed-1),max(1,current-1),"brown" if completed==10 else ""))
             self.assertEqual(GameState.restore(new.pack(),9),new)
 
     def test_version_two_and_cinematic_saves(self):
@@ -81,6 +83,32 @@ class DomainTests(unittest.IsolatedAsyncioTestCase):
         actual["rows"] = data["rows"]
         actual["columns"] = [["role",23]]
         self.assertEqual(validator.assess(mission,report)["status"],"review")
+
+    def test_applicant_selection_and_warehouse_edges(self):
+        from collections import Counter
+        applicants = json.loads((ROOT / "content/roster.json").read_text())
+        self.assertEqual(Counter(r[2] for r in applicants), {
+            "Engineer":5,"Pilot":4,"Scientist":4,"Doctor":3,"Architect":2,
+            "Teacher":2,"Journalist":1,"Biologist":2,"Cook":2})
+        eligible = [r for r in applicants if r[3]>=8 and r[4] and r[5]=="cleared"]
+        flight = [r[1] for r in eligible if r[2] in ("Engineer","Scientist","Doctor","Pilot")]
+        self.assertEqual(set(flight),{"Alex Chen","Sarah Miller","Oliver Brown","Maya Reyes","Daniel Kim"})
+        self.assertGreater(len(eligible),len(flight))
+        self.assertEqual({r[5] for r in applicants},{"cleared","pending","rejected"})
+        items = json.loads((ROOT / "content/engineering.json").read_text())["warehouse"]
+        self.assertTrue({0,29,30,84,85,95,96,100} <= {r[2] for r in items})
+        self.assertTrue({"NS","NS2","NS7","NS12"} <= {r[3] for r in items})
+        self.assertTrue(any("Solar" in row[0][1:] for row in items))
+        for name,_,_,_ in items:
+            if name != "Circuit Board":
+                self.assertTrue((ROOT / "public/art/equipment" / (name.lower().replace(" ","-")+".png")).is_file())
+
+    def test_ambiguous_recipes_do_not_produce_stock(self):
+        from engineering import RecipeBook
+        recipes = [dict(product=part,material="Glass",quantity=n) for part,n in [("Lens",1),("Window",2)]]
+        product, quantity, message = RecipeBook(recipes).match([dict(material="Glass",quantity=2)],{"Glass":2})
+        self.assertEqual((product,quantity),(None,0))
+        self.assertIn("more than one recipe",message)
 
     def test_content_references(self):
         guide = json.loads((ROOT / "content/guide.json").read_text())

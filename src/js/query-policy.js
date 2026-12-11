@@ -104,19 +104,19 @@ export function analyse(input) {
     (s.distinct && s.distinct !== "distinct" && s.distinct !== "all")
   )
     guard(
-      "Use a single SELECT on astronauts. This chapter supports filtering, DISTINCT and sorting.",
+      "Use a single SELECT on applicants. This chapter supports filtering, DISTINCT and sorting.",
     );
   const source = s.from?.[0];
   if (
     s.from?.length !== 1 ||
     source.type !== "table" ||
-    source.name.name !== "astronauts" ||
+    !["applicants","crew"].includes(source.name.name) ||
     source.name.schema ||
     source.join ||
     Object.keys(source).some((k) => !["type", "name"].includes(k))
   )
     guard(
-      "Read from the astronauts table. Other tables and joins are locked in this chapter.",
+      "Read from applicants or crew. Use one table at a time.",
     );
   if (!s.columns?.length || s.columns.length > 12)
     guard("Select between one and twelve roster fields.");
@@ -130,7 +130,7 @@ export function analyse(input) {
   for (const item of s.orderBy ?? []) checkExpression(item.by);
   // Execute the checked tree. SQL comments or extra input cannot change its meaning.
   return {
-    sql: toSql.statement(s),
+    sql: toSql.statement(s), table: source.name.name,
     distinct: s.distinct === "distinct",
     projected: s.columns.map((c) => c.expr.name),
   };

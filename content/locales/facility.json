@@ -9,11 +9,11 @@
   ],
   "yard.tutorials": [
     "Engineering tutorials",
-    "Rundgänge durch die Werft"
+    "Rundgänge durch die Montagehalle"
   ],
   "yard.guide": [
     "Engineering SQL guide",
-    "SQL-Handbuch der Werft"
+    "SQL-Handbuch der Montagehalle"
   ],
   "yard.guideEmpty": [
     "Use SELECT and WHERE to inspect material records.",
@@ -153,7 +153,7 @@
   ],
   "assembly.art": [
     "ARES spacecraft in the engineering bay",
-    "Das ARES-Raumschiff in der Werft"
+    "Das ARES-Raumschiff in der Montagehalle"
   ],
   "assembly.verified": [
     "Verified",
@@ -181,7 +181,7 @@
   ],
   "yard.saved": [
     "Report saved. Engineering is ready for the next operation.",
-    "Bericht gespeichert. Die Werft ist für den nächsten Auftrag bereit."
+    "Bericht gespeichert. Die Montagehalle ist für den nächsten Auftrag bereit."
   ],
   "yard.added": [
     "+{n} added",
@@ -221,7 +221,7 @@
   ],
   "yard.restartAction": [
     "Restart engineering",
-    "Werft neu starten"
+    "Montagehalle neu starten"
   ],
   "crew.newQuestion": [
     "Start a new game?",
@@ -330,5 +330,149 @@
   "chapter.placeStory": [
     "{place}. {story}",
     "{place}. {story}"
+  ],
+  "workshop.applications": [
+    "Applications",
+    "Bewerbungen"
+  ],
+  "workshop.material.storage": [
+    "Material storage",
+    "Materiallager"
+  ],
+  "workshop.equipment.warehouse": [
+    "Equipment warehouse",
+    "Lagerhalle"
+  ],
+  "workshop.recipe.book": [
+    "Recipe Book",
+    "Rezeptbuch"
+  ],
+  "workshop.quality": [
+    "Quality",
+    "Qualität"
+  ],
+  "workshop.delivery": [
+    "Delivery",
+    "Lieferung"
+  ],
+  "workshop.enough.materials": [
+    "Enough materials",
+    "Genügend Material"
+  ],
+  "workshop.materials.missing": [
+    "Materials missing",
+    "Es fehlt Material"
+  ],
+  "workshop.cleared": [
+    "Cleared",
+    "Freigegeben"
+  ],
+  "workshop.air.leak.launch.on.hold": [
+    "Air leak · Launch on hold",
+    "Luftleck · Start gesperrt"
+  ],
+  "workshop.new.seal.fitted.pressure.stable": [
+    "New seal fitted · Pressure stable",
+    "Neue Dichtung eingebaut · Druck stabil"
+  ],
+  "workshop.0.29.unusable.30.84.needs.repair.85.95.check.again.96.100.ready.to.use": [
+    "0–29 · Unusable / 30–84 · Needs repair / 85–95 · Check again / 96–100 · Ready to use",
+    "0–29 · Unbrauchbar / 30–84 · Reparatur nötig / 85–95 · Erneut prüfen / 96–100 · Einsatzbereit"
+  ],
+  "workshop.experience.is.in.years.medical.results.cleared.fit.to.fly.pending.waiting.reject": [
+    "Experience is in years. Medical results: cleared = fit to fly, pending = waiting, rejected = unfit to fly.",
+    "Erfahrung in Jahren. Medizinisches Ergebnis: cleared = für den Flug freigegeben, pending = Ergebnis steht aus, rejected = keine Freigabe."
+  ],
+  "workshop.applications.applicants.holds.everyone.who.applied.crew.crew.holds.the.people.wh": [
+    "Applications (applicants) holds everyone who applied. Crew (crew) holds the people who will fly. Your seat is already confirmed.",
+    "Unter Bewerbungen (applicants) siehst du alle Bewerber. Unter Crew (crew) stehen die bestätigten Mitglieder. Dein Platz ist bereits gesichert."
+  ],
+  "workshop.your.workplace": [
+    "Your workplace",
+    "Dein Arbeitsplatz"
+  ],
+  "workshop.material.storage.inventory.holds.materials.for.building.the.equipment.warehouse.": [
+    "Material storage (inventory) holds materials for building. The equipment warehouse (warehouse) holds recovered parts that still need checking.",
+    "Im Materiallager (inventory) liegen Materialien für den Bau. In der Lagerhalle (warehouse) liegen geborgene Bauteile, die wir noch prüfen müssen."
+  ],
+  "workshop.building.the.ship": [
+    "Building the ship",
+    "Das Raumschiff bauen"
+  ],
+  "workshop.crafting.station.crafting.holds.the.ingredients.you.enter.recipe.book.recipes.sh": [
+    "Crafting Station (crafting) holds the ingredients you enter. Recipe Book (recipes) shows what each part needs. Spacecraft (spacecraft) shows which systems are installed and checked.",
+    "In die Crafting Station (crafting) trägst du Zutaten ein. Im Rezeptbuch (recipes) steht, was jedes Teil braucht. Unter Raumschiff (spacecraft) siehst du, welche Systeme eingebaut und geprüft sind."
+  ],
+  "workshop.read.the.recipe": [
+    "Read the recipe",
+    "Rezept lesen"
+  ],
+  "workshop.each.recipe.shows.a.product.and.the.amount.of.every.ingredient.it.needs": [
+    "Each recipe shows a product and the amount of every ingredient it needs.",
+    "Jedes Rezept zeigt ein Produkt und die benötigte Menge jeder Zutat."
+  ],
+  "workshop.check.material.storage": [
+    "Check material storage",
+    "Materiallager prüfen"
+  ],
+  "workshop.compare.the.recipe.with.the.materials.you.have.only.material.storage.supplies.th": [
+    "Compare the recipe with the materials you have. Only material storage supplies the Crafting Station.",
+    "Vergleiche das Rezept mit deinem Vorrat. Die Crafting Station verwendet nur Material aus dem Materiallager."
+  ],
+  "workshop.enter.the.ingredients": [
+    "Enter the ingredients",
+    "Zutaten eintragen"
+  ],
+  "workshop.use.insert.into.crafting.this.example.shows.how.to.make.a.metal.frame.it.does.no": [
+    "Use INSERT INTO crafting. This example shows how to make a metal frame. It does not use any of your materials.",
+    "Mit INSERT INTO crafting trägst du die Zutaten ein. Hier siehst du ein Beispiel für einen Metallrahmen. Beim Anschauen wird kein Material verbraucht."
+  ],
+  "workshop.automatic.manufacturing": [
+    "Automatic manufacturing",
+    "Automatische Herstellung"
+  ],
+  "workshop.when.the.recipe.matches.the.station.takes.the.materials.adds.the.new.part.to.sto": [
+    "When the recipe matches, the station takes the materials, adds the new part to storage and clears the tray. The item pictures and receipt show what changed. You do not need to update your material storage yourself. The Crafting Station does this automatically.",
+    "Sobald das Rezept stimmt, verbraucht die Station die Zutaten, legt das neue Teil ins Materiallager und leert die Eingabe. Die Bilder und die Rückmeldung zeigen dir die Änderung. Du musst das Materiallager nicht selbst aktualisieren. Das übernimmt die Crafting Station automatisch."
+  ],
+  "workshop.part.n.manufactured": [
+    "{part} × {n} manufactured.",
+    "{part} × {n} hergestellt."
+  ],
+  "workshop.check.the.ingredient.quantities.for.part.stock.is.unchanged": [
+    "Check the ingredient quantities for {part}. Stock is unchanged.",
+    "Prüfe die Mengen für {part}. Dein Vorrat bleibt gleich."
+  ],
+  "workshop.these.ingredients.match.more.than.one.recipe.check.the.recipe.book": [
+    "These ingredients match more than one recipe. Check the Recipe Book.",
+    "Die Zutaten passen zu mehreren Rezepten. Prüfe das Rezeptbuch."
+  ],
+  "workshop.ready.to.install.part": [
+    "Ready to install: {part}",
+    "Bereit zum Einbau: {part}"
+  ],
+  "workshop.still.needed.for.part.parts": [
+    "Still needed for {part}: {parts}",
+    "Für {part} fehlt noch: {parts}"
+  ],
+  "workshop.ingredients.ready.for.part": [
+    "Ingredients ready for {part}",
+    "Alle Zutaten für {part} sind bereit."
+  ],
+  "workshop.read.from.applicants.or.crew.use.one.table.at.a.time": [
+    "Read from applicants or crew. Use one table at a time.",
+    "Lies aus applicants oder crew. Nutze eine Tabelle pro Abfrage."
+  ],
+  "workshop.repair.progress": [
+    "Repair progress",
+    "Stand der Reparatur"
+  ],
+  "backup.message": [
+    "Earlier save updated. Completed missions are kept. The new crew rules apply to the final selection.",
+    "Dein früherer Spielstand wurde übernommen. Abgeschlossene Missionen bleiben erhalten. Für die endgültige Auswahl gelten die neuen Flugbedingungen."
+  ],
+  "backup.download": [
+    "Download original save",
+    "Ursprünglichen Spielstand herunterladen"
   ]
 }

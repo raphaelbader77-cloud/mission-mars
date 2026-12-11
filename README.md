@@ -1,6 +1,6 @@
 # Mission Mars
 
-Mission Mars ist ein SQL-Adventure auf Englisch und Deutsch für den Informatikunterricht und ein Projekt von zwei Schülern eines Schweizer Gymnasiums. Im Jahr 2187 sind grosse Teile der Erde durch Umweltverschmutzung unbewohnbar geworden. Als Mission Systems Officer wählst du mit NOVA die vierköpfige Besatzung für die erste dauerhafte Marskolonie von Project ARES aus. Kapitel 1 enthält eine interaktive Einführung und neun Aufgaben mit echten PostgreSQL-Abfragen. In Kapitel 2 baust du mit Alex Chen in zwölf weiteren Missionen das Raumschiff.
+Mission Mars ist ein SQL-Adventure auf Englisch und Deutsch für den Informatikunterricht und ein Projekt von zwei Schülern eines Schweizer Gymnasiums. Im Jahr 2187 sind grosse Teile der Erde durch Umweltverschmutzung unbewohnbar geworden. Als Mission Systems Officer wählst du mit NOVA fünf weitere Personen aus 25 Bewerbungen für die erste dauerhafte Marskolonie von Project ARES aus. Kapitel 1 enthält eine interaktive Einführung und neun Aufgaben mit echten PostgreSQL-Abfragen. In Kapitel 2 baust du mit Alex Chen in zwölf weiteren Missionen das Raumschiff.
 
 ## Sofort spielen
 
@@ -14,21 +14,23 @@ Zum lokalen Spielen zuerst `npm ci` und `npm run build` im Projektordner ausfüh
 
 Oben in der Konsole kannst du jederzeit zwischen **English** und **Deutsch** wechseln, auch während eines Rundgangs oder einer Übertragung. Beim ersten Besuch entscheidet die Browsersprache. Im SQL-Handbuch erklärt ein Wortschatz die englischen Datenbankwerte. Beide Sprachen verwenden dieselben Tabellen, Rezepte und Spielstände.
 
-In **Projekt ARES – Die endgültige Crew** prüfst du die Berufsabdeckung und die erste Wache in beliebiger Reihenfolge. Beide Berichte führen zur unterschriebenen Passagierliste. In **Unsere Zukunft – Die Endabnahme** prüfst du die Ausrüstung, bereinigst den Lagerbestand und fertigst eine Schleusendichtung. Erst die geprüften Systeme und das tatsächlich gefertigte Ersatzteil ermöglichen die Übergabe. Die Prüfliste zeigt, welche Aufgaben noch offen sind.
+In **Die endgültige Crew** untersuchst du die verfügbaren Berufe und die Personen, die das Schiff vorbereiten können. Deine abschliessende Liste füllt die fünf freien Plätze. In **Ein unerwartetes Problem** fällt beim Drucktest die Luftschleuse aus. Du prüfst die Ersatzteile, erfasst Sarahs Lieferung und stellst eine passende Dichtung her. Erst wenn sie eingebaut ist und die Systeme geprüft sind, kann die sechsköpfige Crew starten.
 
 | Ansicht | English | Deutsch |
 |---|---|---|
 | Hauptmenü | [Menü](docs/screenshots/menu-en.webp) | [Menü](docs/screenshots/menu-de.webp) |
 | Endgültige Crew | [Crew](docs/screenshots/crew-final-en.webp) | [Crew](docs/screenshots/crew-final-de.webp) |
-| Endabnahme | [Werft](docs/screenshots/inspection-en.webp) | [Werft](docs/screenshots/inspection-de.webp) · [Mobil](docs/screenshots/inspection-mobile-de.webp) |
+| Reparatur der Luftschleuse | [Luftschleuse](docs/screenshots/inspection-en.webp) | [Luftschleuse](docs/screenshots/inspection-de.webp) · [Mobil](docs/screenshots/inspection-mobile-de.webp) |
+| Lagerhalle und Rezeptbuch | [24 Ausrüstungsteile](docs/screenshots/warehouse-items.webp) · [Rezepte](docs/screenshots/engineering-recipes.webp) | [Startfreigabe](docs/screenshots/verified-de.webp) |
+| Druckalarm und Crew | [Warnung in der Montagehalle](docs/screenshots/pressure-alarm.webp) · [Bestätigte Crew](docs/screenshots/chapter-complete.webp) | [Luftschleuse auf dem Handy](docs/screenshots/inspection-mobile-de.webp) |
 
 ## Building the Future spielen
 
-Nach der letzten Übertragung von Kapitel 1 öffnet **Enter Chapter 2** die Werft. Eine bereits gespeicherte Crew kann direkt weiterfliegen. Die ersten fünf Missionen erkunden Lager und Inventar. Auf die letzte Lieferung folgen Bestandskorrektur und Ausschuss. In den Missionen 9–11 entstehen Batterie, Platinen, Rahmen und drei Bordsysteme. Mission 12 übergibt das geprüfte Schiff an die Startkontrolle.
+Nach der letzten Übertragung von Kapitel 1 öffnet **Enter Chapter 2** die Montagehalle. Eine bereits gespeicherte Crew kann direkt weiterfliegen. Die ersten fünf Missionen erkunden Lager und Inventar. Auf die letzte Lieferung folgen Bestandskorrektur und Ausschuss. In den Missionen 9–11 entstehen Batterie, Platinen, Rahmen und drei Bordsysteme. Mission 12 übergibt das geprüfte Schiff an die Startkontrolle.
 
-**Inventory** öffnet den aktuellen Lagerbestand. Unter **Crafting Recipes** stehen die freigegebenen Rezepte mit Mengen und Fehlbeständen. Mit SQL stellst du Zutaten in die Tabelle `crafting`. Eine vollständige Rezeptmenge löst die Herstellung aus. **Restore mission checkpoint** stellt den Zustand am Missionsanfang wieder her. **Restart Chapter 2** bringt die ausgewählte Crew mit frischen Vorräten zurück in die Werft.
+**Inventory** öffnet den aktuellen Lagerbestand. Unter **Crafting Recipes** stehen die freigegebenen Rezepte mit Mengen und Fehlbeständen. Mit SQL stellst du Zutaten in die Tabelle `crafting`. Ein vollständiges Rezept löst die Herstellung aus. Multipliziere alle Zutaten mit derselben ganzen Zahl, um mehrere Teile in einem Auftrag herzustellen. In der Tabellenübersicht zeigen kleine Bilder die Mengen im Materiallager und die Qualität der Ausrüstung. **Restore mission checkpoint** stellt den Zustand am Missionsanfang wieder her. **Restart Chapter 2** bringt die ausgewählte Crew mit frischen Vorräten zurück in die Montagehalle.
 
-Ein erfolgreicher Pull-Request-Build bietet das Archiv **mission-mars-playable-preview** beim Actions-Lauf zum Download an. Entpacken und `python3 play.py` ausführen. Für einen Probelauf ab der Werft lässt sich im Vorschaufenster unter **Settings → Import Save** die mitgelieferte Datei `crew-ready.json` öffnen.
+Ein erfolgreicher Pull-Request-Build bietet das Archiv **mission-mars-playable-preview** beim Actions-Lauf zum Download an. Entpacken und `python3 play.py` ausführen. Für einen Probelauf ab der Montagehalle lässt sich im Vorschaufenster unter **Settings → Import Save** die mitgelieferte Datei `crew-ready.json` öffnen.
 
 ## Bedienung
 
@@ -41,7 +43,7 @@ Ein erfolgreicher Pull-Request-Build bietet das Archiv **mission-mars-playable-p
 | Tabelle untersuchen | **Tables Overview** öffnet in beiden Kapiteln die freigeschalteten Tabellen. Eine Tabelle aufklappen für die Datensätze, **Column information** für Feldtypen und Schlüssel. |
 | Themen nachschlagen | **SQL Guide** durchsucht Erklärungen, Beispiele und typische Fehler |
 | Aufgabe wiederholen | **Chapter Selection** bzw. **Mission directory**, danach eine abgeschlossene Aufgabe auswählen |
-| Besatzung | Nach Mission 9 sind alle vier Rollen besetzt. Der Pilot lässt sich im Abschlussbildschirm wechseln. |
+| Besatzung | Nach Mission 9 sind alle vier Rollen besetzt. Die Tabelle crew enthält jetzt die fünf gewählten Personen und den Spieler. |
 | Sicherung | **Settings → Export Save** speichert JSON. **Import Save** prüft die Datei vor Übernahme. |
 | Ton und Bewegung | Im Einstellungsfenster schaltbar. Die Systemeinstellung für reduzierte Bewegung hat Vorrang. |
 
@@ -121,7 +123,7 @@ Ein Beispiel aus Mission 6 zeigt den Unterschied zwischen einer passenden Person
 
 Vite bündelt JavaScript, CSS und CodeMirror. Im Browser-Worker führt Pyodide die Python-Spielregeln aus. PGlite führt PostgreSQL-Abfragen aus und speichert den Fortschritt in IndexedDB. Der Hoster liefert ausschliesslich statische Dateien aus. Bilder, Schriften und beide WebAssembly-Laufzeiten kommen von derselben Website. Links zu W3Schools sind freiwillige Vertiefungen.
 
-Spielstände sind pro Browserprofil, Website und Installationspfad getrennt. Der Export enthält Fortschritt, Pilot und Einstellungen sowie die Version des unveränderlichen Kapitel-1-Datensatzes. Die restliche Crew und der Lernverlauf sind daraus eindeutig rekonstruierbar. SQL-Entwürfe bleiben nur innerhalb der geöffneten Seite erhalten.
+Spielstände sind pro Browserprofil, Website und Installationspfad getrennt. Der Export enthält Fortschritt, bestätigte Crew-IDs und Einstellungen sowie die Version des unveränderlichen Kapitel-1-Datensatzes. Die restliche Crew und der Lernverlauf sind daraus eindeutig rekonstruierbar. SQL-Entwürfe bleiben nur innerhalb der geöffneten Seite erhalten.
 
 ## Veröffentlichung und Zusammenarbeit
 

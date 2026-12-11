@@ -2,7 +2,7 @@ import { analyse, QueryIssue } from "./query-policy.js";
 import roster from "../../content/roster.json" with { type: "json" };
 
 const schema = `(id INTEGER PRIMARY KEY, name TEXT NOT NULL, role TEXT NOT NULL,
-  experience INTEGER NOT NULL, available BOOLEAN NOT NULL, medical_status TEXT NOT NULL)`;
+  experience INTEGER NOT NULL CHECK(experience >= 0), available BOOLEAN NOT NULL, medical_status TEXT NOT NULL CHECK(medical_status IN ('pending','cleared','rejected')))`;
 const fields = [
   "id",
   "name",
@@ -23,6 +23,11 @@ const calibration = [
   [48, "Hal", "Doctor", 7, false, "pending"],
   [49, "Ida", "Engineer", 6, true, "pending"],
   [50, "Jay", "Pilot", 9, true, "cleared"],
+  [51, "Kai", "Pilot", 7, true, "cleared"],
+  [52, "Luz", "Engineer", 8, true, "rejected"],
+  [53, "Mars", "Cook", 8, true, "cleared"],
+  [54, "Nad", "Engineer", 8, true, "cleared"],
+  [55, "Oli", "Doctor", 8, true, "pending"],
 ];
 export class Database {
   constructor(pg) {
@@ -32,16 +37,18 @@ export class Database {
     await this.pg.transaction(async (tx) => {
       await tx.exec(`CREATE SCHEMA IF NOT EXISTS flight;
         CREATE SCHEMA IF NOT EXISTS calibration;
-        CREATE TABLE IF NOT EXISTS flight.astronauts ${schema};
-        CREATE TABLE IF NOT EXISTS calibration.astronauts ${schema};
+        CREATE TABLE IF NOT EXISTS flight.applicants ${schema};
+        CREATE TABLE IF NOT EXISTS calibration.applicants ${schema};
         CREATE TABLE IF NOT EXISTS public.game_save (id integer primary key, payload jsonb not null);`);
       for (const [schemaName, rows] of [
         ["flight", roster],
         ["calibration", calibration],
       ]) {
+        await tx.exec(`CREATE TABLE IF NOT EXISTS ${schemaName}.crew (id integer PRIMARY KEY, name text NOT NULL, role text NOT NULL);
+          INSERT INTO ${schemaName}.crew VALUES(0,'Player','Mission Systems Officer') ON CONFLICT DO NOTHING`);
         for (const row of rows)
           await tx.query(
-            `INSERT INTO ${schemaName}.astronauts VALUES ($1,$2,$3,$4,$5,$6) ON CONFLICT DO NOTHING`,
+            `INSERT INTO ${schemaName}.applicants VALUES ($1,$2,$3,$4,$5,$6) ON CONFLICT DO NOTHING`,
             row,
           );
       }
@@ -54,13 +61,20 @@ export class Database {
     await this.pg.syncToFs();
     return result;
   }
-  async readSave() {
+  async readSave(id = 1) {
     return (
-      (await this.pg.query("SELECT payload FROM public.game_save WHERE id = 1"))
+      (await this.pg.query("SELECT payload FROM public.game_save WHERE id = $1", [id]))
         .rows[0]?.payload ?? null
     );
   }
   async save(payload, connection = this.pg) {
+    await connection.exec("DELETE FROM flight.crew WHERE id <> 0");
+    const ids = payload.state.crew_ids ?? [];
+    if (ids.length) {
+      const crew = await connection.query("INSERT INTO flight.crew SELECT id,name,role FROM flight.applicants WHERE id=ANY($1::int[]) RETURNING role", [ids]);
+      if (crew.rows.length !== 5 || new Set(crew.rows.map(r=>r.role)).size !== 4)
+        throw new Error("Invalid crew selection.");
+    }
     await connection.query(
       "INSERT INTO public.game_save VALUES (1,$1::jsonb) ON CONFLICT (id) DO UPDATE SET payload=excluded.payload",
       [JSON.stringify(payload)],
@@ -86,16 +100,9 @@ export class Database {
   }
   async inspect() {
     const schema = await this.describe("flight");
-    const data = await this.pg.query(
-      "SELECT * FROM flight.astronauts ORDER BY id",
-      [],
-      { rowMode: "array" },
-    );
-    return {
-      table: "astronauts",
-      columns: schema.astronauts,
-      rows: data.rows,
-    };
+    return Promise.all(["applicants","crew"].map(async table => ({
+      table, columns:schema[table], rows:(await this.pg.query("SELECT * FROM flight."+table+" ORDER BY id",[],{rowMode:"array"})).rows
+    })));
   }
   async evaluate(input, reference) {
     try {
@@ -123,7 +130,7 @@ export class Database {
       });
       // Track source columns separately, so a harmless output alias can still qualify.
       const sources = analysis.projected.flatMap((name) =>
-        name === "*" ? fields : [name],
+        name === "*" ? (analysis.table === "crew" ? fields.slice(0,3) : fields) : [name],
       );
       return { sets, sources, distinct: analysis.distinct };
     } catch (error) {

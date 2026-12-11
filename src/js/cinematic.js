@@ -10,7 +10,7 @@ export function cinematic(state, frame, milestone, replaying) {
   const last = welcome || milestone;
   const next = replaying && last ? "Return" : milestone ? "Continue transmission" : welcome ? "Open workstation" : "Next";
   return `<section class="film framed eng-film" aria-label="Flight transmission">
-    <div class="film-image"><img src="${art(scene.art)}" width="512" height="288" alt="${esc(scene.alt)}"></div>
+    <div class="film-image ${welcome ? "nova-link" : ""}"><img src="${art(scene.art)}" width="512" height="288" alt="${esc(scene.alt)}"></div>
     <div class="film-copy"><p id="frame-title" tabindex="-1">${esc(scene.text.replace("{count}", state.completed))}</p>
     <div class="film-controls"><div class="buttons">${!milestone && frame ? btn("film-back","Back","secondary") : ""}${btn("film-next",next,"primary")}${!milestone && !welcome ? btn("film-skip","Skip Intro","linkbutton") : ""}</div>
     <label>Music <input class="score-volume" aria-label="Music volume" type="range" min="0" max="100" value="${state.volume}"></label></div></div></section>`;

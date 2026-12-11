@@ -101,6 +101,90 @@
       4,
       97,
       "TS1"
+    ],
+    [
+      "Solar Charger",
+      2,
+      100,
+      "SC4"
+    ],
+    [
+      "Portable Solar Lamp",
+      4,
+      84,
+      "PL1"
+    ],
+    [
+      "Sensor Mount",
+      3,
+      85,
+      "NS7"
+    ],
+    [
+      "Pressure Sensor Kit",
+      2,
+      83,
+      "PS4"
+    ],
+    [
+      "Sensor Cable",
+      5,
+      95,
+      "NS"
+    ],
+    [
+      "Oxygen Valve",
+      3,
+      96,
+      "OV3"
+    ],
+    [
+      "Repair Tools",
+      2,
+      30,
+      "RT4"
+    ],
+    [
+      "Steel Bracket",
+      8,
+      78,
+      "BR4"
+    ],
+    [
+      "Worn Fuse",
+      2,
+      29,
+      "WF1"
+    ],
+    [
+      "Broken Relay",
+      1,
+      0,
+      "BR0"
+    ],
+    [
+      "Hatch Seal",
+      1,
+      88,
+      "HS1"
+    ],
+    [
+      "Window Seal",
+      3,
+      92,
+      "WS1"
+    ],
+    [
+      "Pipe Seal",
+      2,
+      87,
+      "PS2"
+    ],
+    [
+      "Power Switch",
+      4,
+      76,
+      "SW1"
     ]
   ],
   "recipes": [
@@ -174,22 +258,22 @@
       [
         "silence",
         "Ruined factories lie silent under a polluted sky.",
-        "The industries that once powered humanity have fallen silent. Resources are scarce. Supply chains have collapsed."
+        "Many factories have closed. New parts are hard to find."
       ],
       [
         "hangar",
         "The unfinished ARES spacecraft rests above a web of scaffolding.",
-        "Deep inside the ARES Engineering Facility stands humanity's last hope. An unfinished spacecraft."
+        "Our ship stands in the ARES assembly hall. It is not ready for the trip to Mars yet."
       ],
       [
         "salvage",
         "An engineer recovers electronics from a broken machine.",
-        "With no factories left to rely on, we must build with what remains. Every component matters."
+        "We recover what we can from old machines. Every part matters."
       ],
       [
         "control",
         "Alex Chen watches the ship from engineering control.",
-        "The engineers are ready. The crew is waiting. It is your responsibility to give them a ship capable of reaching Mars."
+        "Welcome to the assembly hall! I'm Alex Chen, one of the engineers you chose. The ship has a hull, but it still needs power, life support and navigation. Many factories have closed. Together, we'll build the missing systems from the materials we have. Then we'll test the ship for launch."
       ]
     ],
     "delivery": [
@@ -201,7 +285,7 @@
       [
         "truck",
         "A loaded transport reaches the engineering bay.",
-        "This may be the last shipment we ever receive from Earth."
+        "Many factories have closed, but the team found a few more materials. This may be the last delivery before launch."
       ]
     ],
     "power": [
@@ -217,35 +301,43 @@
         "The completed spacecraft rolls onto the launchpad at sunrise.",
         "For generations, humanity took everything from Earth.\n\nNow, from what little remains, we have built something extraordinary.\n\nA spacecraft. A chance. A future.\n\nThe next step is leaving everything behind."
       ]
+    ],
+    "alarm": [
+      [
+        "power",
+        "Red warning lights in the assembly hall.",
+        "An alarm sounds. The air pressure is falling. Alex calls you back to the airlock."
+      ]
     ]
   },
   "missions": [
     {
-      "title": "What Remains",
-      "dialogue": "We can't order new components anymore. What you see in this warehouse is what we have left. Let's make it count.",
+      "title": "Our Materials",
+      "dialogue": "Before we start building, we need to know what we have. For the first jobs on the ship, we need metals.",
       "objectives": [
-        "Give the metal shop a complete stock card for each metal we still have."
+        "Find all metals in material storage. Show their complete details."
       ],
       "queries": [
         "SELECT * FROM inventory WHERE category = 'Metal'"
       ],
       "focus": [],
       "lesson": "Read the inventory",
-      "explanation": "A stock card is one row. Its columns tell you the material, the amount on the shelf and the kind of material. WHERE lets you ask for just one kind.",
+      "explanation": "Each row is one material. The columns show its name, amount and category. WHERE lets you choose one category.",
       "example": "SELECT * FROM inventory\nWHERE category = 'Composite';",
       "hints": [
         "The shop can use more than one kind of metal.",
         "Look for a value shared by metals in the stock records.",
-        "Use the category on a stock card as your `WHERE` condition."
+        "Use the category as your `WHERE` condition."
       ],
       "syntax": "SELECT *\nFROM table_name\nWHERE column_name = 'value';",
-      "result": "This brings back the complete stock card for each composite material."
+      "result": "This shows the full details of every composite material.",
+      "reward": "Good. We can work with this. Our equipment warehouse also holds parts recovered from old machines. Let's see what we can use."
     },
     {
-      "title": "Harvesting the Sun",
-      "dialogue": "The ship will need power long after the batteries run down. The salvage crew put the word 'Solar' first on every label for the sunlight collectors and their fittings.",
+      "title": "Energy from the Sun",
+      "dialogue": "The ship needs power all the way to Mars. Solar cells turn sunlight into electricity. The names of our solar parts all start with 'Solar'.",
       "objectives": [
-        "Send Alex the complete equipment cards for that solar kit."
+        "Find all parts in the equipment warehouse whose names begin with 'Solar'. Show all their details."
       ],
       "queries": [
         "SELECT * FROM warehouse WHERE item LIKE 'Solar%'"
@@ -263,14 +355,15 @@
         "Put the shared label text first and `%` at the end, inside the same quotes."
       ],
       "syntax": "SELECT * FROM table_name\nWHERE column_name LIKE 'prefix%';",
-      "result": "The example finds names beginning with 'Thermal', whatever comes after it."
+      "result": "The example finds names beginning with 'Thermal', whatever comes after it.",
+      "reward": "We have parts for the power system. Next, we need to help our ship find its way to Mars."
     },
     {
-      "title": "Eyes of the Ship",
-      "dialogue": "Guidance has lost its instruments manifest. Even a damaged sensor can tell us which connector we'll need.",
+      "title": "Finding the Right Way",
+      "dialogue": "We need sensors to find our way to Mars. There are some in the equipment warehouse, but our list is incomplete.",
       "objectives": [
-        "Recover the full equipment cards for everything labelled 'Sensor', wherever that word appears in the name.",
-        "Guidance has found a socket stamped 'NS' with room for exactly one more character. Which equipment cards fit?"
+        "Find all warehouse parts with 'Sensor' anywhere in the name. Show all their details.",
+        "Find all equipment with a code that matches this pattern. Show all details."
       ],
       "queries": [
         "SELECT * FROM warehouse WHERE item LIKE '%Sensor%'",
@@ -297,13 +390,15 @@
         ]
       ],
       "syntax": "SELECT * FROM table_name\nWHERE column_name LIKE 'prefix_';",
-      "result": "The example accepts 'CB1'. It would also accept 'CBX', but 'CB12' has one character too many."
+      "result": "The example accepts 'CB1'. It would also accept 'CBX', but 'CB12' has one character too many.",
+      "reward": "Now we know which sensors fit. Let's prepare the materials for construction.",
+      "followup": "Good. The code for the type we need starts with 'NS' (Navigation Sensor) followed by exactly one character."
     },
     {
-      "title": "Essential Materials",
-      "dialogue": "The welders have salvaged the hull drawings. The repair calls for three metals with very different jobs.",
+      "title": "Materials for Construction",
+      "dialogue": "The frames need iron and aluminium. The wires need copper. How much do we have?",
       "objectives": [
-        "Bring the welders the complete stock cards for iron, copper and aluminium."
+        "Show the full details for 'Iron', 'Copper' and 'Aluminium' in material storage."
       ],
       "queries": [
         "SELECT * FROM inventory WHERE material IN ('Iron','Copper','Aluminium')"
@@ -320,13 +415,14 @@
         "Put the names in parentheses, separated by commas. Copy their spelling and capitalisation from stock."
       ],
       "syntax": "SELECT * FROM table_name\nWHERE column_name IN ('first', 'second');",
-      "result": "The example finds both glass and silicon, with a separate stock card for each."
+      "result": "This shows the details for glass and silicon.",
+      "reward": "We have enough to start. Some warehouse parts came from old machines. We need to check their quality."
     },
     {
-      "title": "Can We Trust It?",
-      "dialogue": "The inspection bench can handle one batch before the next shift. Alex has already cleared the highest grades for use.",
+      "title": "Is Our Equipment Safe?",
+      "dialogue": "We rate parts from 0 to 100. Anything above 95 is ready to use. Parts rated from 85 to 95 need another check.",
       "objectives": [
-        "Send the complete equipment cards for the bench batch. It covers grades 85 through 95, including both ends."
+        "Show the full details of warehouse parts rated from 85 to 95. Include both ends of the range."
       ],
       "queries": [
         "SELECT * FROM warehouse WHERE quality BETWEEN 85 AND 95"
@@ -336,21 +432,22 @@
         "AND"
       ],
       "lesson": "Inspect a range",
-      "explanation": "BETWEEN includes both boundary values. Only the equipment inside the specified band goes to the bench.",
+      "explanation": "BETWEEN includes both ends of a range. A part rated exactly at either limit appears in the result.",
       "example": "SELECT * FROM warehouse\nWHERE quality BETWEEN 40 AND 70;",
       "hints": [
         "Check what happens to an item graded exactly 85 or 95.",
         "The warehouse records a numeric `quality` grade.",
-        "Try `BETWEEN low AND high`. Use the bench batch's two limits."
+        "Try `BETWEEN low AND high`. Use both quality limits."
       ],
       "syntax": "SELECT * FROM table_name\nWHERE number_column BETWEEN low AND high;",
-      "result": "The example includes grades 40 and 70 as well as every grade between them."
+      "result": "The example includes grades 40 and 70 as well as every grade between them.",
+      "reward": "The team will check those parts. Wait, a truck just arrived. We may have more materials after all."
     },
     {
       "title": "The Last Delivery",
-      "dialogue": "The driver holds out a creased delivery slip. Fifteen units of nickel made it through. There's no second truck behind him.",
+      "dialogue": "The truck brought 15 units of nickel. Nickel stands up well to heat. This is our first delivery of it.",
       "objectives": [
-        "Book the shipment as 'Nickel' under 'Metal' so the crew can draw on all 15 units."
+        "Add the nickel delivery to material storage."
       ],
       "queries": [],
       "focus": [
@@ -367,13 +464,14 @@
         "Match the order of the three `VALUES` to the column list. Text needs quotes. The quantity is a number."
       ],
       "syntax": "INSERT INTO table_name (column_a, column_b)\nVALUES (value_a, value_b);",
-      "result": "This example would create one stock card for four units of zinc. The current work order has a different delivery."
+      "result": "The example adds four units of zinc as a new material.",
+      "reward": "The nickel is on the list. The team also recovered copper from an old motor."
     },
     {
-      "title": "Recovered Resources",
-      "dialogue": "The crew stripped ten more units of copper from a stalled elevator motor. Its old stock card is still on Alex's desk.",
+      "title": "Recovered Materials",
+      "dialogue": "We recovered ten units of copper from an old motor. We already have copper, so we only need to change the amount.",
       "objectives": [
-        "Bring the copper count up to date so the welders can use the recovered metal."
+        "Increase the copper in material storage by ten units."
       ],
       "queries": [],
       "focus": [
@@ -390,13 +488,14 @@
         "Use the old quantity on the right of `SET` and add the amount just recovered."
       ],
       "syntax": "UPDATE table_name\nSET number_column = number_column + amount\nWHERE condition;",
-      "result": "This example would add two units to the iron card and leave the other materials alone."
+      "result": "This example would add two units to the iron card and leave the other materials alone.",
+      "reward": "The copper is ready to use. The team has finished checking the equipment. Some parts are too badly damaged to use."
     },
     {
-      "title": "Beyond Repair",
-      "dialogue": "Two red tags came back from inspection. A part graded below 30 could short the ship's electrical bus.",
+      "title": "Removing Damaged Equipment",
+      "dialogue": "A part rated below 30 cannot be repaired. It could put the crew in danger. We need to remove those parts from the warehouse.",
       "objectives": [
-        "Strike everything below the safety cutoff from the warehouse manifest. Keep the serviceable equipment on it."
+        "Remove all equipment with a quality below 30 from the equipment warehouse."
       ],
       "queries": [],
       "focus": [
@@ -407,18 +506,19 @@
       "explanation": "DELETE removes whole rows. UPDATE changes values inside a row. DELETE without WHERE would empty the warehouse. The terminal rolls back unsafe attempts.",
       "example": "DELETE FROM warehouse\nWHERE quality < 10;",
       "hints": [
-        "A rejected part should disappear from the manifest.",
+        "Only parts too badly damaged to repair should disappear.",
         "Use `DELETE` on the equipment records. Restrict it with `WHERE`.",
         "Compare `quality` with the cutoff using a strict less-than sign. A grade of 30 is safe."
       ],
       "syntax": "DELETE FROM table_name\nWHERE condition;",
-      "result": "This example would remove only equipment graded below 10. The work order sets its own cutoff."
+      "result": "This example would remove only equipment graded below 10. The work order sets its own cutoff.",
+      "reward": "The broken parts are gone. We cannot order the parts we still need. Let's build them at the Crafting Station."
     },
     {
-      "title": "First Spark",
-      "dialogue": "The last factory battery won't hold a charge. Without a fresh one we can't even test the ship's wiring.",
+      "title": "The First Battery",
+      "dialogue": "Our power system needs a battery. We have no working battery left, but we have the materials to make one.",
       "objectives": [
-        "Get one working battery back onto the shelf."
+        "Find the battery recipe and make one battery."
       ],
       "queries": [],
       "focus": [
@@ -434,18 +534,19 @@
         "Use `INSERT INTO crafting (material, quantity) VALUES (…)`. Add one pair for each ingredient listed in the recipe."
       ],
       "syntax": "INSERT INTO table_name (column_a, column_b)\nVALUES (first_a, first_b),\n       (second_a, second_b);",
-      "result": "This example would log two different materials in one statement. At the station the same pattern lets you stage two ingredients."
+      "result": "This example would log two different materials in one statement. At the station the same pattern lets you stage two ingredients.",
+      "reward": "Our first new part! With this battery and two more parts, we can build the ship's power system."
     },
     {
-      "title": "Bringing It to Life",
-      "dialogue": "There's a battery on the shelf and a dark ship on the gantry. A loose part won't put light in that cabin.",
+      "title": "Bringing the Spacecraft to Life",
+      "dialogue": "The battery is ready. To build the power module we also need a circuit board and a metal frame.",
       "objectives": [
-        "Bring the ship's power module online."
+        "Make the missing parts, build the Power Module and install it in the ship."
       ],
       "queries": [],
       "focus": [],
       "lesson": "Build and install",
-      "explanation": "Check the socket before fitting a part. An installation uses one finished system from stock. Its work card records whether it has been installed.",
+      "explanation": "Install a finished system by changing installed to TRUE in spacecraft. The team takes one finished system from material storage. You only need to record the installation.",
       "example": "SELECT installed FROM spacecraft\nWHERE system = 'Life Support';",
       "hints": [
         "Work backwards from the finished module in Crafting Recipes.",
@@ -453,71 +554,55 @@
         "Once the finished unit is in stock, update its `spacecraft` row so that `installed` is TRUE."
       ],
       "syntax": "SELECT flag_column FROM table_name\nWHERE condition;",
-      "result": "This example looks up a system's current status before the crew commits hardware."
+      "result": "This example looks up a system's current status before the crew commits hardware.",
+      "reward": "It works! Our ship has power. Two more systems to go."
     },
     {
-      "title": "Keeping Us Alive",
-      "dialogue": "The cabin lights are on. The crew can finally see their seats. They still need air to breathe and a way to find Mars.",
+      "title": "Ready for the Journey",
+      "dialogue": "The ship has power. Life support will give us air to breathe. Navigation will help us reach Mars. You know the station now. I'll leave these two systems to you.",
       "objectives": [
-        "Check the available stock and the build sheets, then bring life support and navigation online. Either one can go first."
+        "Use the Recipe Book to build and install the two missing systems."
       ],
       "queries": [],
-      "focus": [],
-      "lesson": "Plan two independent systems",
-      "explanation": "Recipes can use parts you have already manufactured. Compare a build sheet with your stock before deciding what to make next.",
-      "example": "SELECT * FROM recipes\nWHERE product = 'Power Module';",
+      "focus": [
+        "VALUES"
+      ],
+      "lesson": "Make several parts at once",
+      "explanation": "To make several of the same part, multiply every ingredient by the same whole number. Two batteries need twice as much of each ingredient. Install each finished system as before.",
+      "example": "INSERT INTO crafting (material, quantity)\nVALUES ('Lithium', 4), ('Copper', 2);",
       "hints": [
         "Compare the build sheets with the parts you already have.",
         "Open both sections of Inventory, or inspect `inventory` and `recipes` with SQL. Make any missing parts.",
         "Manufacture each complete system before changing its installation flag. One physical unit is used for each installation."
       ],
       "syntax": "SELECT * FROM table_name\nWHERE column_name = 'value';",
-      "result": "The example reads the build sheet for a previously installed system. Each row names one ingredient."
+      "result": "This makes two batteries.",
+      "reward": "All three systems are installed. We have power, air and navigation. Now we need to check that everything works."
     },
     {
-      "title": "Building the Future – The Final Inspection",
-      "dialogue": "A cable failed under load. The hatch crew needs a spare seal before we roll out. Trace the affected equipment, reconcile the last crate, then send me the release papers.",
+      "title": "An Unexpected Problem",
+      "dialogue": "The final pressure test found a leak in the airlock. We would lose our air on the way to Mars. Look for spare seals in the equipment warehouse. Their names contain 'Seal'. Can any of them replace the hatch seal?",
       "objectives": [
-        "Trace the solar circuit. Send full equipment cards for every label beginning with 'Solar'.",
-        "The repair bench needs the stock cards for copper, nickel and lithium. Send all three, including any empty shelves.",
-        "The solar inspection raised another question. Send full equipment cards graded 85 to 95, including both limits, for retesting.",
-        "The packing slip lists four 'Seal Kit' units under 'Supply'. Register this delivery.",
-        "The hatch crew opened the crate and counted five kits. Correct that crate’s stock card.",
-        "Withdraw every warehouse item graded below 30. The failing cable must never reach the ship.",
-        "Make one spare hatch seal for the launch crew. The recipe book has its build sheet.",
-        "Sign off all installed systems as verified. The crew must have a physical spare and a working ship.",
-        "Send the complete work cards for systems that are both installed and verified. Launch control will check them against the ship."
+        "Find the seals and check their condition. Show their full details.",
+        "Record Sarah's delivery in material storage.",
+        "Make a replacement hatch seal.",
+        "Mark all installed systems as verified after the pressure test."
       ],
       "queries": [
-        "SELECT * FROM warehouse WHERE item LIKE 'Solar%'",
-        "SELECT * FROM inventory WHERE material IN ('Copper','Nickel','Lithium')",
-        "SELECT * FROM warehouse WHERE quality BETWEEN 85 AND 95",
+        "SELECT * FROM warehouse WHERE item LIKE '%Seal%'",
         null,
         null,
-        null,
-        null,
-        null,
-        "SELECT * FROM spacecraft WHERE installed AND verified"
+        null
       ],
       "focus": [],
-      "lesson": "Prepare the launch release",
-      "explanation": "The handover follows the physical work. Read the inspection cards, correct the stores ledger and build the spare before signing for the ship.",
-      "example": "SELECT * FROM warehouse\nWHERE quality = 100;",
+      "lesson": "The final pressure test",
+      "explanation": "The seal keeps air inside the ship. The crew can fly once it holds pressure.",
+      "example": "SELECT * FROM spacecraft;",
       "hints": [
         [
-          "Read the beginning of each label.",
-          "A pattern can describe a shared beginning.",
-          "Place a wildcard after the shared word inside the quotes."
-        ],
-        [
-          "The bench needs three kinds of stock.",
-          "Look up the material names in inventory.",
-          "A list or three alternatives can identify the requested stock cards."
-        ],
-        [
-          "Include both boundary grades.",
-          "Look at the numeric quality on warehouse cards.",
-          "An inclusive range or two comparisons can describe the batch."
+          "The word may have text on either side.",
+          "Look for Seal in the equipment name in warehouse.",
+          "Use a LIKE pattern with a percent sign on each side."
         ],
         [
           "The crate introduces a new supply.",
@@ -525,43 +610,30 @@
           "Use the two quoted labels on the slip. Enter the quantity as a number."
         ],
         [
-          "The crate already has a stock card.",
-          "Correct the quantity on that one inventory record.",
-          "Use the material as the condition so every other shelf keeps its count."
-        ],
-        [
-          "A low-grade item must disappear from the manifest.",
-          "Remove warehouse records below the cutoff.",
-          "Keep grade 30 and every higher grade."
-        ],
-        [
           "Look for 'Hatch Seal' in Crafting Recipes.",
           "Stage the two ingredients on the crafting tray.",
           "One line per ingredient is enough. The station recognises a complete recipe."
         ],
         [
-          "All three sockets must be filled before launch.",
-          "Look at the verification flag on installed spacecraft systems.",
-          "Update only fitted systems. Check the spare is in stock."
-        ],
-        [
-          "Launch control wants the full work cards.",
-          "Look for the two true flags in spacecraft.",
-          "Return all columns for systems that meet both conditions."
+          "Has the airlock passed the pressure test?",
+          "Check which systems are installed in spacecraft.",
+          "Set verified to TRUE for each installed system."
         ]
       ],
-      "syntax": "SELECT * FROM table_name\nWHERE condition;",
-      "result": "This report lists any equipment with a perfect inspection grade. If the result has no rows, the inspection still ran.",
+      "syntax": "SELECT * FROM table_name;",
+      "result": "This shows which systems have been installed and checked.",
       "labels": [
-        "Trace the circuit",
-        "Check the reserves",
-        "Grade the equipment",
-        "Receive the crate",
-        "Recount the kits",
-        "Withdraw failed parts",
-        "Build the spare",
-        "Sign the systems",
-        "Release the ship"
+        "Check the seals",
+        "Record the delivery",
+        "Make a replacement",
+        "Verify the systems"
+      ],
+      "reward": "Pressure is stable. No air is escaping. All systems work. Tell the crew we're ready to launch.",
+      "phaseDialogue": [
+        "The final pressure test found a leak in the airlock. We would lose our air on the way to Mars. Look for spare seals in the equipment warehouse. Their names contain 'Seal'. Can any of them replace the hatch seal?",
+        "The spare hatch seal is damaged. The window and pipe seals won't fit. Check the Recipe Book. Sarah found two Seal Kits in an old repair box.",
+        "The kits are here. We can use some of the nickel from our last delivery to make the new seal.",
+        "The team fitted your new seal. The airlock passed its pressure test. Check the three systems and clear them for flight."
       ]
     }
   ],
@@ -613,5 +685,95 @@
     ],
     "syntax": "SELECT * FROM table_name\nWHERE condition;",
     "result": "This report lists any equipment with a perfect inspection grade. If the result has no rows, the inspection still ran."
+  },
+  "archivedInspection": {
+    "title": "Building the Future – The Final Inspection",
+    "dialogue": "A cable failed under load. The hatch crew needs a spare seal before we roll out. Trace the affected equipment, reconcile the last crate, then send me the release papers.",
+    "objectives": [
+      "Find the seals and check their condition. Show their full details.",
+      "The repair bench needs the stock cards for copper, nickel and lithium. Send all three, including any empty shelves.",
+      "The solar inspection raised another question. Send full equipment cards graded 85 to 95, including both limits, for retesting.",
+      "The packing slip lists four 'Seal Kit' units under 'Supply'. Register this delivery.",
+      "The hatch crew opened the crate and counted five kits. Correct that crate’s stock card.",
+      "Withdraw every warehouse item graded below 30. The failing cable must never reach the ship.",
+      "Make one spare hatch seal for the launch crew. The recipe book has its build sheet.",
+      "Sign off all installed systems as verified. The crew must have a physical spare and a working ship.",
+      "Send the complete work cards for systems that are both installed and verified. Launch control will check them against the ship."
+    ],
+    "queries": [
+      "SELECT * FROM warehouse WHERE item LIKE 'Solar%'",
+      "SELECT * FROM inventory WHERE material IN ('Copper','Nickel','Lithium')",
+      "SELECT * FROM warehouse WHERE quality BETWEEN 85 AND 95",
+      null,
+      null,
+      null,
+      null,
+      null,
+      "SELECT * FROM spacecraft WHERE installed AND verified"
+    ],
+    "focus": [],
+    "lesson": "Prepare the launch release",
+    "explanation": "The handover follows the physical work. Read the inspection cards, correct the stores ledger and build the spare before signing for the ship.",
+    "example": "SELECT * FROM warehouse\nWHERE quality = 100;",
+    "hints": [
+      [
+        "Read the beginning of each label.",
+        "A pattern can describe a shared beginning.",
+        "Place a wildcard after the shared word inside the quotes."
+      ],
+      [
+        "The bench needs three kinds of stock.",
+        "Look up the material names in inventory.",
+        "A list or three alternatives can identify the requested stock cards."
+      ],
+      [
+        "Include both boundary grades.",
+        "Look at the numeric quality on warehouse cards.",
+        "An inclusive range or two comparisons can describe the batch."
+      ],
+      [
+        "The crate introduces a new supply.",
+        "Create a stock record with its material, quantity and category.",
+        "Use the two quoted labels on the slip. Enter the quantity as a number."
+      ],
+      [
+        "The crate already has a stock card.",
+        "Correct the quantity on that one inventory record.",
+        "Use the material as the condition so every other shelf keeps its count."
+      ],
+      [
+        "A low-grade item must disappear from the manifest.",
+        "Remove warehouse records below the cutoff.",
+        "Keep grade 30 and every higher grade."
+      ],
+      [
+        "Look for 'Hatch Seal' in Crafting Recipes.",
+        "Stage the two ingredients on the crafting tray.",
+        "One line per ingredient is enough. The station recognises a complete recipe."
+      ],
+      [
+        "All three sockets must be filled before launch.",
+        "Look at the verification flag on installed spacecraft systems.",
+        "Update only fitted systems. Check the spare is in stock."
+      ],
+      [
+        "Launch control wants the full work cards.",
+        "Look for the two true flags in spacecraft.",
+        "Return all columns for systems that meet both conditions."
+      ]
+    ],
+    "syntax": "SELECT * FROM table_name\nWHERE condition;",
+    "result": "This report lists any equipment with a perfect inspection grade. If the result has no rows, the inspection still ran.",
+    "labels": [
+      "Trace the circuit",
+      "Check the reserves",
+      "Grade the equipment",
+      "Receive the crate",
+      "Recount the kits",
+      "Withdraw failed parts",
+      "Build the spare",
+      "Sign the systems",
+      "Release the ship"
+    ]
   }
 }

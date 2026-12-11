@@ -119,10 +119,10 @@ export function inspectSQL(text, mission) {
     );
     requireSQL(
       !["crafting", "recipes"].includes(name) || mission >= 9,
-      "Manufacturing opens with First Spark.",
+      "The Crafting Station opens in mission 9.",
     );
     requireSQL(
-      name !== "spacecraft" || mission >= 10,
+      name !== "spacecraft" || mission >= 10 || s.type === "select",
       "Assembly opens when the power system is commissioned.",
     );
     const fields = columns[name];

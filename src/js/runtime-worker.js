@@ -8,7 +8,7 @@ import engineeringSource from "../python/engineering.py?raw";
 import engineeringData from "../../content/engineering.json";
 import { EngineeringSession } from "./engineering-session.js";
 
-let engine, database, engineering, playtest;
+let engine, database, engineering, playtest, hasBackup;
 const flightSave = (save) =>
   save?.version === 4
     ? {
@@ -61,10 +61,20 @@ async function boot({ base, slot, playtest: requested }) {
     JSON.parse(rules(description, JSON.stringify(args))),
   );
   const flight = await call("status");
+  // Copy the original before any migrated event log can replace its payload.
+  if (saved && saved.roster !== flight.save.roster)
+    await database.commit(tx=>tx.query("INSERT INTO public.game_save VALUES(2,$1::jsonb) ON CONFLICT DO NOTHING",[JSON.stringify(saved)]));
   if (saved?.version === 4) {
     requireCrew(flight);
-    await database.commit((tx) => engineering.restore(tx, saved.engineering));
+    await database.commit(async tx => {
+      await engineering.restore(tx,saved.engineering);
+      await engineering.upgrade(tx);
+      await database.save(combined(flight.save,engineering),tx);
+    });
   }
+  if (saved?.version !== 4 && saved && saved.roster !== flight.save.roster)
+    await database.commit(tx => database.save(flight.save,tx));
+  hasBackup = Boolean(await database.readSave(2));
   return present(flight);
 }
 async function call(action, value) {
@@ -72,9 +82,11 @@ async function call(action, value) {
 }
 function present(flight) {
   flight.state.engineering = engineering.view();
+  flight.state.hasBackup = hasBackup;
   return flight;
 }
 async function execute(action, value) {
+  if (action === "export-backup") return {answer:await database.readSave(2)};
   if (action === "inspect") return { answer: await database.inspect() };
   if (action === "engineering-fields" && engineering.state) return {answer: await database.describe("engineering")};
   const prior = await call("status");
@@ -127,11 +139,14 @@ async function execute(action, value) {
     );
     if (["import", "new", "reset"].includes(action)) {
       await database.commit(async (tx) => {
+        if (action === "import" && value.roster !== result.save.roster)
+          await tx.query("INSERT INTO public.game_save VALUES(2,$1::jsonb) ON CONFLICT DO NOTHING",[JSON.stringify(value)]);
         if (action === "import" && value?.version === 4) {
           requireCrew(result);
           if (!value.engineering?.length)
             throw new Error("Missing engineering record.");
           await next.restore(tx, value.engineering);
+          await next.upgrade(tx);
         } else {
           if (__MARS_PLAYTEST__ && playtest && next.state) {
             // These two schemas belong to this isolated playtest database.
@@ -142,8 +157,9 @@ async function execute(action, value) {
         await database.save(combined(result.save, next), tx);
       });
       engineering = next;
+      hasBackup = Boolean(await database.readSave(2));
     } else if (JSON.stringify(prior.save) !== JSON.stringify(result.save))
-      await database.save(combined(result.save, engineering));
+      await database.commit(tx => database.save(combined(result.save, engineering),tx));
     return present(result);
   } catch (error) {
     await call("import", prior.save);

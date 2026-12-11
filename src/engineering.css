@@ -368,3 +368,22 @@
 .still .manufactured {
   animation: none;
 }
+
+.item-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:6px;margin:12px 0}
+.item-cell {display:flex;align-items:center;gap:8px;background:#162530;border:1px solid #385065;padding:6px;min-width:0}
+.item-cell strong,.item-cell b,.item-cell small {font-size:.88rem;overflow-wrap:anywhere}
+.item-cell small {display:block;color:#bbcad3}
+.equipment-icon {background:none;object-fit:contain;image-rendering:pixelated}
+.quality-legend,.availability,.crew-capacity {color:#ccdeea;font-size:.92rem}
+.crew-capacity {margin:10px 0}
+.delivery-slip {display:flex;flex-wrap:wrap;gap:10px;padding:8px 12px;border-left:3px solid #e3ae68;background:#292b2a}
+.repair-state {color:#f0ba78}
+.pressure-alarm .film-image {position:relative}
+.pressure-alarm .film-image:after {content:"";position:absolute;inset:0;background:linear-gradient(115deg,#cc15156b,transparent 48%,#e32c2c4a);box-shadow:inset 0 0 50px #a611215e;pointer-events:none}
+.film-image.nova-link {display:grid;place-items:center;aspect-ratio:16/7;background:repeating-linear-gradient(0deg,transparent 0 3px,#56acbd12 4px),radial-gradient(ellipse,#214954,#0a1724 66%);}
+.film-image.nova-link img {height:85%;width:auto;min-height:0;object-fit:contain}
+.nova-tour pre {white-space:pre-wrap;overflow-wrap:anywhere;color:#a6dce1}
+.workplace-map {display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:5px;margin:6px 0}
+.workplace-map div {padding:3px 6px;border-left:2px solid #52798c}
+.workplace-map dd {margin:0;color:#9edcdf}
+.nova-tour {max-height:94dvh;overflow-y:auto}

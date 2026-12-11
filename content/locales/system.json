@@ -73,7 +73,7 @@
   ],
   "yard.start": [
     "Start engineering first.",
-    "Starte zuerst einen Werftauftrag."
+    "Starte zuerst einen Bauauftrag."
   ],
   "yard.restored": [
     "Mission checkpoint restored.",
@@ -81,7 +81,7 @@
   ],
   "yard.noOrder": [
     "No active engineering assignment.",
-    "Es ist kein Werftauftrag geöffnet."
+    "Es ist kein Bauauftrag geöffnet."
   ],
   "yard.noFilm": [
     "No pending transmission.",
@@ -113,11 +113,11 @@
   ],
   "yard.command": [
     "Unknown engineering command.",
-    "Unbekannter Werftbefehl."
+    "Unbekannter Auftrag."
   ],
   "yard.handover": [
     "Finish the crew handover before entering engineering.",
-    "Schliesse die Übergabe der Crew ab, bevor du die Werft betrittst."
+    "Schliesse die Übergabe der Crew ab, bevor du die Montagehalle betrittst."
   ],
   "yard.devMission": [
     "Choose a playable chapter and mission.",

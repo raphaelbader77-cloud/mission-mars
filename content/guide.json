@@ -4,7 +4,7 @@
     "name": "Database basics",
     "explanation": "A database stores facts in tables. Think of a table as a list with the same headings for every entry. A row is one entry. A column is one detail, such as its name.",
     "syntax": "SELECT column_name\nFROM table_name;",
-    "example": "SELECT role\nFROM astronauts;",
+    "example": "SELECT role\nFROM applicants;",
     "mistake": "A row runs across the table. Read down a column to compare the same detail for different people.",
     "url": "https://www.w3schools.com/sql/sql_intro.asp",
     "focus": [],
@@ -15,7 +15,7 @@
     "name": "SELECT · FROM",
     "explanation": "SQL is the language the console reads. SELECT says which details you want. FROM names the table to read. Use * when you need every column.",
     "syntax": "SELECT column_name\nFROM table_name;",
-    "example": "SELECT name\nFROM astronauts;",
+    "example": "SELECT name\nFROM applicants;",
     "mistake": "Check the table name in Tables Overview. To see every column, put * after SELECT.",
     "url": "https://www.w3schools.com/sql/sql_select.asp",
     "focus": [
@@ -23,14 +23,14 @@
       "*",
       "FROM"
     ],
-    "result": "SELECT and FROM are SQL keywords. Here, `astronauts` names the table and `name` names a column. The result lists everyone's name."
+    "result": "SELECT and FROM are SQL keywords. Here, `applicants` names the table and `name` names a column. The result lists everyone's name."
   },
   {
     "id": 3,
     "name": "Selecting columns",
     "explanation": "You can ask for several details from the same row. Write the column names after SELECT in the order you want to see them. Separate them with a comma.",
     "syntax": "SELECT first_column, second_column\nFROM table_name;",
-    "example": "SELECT id, experience\nFROM astronauts;",
+    "example": "SELECT id, experience\nFROM applicants;",
     "mistake": "Put a comma between column names. Leave it off after the last name.",
     "url": "https://www.w3schools.com/sql/sql_select.asp",
     "focus": [
@@ -43,7 +43,7 @@
     "name": "DISTINCT",
     "explanation": "DISTINCT keeps one copy when the selected values repeat. It changes what you see in the report. The original records stay in the table.",
     "syntax": "SELECT DISTINCT column_name\nFROM table_name;",
-    "example": "SELECT DISTINCT medical_status\nFROM astronauts;",
+    "example": "SELECT DISTINCT medical_status\nFROM applicants;",
     "mistake": "Adding a unique ID makes every result different. Choose just the details you want to compare.",
     "url": "https://www.w3schools.com/sql/sql_distinct.asp",
     "focus": [
@@ -56,7 +56,7 @@
     "name": "WHERE",
     "explanation": "WHERE asks a yes-or-no question about each row. Only rows that answer yes appear. Put text you are looking for inside single quotes.",
     "syntax": "SELECT column_name\nFROM table_name\nWHERE column_name = 'value';",
-    "example": "SELECT name\nFROM astronauts\nWHERE role = 'Pilot';",
+    "example": "SELECT name\nFROM applicants\nWHERE role = 'Pilot';",
     "mistake": "Put text such as 'Pilot' in single quotes. Leave column names such as `role` unquoted.",
     "url": "https://www.w3schools.com/sql/sql_where.asp",
     "focus": [
@@ -69,7 +69,7 @@
     "name": "Comparison operators",
     "explanation": "Compare numbers to decide which rows qualify. Use < or > for a strict limit. Add = to include the limit itself. The signs <> and != mean different from.",
     "syntax": "SELECT column_name\nFROM table_name\nWHERE number_column <= number;",
-    "example": "SELECT name\nFROM astronauts\nWHERE experience <= 4;",
+    "example": "SELECT name\nFROM applicants\nWHERE experience <= 4;",
     "mistake": "At least includes the stated number. The sign > leaves that number out.",
     "url": "https://www.w3schools.com/sql/sql_operators.asp",
     "focus": [
@@ -88,7 +88,7 @@
     "name": "AND",
     "explanation": "AND keeps a row when both checks are true. Add another AND if there is a third requirement. A yes-or-no column uses TRUE and FALSE without quotation marks.",
     "syntax": "SELECT column_name\nFROM table_name\nWHERE first_condition AND second_condition;",
-    "example": "SELECT name\nFROM astronauts\nWHERE role = 'Pilot' AND available = TRUE;",
+    "example": "SELECT name\nFROM applicants\nWHERE role = 'Pilot' AND available = TRUE;",
     "mistake": "Give each rule its own check. A yes-or-no column can also be a check by itself.",
     "url": "https://www.w3schools.com/sql/sql_and.asp",
     "focus": [
@@ -101,7 +101,7 @@
     "name": "OR",
     "explanation": "OR keeps a row if either check is true. Write a complete check on each side of OR.",
     "syntax": "SELECT column_name\nFROM table_name\nWHERE first_condition OR second_condition;",
-    "example": "SELECT name\nFROM astronauts\nWHERE role = 'Pilot' OR role = 'Engineer';",
+    "example": "SELECT name\nFROM applicants\nWHERE role = 'Pilot' OR role = 'Engineer';",
     "mistake": "Write a comparison on each side, as in `role = 'Pilot' OR role = 'Doctor'`.",
     "url": "https://www.w3schools.com/sql/sql_or.asp",
     "focus": [
@@ -114,7 +114,7 @@
     "name": "NOT",
     "explanation": "NOT reverses a check. A row that would pass the check is left out. Put the check in parentheses so it is clear what you are reversing.",
     "syntax": "SELECT column_name\nFROM table_name\nWHERE NOT (condition);",
-    "example": "SELECT name\nFROM astronauts\nWHERE NOT (available = TRUE);",
+    "example": "SELECT name\nFROM applicants\nWHERE NOT (available = TRUE);",
     "mistake": "Use parentheses to show which check you are reversing.",
     "url": "https://www.w3schools.com/sql/sql_not.asp",
     "focus": [
@@ -127,7 +127,7 @@
     "name": "Combined conditions",
     "explanation": "Start with one requirement, then add the next. Parentheses let you group alternatives before applying another requirement to the whole group.",
     "syntax": "SELECT column_name\nFROM table_name\nWHERE (first_condition OR second_condition)\n  AND third_condition;",
-    "example": "SELECT name\nFROM astronauts\nWHERE (role = 'Pilot' OR role = 'Doctor')\n  AND available = TRUE;",
+    "example": "SELECT name\nFROM applicants\nWHERE (role = 'Pilot' OR role = 'Doctor')\n  AND available = TRUE;",
     "mistake": "Try each check on its own before combining the checks.",
     "url": "https://www.w3schools.com/sql/sql_operators.asp",
     "focus": [],

@@ -23,9 +23,9 @@ test("every authored objective, hint, story frame, guide and interface key has S
   const c=translations("crew"), e=translations("engineering"),g=translations("guide");
   flight.forEach((m,i)=>{
     fields(m,c[i],["title","task","dialogue","hints","reward"],"crew."+m.id);
-    m.reports?.forEach((r,j)=>fields(r,c[i].reports[j],["label","task","hints"],"report."+r.id));
+    m.reports?.forEach((r,j)=>fields(r,c[i].reports[j],["label","dialogue","task","hints"],"report."+r.id));
   });
-  yard.missions.forEach((m,i)=>fields(m,e[i],["title","objectives","dialogue","hints","lesson","explanation","result",...(m.labels?["labels"]:[])],"yard."+i));
+  yard.missions.forEach((m,i)=>fields(m,e[i],["title","objectives","dialogue","hints","lesson","explanation","result","reward",...(m.phaseDialogue?["phaseDialogue"]:[]),...(m.followup?["followup"]:[]),...(m.labels?["labels"]:[])],"yard."+i));
   read("guide").forEach((m,i)=>fields(m,g[i],["name","explanation","result","mistake"],"guide."+i));
   const film=read("cinematics"), captions=translations("cinematics");
   film.intro.forEach((s,i)=>fields(s,captions.intro[i],["alt","text"],"intro."+i));

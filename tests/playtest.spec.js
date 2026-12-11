@@ -1,3 +1,4 @@
+import { solution } from "./engineering-solutions.js";
 import { expect, test } from "@playwright/test";
 import { readFile, readdir } from "node:fs/promises";
 import crew from "../content/missions.json" with { type: "json" };
@@ -40,34 +41,6 @@ async function exportRecord(page) {
 }
 
 // Submit through the editor, independently of how the checkpoint was built.
-const recipe = (product) => {
-  const parts = Object.entries(yard.recipes.find(([name]) => name === product)[2]);
-  return "INSERT INTO crafting VALUES " + parts.reverse().map(([m, n]) => "('" + m + "'," + n + ")").join(",");
-};
-const install = (name) => "UPDATE spacecraft SET installed=true WHERE system='" + name + "'";
-function solution(m) {
-  if (m <= 5) return yard.missions[m - 1].queries;
-  switch (m) {
-    case 6: return ["INSERT INTO inventory(category,quantity,material) VALUES('Metal',15,'Nickel')"];
-    case 7: return ["UPDATE inventory SET quantity=10+quantity WHERE material='Copper'"];
-    case 8: return ["DELETE FROM warehouse WHERE 30>quality"];
-    case 9: return [recipe("Battery")];
-    case 10: return [recipe("Metal Frame"), recipe("Circuit Board"), recipe("Power Module"), install("Power Module")];
-    case 11: return [
-      "SELECT * FROM recipes", "SELECT * FROM inventory",
-      ...["Battery", "Circuit Board", "Circuit Board", "Navigation System"].map(recipe), install("Navigation System"),
-      ...["Circuit Board", "Metal Frame", "Life Support"].map(recipe), install("Life Support"),
-    ];
-    case 12: return [
-      ...yard.missions[11].queries.slice(0,3),
-      "INSERT INTO inventory(material,quantity,category) VALUES('Seal Kit',4,'Supply')",
-      "UPDATE inventory SET quantity=5 WHERE material='Seal Kit'",
-      "DELETE FROM warehouse WHERE quality<30",
-      "INSERT INTO crafting VALUES('Seal Kit',2),('Nickel',1)",
-      "UPDATE spacecraft SET verified=TRUE WHERE installed", yard.missions[11].queries.at(-1),
-    ];
-  }
-}
 async function writeSQL(page, sql) {
   const editor = page.getByLabel("SQL query");
   await editor.click();
@@ -134,7 +107,9 @@ test("developer replay, restart, reload and reset preserve the separate regular 
   await button(page, "Continue").click();
   await expect(page.locator("#station")).toContainText("Copper × 1");
   const regular = await exportRecord(page);
-  expect(regular).toEqual({...traySave,language:"en"});
+  expect(regular.engineering.slice(0,-1)).toEqual(traySave.engineering);
+  expect(regular.engineering.at(-1)).toEqual(["upgrade",null]);
+  expect(regular.state.crew_ids).toEqual([1,2,4,6,11]);
 
   // Both tabs share the same origin and path. Each holds its own database lock.
   const dev = await context.newPage();

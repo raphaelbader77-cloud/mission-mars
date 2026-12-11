@@ -1,3 +1,4 @@
+import {itemGrid} from "./inventory-view.js";
 import {selector,translated,glossary} from "./i18n.js";
 import { milestones } from "./cinematic.js";
 import { lessonBody, learningText } from "./learning.js";
@@ -59,6 +60,7 @@ export function settings(s) {
  <div class="buttons">${btn("replay-intro","Replay introduction","secondary")}${btn("replay-tour","Replay tutorial","secondary")}</div>
  ${Object.entries(milestones).filter(([id]) => Number(id) <= s.completed && Number(id) !== s.pending_film).map(([id, scene]) => btn("replay-film", "Replay · " + esc(scene.title), "linkbutton", 'data-id="' + id + '"')).join("")}
  <div class="cap">LOCAL SAVE</div><p>Clearing browser data can erase your flight record. Keep an export to move your crew to another device.</p>
+ ${s.hasBackup ? '<p>Earlier save updated. Completed missions are kept. The new crew rules apply to the final selection.</p>'+btn("export-backup","Download original save","secondary") : ""}
  <div class="buttons">${btn("export", "Export Save", "secondary", s.started ? "" : "disabled")}${btn("import", "Import Save", "secondary")}<input hidden type="file" id="file" accept=".json,application/json"></div><hr>${btn("reset", "Reset Progress", "danger", s.started ? "" : "disabled")}`,
   );
 }
@@ -66,8 +68,11 @@ export function tablesOverview(tables) {
   modal("Tables Overview", tables.map(t => {
     const labels=t.columns.map(c=>c.name);
     const rows=t.rows.map(row=>Array.isArray(row) ? row : labels.map(name=>row[name]));
-    return `<details class="guide-entry table-entry"><summary><span>${esc(t.table)}</span><small>${rows.length} rows</small></summary>
-      ${table(labels,rows)}<details class="field-reference"><summary>Column information</summary>
+    const places={applicants:"Applications",crew:"Crew",inventory:"Material storage",warehouse:"Equipment warehouse",crafting:"Crafting Station",recipes:"Recipe Book",spacecraft:"Spacecraft"};
+    const legend = t.table === "warehouse" ? '<p class="quality-legend">0–29 · Unusable / 30–84 · Needs repair / 85–95 · Check again / 96–100 · Ready to use</p>' :
+      t.table === "applicants" ? '<p>Experience is in years. Medical results: cleared = fit to fly, pending = waiting, rejected = unfit to fly.</p>' : "";
+    return `<details class="guide-entry table-entry"><summary><span><span>${esc(places[t.table])}</span> · <code>${esc(t.table)}</code></span><small>${rows.length} rows</small></summary>
+      ${legend}${table(labels,rows)}${["inventory","warehouse"].includes(t.table) ? itemGrid(t.rows) : ""}<details class="field-reference"><summary>Column information</summary>
       ${table(["Column","Type","Key"],t.columns.map(c=>[c.name,c.type,c.foreign?"References "+c.foreign:c.primary?"Primary key":"—"])).replace("<table>",'<table class="schema-labels">')}</details></details>`;
   }).join(""));
 }

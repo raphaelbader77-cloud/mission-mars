@@ -17,7 +17,7 @@
       "text": "Doch jenseits unserer sterbenden Welt bot uns ein anderer Planet eine zweite Chance.\n\nDer Mars."
     },
     {
-      "alt": "Das internationale Team in der Werfthalle.",
+      "alt": "Das internationale Team in der Montagehalle.",
       "text": "Die verbliebenen Nationen schlossen sich für ein letztes Vorhaben zusammen.\nEine Mission. Eine Chance auf eine Zukunft für die Menschheit.\nProjekt ARES."
     },
     {
@@ -25,25 +25,25 @@
       "text": "Die Zukunft der Menschheit liegt in deinen Händen."
     },
     {
-      "alt": "Das Hauptquartier von Projekt ARES.",
-      "text": "Ich bin NOVA, die virtuelle Assistenz von Projekt ARES. Du übernimmst die Missionskonsole.\n\nTausende möchten zur ersten dauerhaften Kolonie auf dem Mars gehören. Wir können nur wenige mitnehmen. Zuerst brauchen wir eine Besatzung, die auf einem anderen Planeten überleben kann.\n\nIch zeige dir deinen Arbeitsplatz."
+      "alt": "NOVA erscheint auf dem Bildschirm.",
+      "text": "Ich bin NOVA, die virtuelle Assistenz von Projekt ARES. Als Missionsoffizier wirst du unsere Expedition zum Mars begleiten.\n\nUnser Raumschiff bietet Platz für sechs Personen. Dein Platz ist bereits gesichert. Deine erste Aufgabe ist es, die restlichen fünf Crewmitglieder auszuwählen.\n\nWir brauchen mindestens einen Piloten, einen Ingenieur, einen Wissenschaftler und einen Arzt. Lass uns herausfinden, wer sich für die Mission beworben hat."
     }
   ],
   "milestones": {
     "3": {
       "title": "Mut allein reicht nicht",
       "alt": "Fachleute betrachten den leuchtenden Bauplan einer Marsstation.",
-      "text": "Eine Kolonie braucht mehr als Mut. Sie braucht Menschen, die bauen, reparieren, heilen und sich anpassen können.\n\nNOVA · Von jeder Fachkraft, die wir auswählen, werden Menschenleben abhängen. Wählen wir sorgfältig."
+      "text": "Auf dem Mars sind wir auf uns allein gestellt. Wir brauchen Menschen, die unsere Station aufbauen, technische Probleme lösen, den Planeten erforschen und die medizinische Versorgung sicherstellen können.\n\nDie Zukunft unserer Kolonie hängt von der Auswahl dieser Crew ab."
     },
     "6": {
       "title": "Die Zeit drängt",
       "alt": "Im Kontrollzentrum blinken Warnlichter. Ein Staubsturm zieht über die Stadt.",
-      "text": "An das Personal von Projekt ARES. Die Umweltbedingungen verschlechtern sich schneller als erwartet. Mehrere Siedlungen melden schwere Ausfälle. Wir können die Expedition nicht länger aufschieben.\n\nNOVA · Unser Zeitplan hat sich geändert. Wir müssen die Crew jetzt zusammenstellen."
+      "text": "Ein neuer Sturm hat die Stadt erreicht. Mehrere Stationen haben keinen Strom mehr. Wir müssen die Crew bald zusammenstellen."
     },
     "9": {
-      "title": "Die Werft",
+      "title": "Die Montagehalle",
       "alt": "Vier Mitglieder der Crew betreten den Hangar unter dem offenen Rumpf eines Raumschiffs.",
-      "text": "Glückwunsch! Unsere Crew ist vollständig.\n\n{count} Einsätze. Ein aussergewöhnliches Team. Aber eines fehlt noch. Wir haben die Menschen. Wir haben das Ziel. Uns fehlt das Raumschiff.\n\nWillkommen in der Werft."
+      "text": "Alle sechs Plätze sind besetzt. Die Crew ist bereit. Jetzt braucht sie ein Raumschiff. Alex wartet in der Montagehalle."
     }
   }
 }

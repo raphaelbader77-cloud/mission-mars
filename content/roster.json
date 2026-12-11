@@ -91,9 +91,9 @@
     12,
     "Amira Hassan",
     "Engineer",
-    6,
+    8,
     true,
-    "cleared"
+    "rejected"
   ],
   [
     13,
@@ -102,5 +102,101 @@
     9,
     false,
     "cleared"
+  ],
+  [
+    14,
+    "Leila Noor",
+    "Pilot",
+    8,
+    false,
+    "cleared"
+  ],
+  [
+    15,
+    "Ana Vidal",
+    "Scientist",
+    7,
+    true,
+    "cleared"
+  ],
+  [
+    16,
+    "Eva Baum",
+    "Doctor",
+    13,
+    true,
+    "rejected"
+  ],
+  [
+    17,
+    "Sam Park",
+    "Architect",
+    9,
+    true,
+    "cleared"
+  ],
+  [
+    18,
+    "Grace Kato",
+    "Architect",
+    4,
+    true,
+    "pending"
+  ],
+  [
+    19,
+    "Luis Vega",
+    "Teacher",
+    8,
+    true,
+    "cleared"
+  ],
+  [
+    20,
+    "Ava Nguyen",
+    "Teacher",
+    7,
+    true,
+    "cleared"
+  ],
+  [
+    21,
+    "Ben Keller",
+    "Journalist",
+    10,
+    false,
+    "pending"
+  ],
+  [
+    22,
+    "Iris Diallo",
+    "Biologist",
+    11,
+    true,
+    "cleared"
+  ],
+  [
+    23,
+    "Jonas Frei",
+    "Biologist",
+    5,
+    true,
+    "pending"
+  ],
+  [
+    24,
+    "Nia Fox",
+    "Cook",
+    12,
+    true,
+    "cleared"
+  ],
+  [
+    25,
+    "Arun Das",
+    "Cook",
+    3,
+    false,
+    "rejected"
   ]
 ]

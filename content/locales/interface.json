@@ -268,7 +268,7 @@
     "Prüfliste"
   ],
   "final.manifest": [
-    "FLIGHT MANIFEST / APPROVED",
+    "CREW LIST / CONFIRMED",
     "BESATZUNGSLISTE / GENEHMIGT"
   ],
   "final.crew": [
@@ -301,7 +301,7 @@
   ],
   "final.construction": [
     "Source materials and assemble the spacecraft at the engineering facility.",
-    "Beschaffe Material und baue in der Werft das Raumschiff zusammen."
+    "Beschaffe Material und baue in der Montagehalle das Raumschiff zusammen."
   ],
   "final.yardContinue": [
     "Continue Chapter 2",
@@ -445,7 +445,7 @@
   ],
   "directory.order": [
     "Engineering work order {n} of 12.",
-    "Werftauftrag {n} von 12."
+    "Bauauftrag {n} von 12."
   ],
   "settings.sound": [
     "Sound effects",
@@ -585,7 +585,7 @@
   ],
   "film.yard": [
     "Engineering transmission",
-    "Übertragung der Werft"
+    "Übertragung der Montagehalle"
   ],
   "film.continue": [
     "Continue transmission",

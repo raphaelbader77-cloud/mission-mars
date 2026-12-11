@@ -1,18 +1,18 @@
 [
   {
     "id": 1,
-    "title": "The Candidate Database",
+    "title": "The Applicants",
     "kind": "Tutorial",
     "speaker": "nova",
-    "dialogue": "The main archive went dark during the evacuation. A backup of the finalists just reached this console. Let's see what survived.",
-    "task": "Recover the complete file for every candidate.",
-    "solution": "SELECT *\nFROM astronauts;",
+    "dialogue": "All applications are in our database. Let's see who wants to fly with us.",
+    "task": "Show all applicants and their complete details.",
+    "solution": "SELECT *\nFROM applicants;",
     "hints": [
       "A complete file includes everything recorded about one person.",
       "Open Tables Overview to see where the candidate files are stored.",
       "Use `SELECT *` to request every column. Add `FROM` and the roster's table name."
     ],
-    "reward": "Roster received. Mission Control can see every file. Now they need a shorter report for the selection board.",
+    "reward": "Twenty-five people for five seats. Now we need to find the right people for our mission.",
     "guide": 2,
     "scene": "control",
     "ordered": false,
@@ -20,18 +20,18 @@
   },
   {
     "id": 2,
-    "title": "Know Your Candidates",
+    "title": "Getting to Know the Applicants",
     "kind": "Practice",
     "speaker": "nova",
-    "dialogue": "The board has room for two lines on each badge. The crew marshals need to know who is at the gate and what job they do.",
-    "task": "Prepare one badge per candidate with their name first and profession second.",
-    "solution": "SELECT name, role\nFROM astronauts;",
+    "dialogue": "Before we read the full applications, I'd like a short list. For now, names and jobs are enough.",
+    "task": "List every applicant's name, followed by their role.",
+    "solution": "SELECT name, role\nFROM applicants;",
     "hints": [
       "Look at a candidate's record. Which two pieces belong on a badge?",
       "List two columns after `SELECT` in the order they will be printed.",
       "Start with `SELECT name, …`. Find the column for a profession in Tables Overview."
     ],
-    "reward": "The selection board has its manifest. Let’s see which jobs the expedition can actually cover.",
+    "reward": "Now we know who applied and what they do. Do we have all the skills we need on Mars?",
     "guide": 3,
     "scene": "control",
     "ordered": false,
@@ -39,18 +39,18 @@
   },
   {
     "id": 3,
-    "title": "Skills for Survival",
+    "title": "Do We Have the Right Specialists?",
     "kind": "Tutorial",
     "speaker": "nova",
-    "dialogue": "The habitat planners are counting trades. Five people with the same training still cover only one kind of work.",
-    "task": "Send the planners a list of the professions we can staff, each listed once.",
-    "solution": "SELECT DISTINCT role\nFROM astronauts;",
+    "dialogue": "We need a pilot, an engineer, a scientist and a doctor. Let's see which jobs our applicants can do.",
+    "task": "Show every profession among the applicants. List each profession once.",
+    "solution": "SELECT DISTINCT role\nFROM applicants;",
     "hints": [
       "The planners want types of work, even when several people share one.",
       "Choose the profession column and look at what repeats.",
       "Place `DISTINCT` between `SELECT` and the one column you need."
     ],
-    "reward": "Specialist directory received. Engineering has plotted those roles against the first habitat plans.",
+    "reward": "All four jobs are here! People with other skills could help a future colony. For this trip we only have five open seats.",
     "guide": 4,
     "scene": "control",
     "ordered": false,
@@ -58,18 +58,18 @@
   },
   {
     "id": 4,
-    "title": "Finding an Engineer",
+    "title": "Technical Support",
     "kind": "Tutorial",
     "speaker": "nova",
-    "dialogue": "The test crew's water pump has seized. Whoever flies with us may have to rebuild one like it on Mars.",
-    "task": "Send the full files of the candidates trained for engineering work.",
-    "solution": "SELECT * FROM astronauts\nWHERE role = 'Engineer';",
+    "dialogue": "On Mars we can't call someone when a machine breaks. We need engineers to build our station and repair our equipment.",
+    "task": "Show the complete applications of all engineers.",
+    "solution": "SELECT * FROM applicants\nWHERE role = 'Engineer';",
     "hints": [
       "Which profession would you call to repair a pump?",
       "Look at the spellings in the roster. Use `WHERE` to keep one profession.",
       "Start with `SELECT *`. Compare the role to the quoted job title."
     ],
-    "reward": "Engineering files received. The selection board also needs to know who has spent years doing this work.",
+    "reward": "Five engineers applied. Training is a start. On Mars they will need experience to solve problems on their own.",
     "guide": 5,
     "scene": "control",
     "ordered": false,
@@ -80,15 +80,15 @@
     "title": "Experience Matters",
     "kind": "Tutorial",
     "speaker": "nova",
-    "dialogue": "A radio reply from Earth could take minutes. For this duty the director will consider anyone with eight years in the field, including people who have just reached that mark.",
-    "task": "Send the full files of everyone who qualifies for independent duty.",
-    "solution": "SELECT * FROM astronauts\nWHERE experience >= 8;",
+    "dialogue": "Help from Earth would take too long. Our crew must solve difficult problems on their own. Everyone on this flight needs at least eight years of work experience.",
+    "task": "Show the complete applications of everyone with enough experience.",
+    "solution": "SELECT * FROM applicants\nWHERE experience >= 8;",
     "hints": [
       "Someone with exactly eight years must appear.",
       "Compare the years of experience with the director's minimum.",
       "A condition shaped like `experience >= …` includes the boundary."
     ],
-    "reward": "The experienced candidates are on the board. Now check which engineers can report for departure.",
+    "reward": "Now we know who has enough experience. Some of these people have other plans and cannot join us.",
     "guide": 6,
     "scene": "control",
     "ordered": false,
@@ -96,18 +96,18 @@
   },
   {
     "id": 6,
-    "title": "The Perfect Candidate",
+    "title": "Finding the Right Engineers",
     "kind": "Tutorial",
     "speaker": "nova",
-    "dialogue": "An engineer must leave with the advance party. The job needs five years in the field, and we can't take anyone already committed elsewhere.",
-    "task": "Give the director the complete files of everyone who could take this posting.",
-    "solution": "SELECT * FROM astronauts\nWHERE role = 'Engineer'\n  AND experience >= 5\n  AND available = TRUE;",
+    "dialogue": "Some engineers are already working on other projects. Which experienced engineers are free to join us?",
+    "task": "Show the complete applications of available engineers with at least eight years of experience.",
+    "solution": "SELECT * FROM applicants\nWHERE role = 'Engineer'\n  AND experience >= 8\n  AND available = TRUE;",
     "hints": [
       "Three details can rule someone out of this posting.",
       "Check profession, experience and availability together.",
       "Join three checks with `AND`. The availability column uses `TRUE` and `FALSE`."
     ],
-    "reward": "The shortlist is on the director’s desk. Stand by, Officer. Earth Command is breaking into our channel.",
+    "reward": "We've found engineers who could join us. We still need their medical results. First, let's look for the other specialists.",
     "guide": 7,
     "scene": "control",
     "ordered": false,
@@ -115,18 +115,18 @@
   },
   {
     "id": 7,
-    "title": "Alternative Specialists",
+    "title": "Science and Medicine",
     "kind": "Tutorial",
     "speaker": "nova",
-    "dialogue": "Earth Command has moved the launch window forward. The lab and infirmary will share a bay. Both teams need access passes.",
-    "task": "Send the full files for anyone qualified as a scientist or a doctor.",
-    "solution": "SELECT * FROM astronauts\nWHERE role = 'Scientist'\n   OR role = 'Doctor';",
+    "dialogue": "Our engineers will build the station. Scientists will search for water and other resources. Doctors will help if someone gets sick or hurt.",
+    "task": "Show the complete applications of all scientists and doctors.",
+    "solution": "SELECT * FROM applicants\nWHERE role = 'Scientist'\n   OR role = 'Doctor';",
     "hints": [
-      "A candidate from either team needs a pass.",
+      "Either profession can help.",
       "Compare the profession twice. Only one comparison has to match.",
       "Try `role = 'Scientist' OR …` and complete the second comparison."
     ],
-    "reward": "Science and medical files received. There is one review left before the director can sign the manifest.",
+    "reward": "We have people for science and medicine. Now we need to know whose medical check is complete.",
     "guide": 8,
     "scene": "control",
     "ordered": false,
@@ -134,18 +134,18 @@
   },
   {
     "id": 8,
-    "title": "Medical Clearance",
+    "title": "Medical Examination",
     "kind": "Tutorial",
     "speaker": "nova",
-    "dialogue": "Flight medicine has finished some assessments. The director wants to see every decision already made, even if the decision was unfavourable.",
-    "task": "Send the full files of candidates whose medical review is no longer pending.",
-    "solution": "SELECT * FROM astronauts\nWHERE NOT (medical_status = 'pending');",
+    "dialogue": "A flight to Mars is hard on the body. Everyone needs a medical check. Some people are still waiting for a result. Who has already received theirs?",
+    "task": "Show the complete applications of everyone whose medical result is no longer pending.",
+    "solution": "SELECT * FROM applicants\nWHERE NOT (medical_status = 'pending');",
     "hints": [
       "A finished assessment can have more than one outcome.",
       "Find the value that means a review is still open, then exclude it.",
       "Reverse a comparison with `NOT (…)`. The open status is `'pending'`."
     ],
-    "reward": "Medical review transmitted. The director is ready for the final shortlist.",
+    "reward": "We have the results we need. Director Morgan is waiting for the final crew list.",
     "guide": 9,
     "scene": "control",
     "ordered": false,
@@ -153,18 +153,18 @@
   },
   {
     "id": 9,
-    "title": "Project ARES – The Final Crew",
+    "title": "The Final Crew",
     "kind": "Challenge",
     "speaker": "morgan",
-    "dialogue": "The airlock closes tonight. Before I offer anyone a berth, I need to know which jobs we can cover and who can take the first watch.",
-    "task": "For the final passenger list, send each available, medically cleared candidate with at least six years of experience. Print the name first and profession second.",
-    "solution": "SELECT name, role FROM astronauts\nWHERE available = TRUE\n  AND medical_status = 'cleared'\n  AND experience >= 6;",
+    "dialogue": "Preparations are under way. Before we finish the ship, we need to know who will fly with us. Five seats are still open. Let's choose our crew.",
+    "task": "Prepare the final crew list.",
+    "solution": "SELECT name, role FROM applicants WHERE (role = 'Pilot' OR role = 'Engineer' OR role = 'Scientist' OR role = 'Doctor') AND available = TRUE AND medical_status = 'cleared' AND experience >= 8",
     "hints": [
-      "The printed manifest is short, but each person must meet all three flight rules.",
-      "Choose the two badge fields first. Then check availability, the medical decision and years in the field.",
-      "Build a `WHERE` with three checks joined by `AND`. Verify that six years qualifies and that the decision is `'cleared'`."
+      "Which four jobs does this flight need?",
+      "Return names and roles. Apply the same three flight rules to each profession.",
+      "Group the jobs with parentheses before adding your conditions with `AND`."
     ],
-    "reward": "Final selection confirmed. Project ARES has its expedition crew. You did it, Officer.",
+    "reward": "Six seats, six people. The crew list is confirmed. Alex is waiting for you in the assembly hall.",
     "guide": 10,
     "scene": "launchpad",
     "ordered": false,
@@ -172,36 +172,39 @@
     "reports": [
       {
         "id": "coverage",
-        "label": "Duty coverage",
-        "task": "Which professions can report tonight? List each profession once. Everyone counted must be available and medically cleared.",
-        "solution": "SELECT DISTINCT role FROM astronauts WHERE available AND medical_status='cleared'",
+        "label": "Available specialists",
+        "task": "Show their professions, each once.",
+        "solution": "SELECT DISTINCT role FROM applicants WHERE available = TRUE AND medical_status = 'cleared' AND experience >= 8",
         "hints": [
-          "Count kinds of work, not people.",
-          "Check availability and medical clearance together.",
-          "Request only the profession. Repeated professions belong on one line."
-        ]
+          "Which jobs could fly today?",
+          "Check all three flight requirements together.",
+          "Select one profession per result. Exactly eight years counts."
+        ],
+        "dialogue": "First, which jobs can we fill? Count only available people with medical clearance and at least eight years of experience."
       },
       {
         "id": "watch",
-        "label": "First watch",
-        "task": "Send the complete files for pilots or engineers who can take the first watch. Exclude anyone unavailable, anyone without medical clearance and anyone with fewer than eight years of experience.",
-        "solution": "SELECT * FROM astronauts WHERE (role='Pilot' OR role='Engineer') AND available AND medical_status='cleared' AND NOT (experience < 8)",
+        "label": "Preparing the spacecraft",
+        "task": "Show the full applications of qualified pilots and engineers. Check availability, medical clearance and the eight-year minimum.",
+        "solution": "SELECT * FROM applicants WHERE (role='Pilot' OR role='Engineer') AND available AND medical_status='cleared' AND NOT (experience < 8)",
         "hints": [
-          "A pilot and an engineer can each take this watch.",
-          "Group the two professions before checking the requirements both share.",
-          "Compare the experience with eight. Someone with exactly eight years qualifies."
-        ]
+          "Look for people who can build or test the ship.",
+          "Group the two professions before checking availability, health and experience.",
+          "Use parentheses around the alternatives. Eight years qualifies."
+        ],
+        "dialogue": "Our pilots and engineers will finish and test the ship. I need to see the full applications of those who meet our flight requirements."
       },
       {
         "id": "manifest",
-        "label": "Flight manifest",
-        "task": "For the final passenger list, send each available, medically cleared candidate with at least six years of experience. Print the name first and profession second.",
-        "solution": "SELECT name, role FROM astronauts\nWHERE available = TRUE\n  AND medical_status = 'cleared'\n  AND experience >= 6;",
+        "label": "Confirming the crew",
+        "task": "Prepare the final crew list.",
+        "solution": "SELECT name, role FROM applicants WHERE (role = 'Pilot' OR role = 'Engineer' OR role = 'Scientist' OR role = 'Doctor') AND available = TRUE AND medical_status = 'cleared' AND experience >= 8",
         "hints": [
-          "The printed manifest is short, but each person must meet all three flight rules.",
-          "Choose the two badge fields first. Then check availability, the medical decision and years in the field.",
-          "Build a `WHERE` with three checks joined by `AND`. Verify that six years qualifies and that the decision is `'cleared'`."
-        ]
+          "Which four jobs does this flight need?",
+          "Return names and roles. Apply the same three flight rules to each profession.",
+          "Group the jobs with parentheses before adding your conditions with `AND`."
+        ],
+        "dialogue": "We need pilots, engineers, scientists and doctors. Everyone must meet our three flight requirements. Send their names and roles so we can announce the crew."
       }
     ]
   }

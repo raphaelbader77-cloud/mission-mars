@@ -105,7 +105,10 @@ test("Engineering work orders on real Pyodide and PostgreSQL", async (t) => {
         await next();
         await rollback("DELETE FROM warehouse");
         await rollback("DELETE FROM warehouse WHERE quality<90");
+        await rollback("DELETE FROM warehouse WHERE quality<=30");
         await run("DELETE FROM warehouse WHERE 30>quality");
+        assert.ok(session.rows.warehouse.some(r=>r.quality===30));
+        assert.ok(session.rows.warehouse.find(r=>r.item==="Hatch Seal").quality>=30);
         await next();
       },
     );
@@ -158,16 +161,16 @@ test("Engineering work orders on real Pyodide and PostgreSQL", async (t) => {
         assert.equal(qty("Lithium"), 10);
         await command("consult", null); // Older v4 exports store a recipe visit this way.
         await run("SELECT * FROM inventory");
-        for (const part of [
-          "Battery",
-          "Circuit Board",
-          "Circuit Board",
-          "Navigation System",
-        ])
-          await run(produce(part));
+        await run(stage(["Silicon",6],["Copper",2]));
+        assert.equal(qty("Circuit Board"),0);
+        await run("DELETE FROM crafting");
+        assert.equal((await run(stage(["Silicon",6],["Copper",3]))).amount,3);
+        assert.equal(qty("Circuit Board"),3);
+        await run(produce("Battery"));
+        await run(produce("Navigation System"));
         await run(install("Navigation System"));
         assert.equal(session.state.passed, false);
-        for (const part of ["Circuit Board", "Metal Frame", "Life Support"])
+        for (const part of ["Metal Frame", "Life Support"])
           await run(produce(part));
         await run(install("Life Support"));
         assert.equal(session.state.passed, true);
@@ -177,33 +180,25 @@ test("Engineering work orders on real Pyodide and PostgreSQL", async (t) => {
     await t.test(
       "Flight release, reload, import and malformed record rollback",
       async () => {
+        await skip();
         assert.equal(
           (await run("SELECT * FROM spacecraft WHERE system='Missing'"))
             .advance,
           false,
         );
-        const [circuit, reserves, grades] = data.missions[11].queries;
-        await run(grades);
-        assert.deepEqual(session.state.inspections, [2]);
-        assert.equal((await run(grades)).advance,false);
-        await run(circuit);
-        await run(reserves);
-        await run(
-          "INSERT INTO inventory(material,quantity,category) VALUES('Seal Kit',4,'Supply')",
-        );
-        await rollback(
-          "UPDATE spacecraft SET verified=TRUE WHERE system='Power Module'",
-        );
-        await run("UPDATE inventory SET quantity=5 WHERE material='Seal Kit'");
-        await run("DELETE FROM warehouse WHERE quality<30");
+        assert.equal(session.rows.warehouse.find(r=>r.item==="Hatch Seal").quality,15);
+        await run(data.missions[11].queries[0]);
         await rollback("UPDATE spacecraft SET verified=true WHERE installed");
+        await run("INSERT INTO inventory(material,quantity,category) VALUES('Seal Kit',2,'Supply')");
+        await rollback("INSERT INTO inventory(material,quantity,category) VALUES('Seal Kit',2,'Supply')");
         await rollback("INSERT INTO inventory(material,quantity,category) VALUES('Hatch Seal',1,'Component')");
         await run("INSERT INTO crafting VALUES('Seal Kit',2),('Nickel',1)");
-        assert.equal(qty("Hatch Seal"),1);
-        assert.equal(qty("Seal Kit"),3);
+        assert.equal(qty("Hatch Seal"),0);
+        assert.equal(qty("Seal Kit"),0);
+        assert.equal(qty("Nickel"),14);
+        assert.equal(session.state.pressurePassed,true);
+        await rollback("UPDATE spacecraft SET verified=true WHERE system='Life Support'");
         await run("UPDATE spacecraft SET verified=TRUE WHERE installed");
-        assert.equal((await run("SELECT * FROM spacecraft WHERE verified")).advance,false);
-        await run(data.missions[11].queries.at(-1));
         await next();
         await skip();
         assert.equal(session.state.done, true);
@@ -224,7 +219,7 @@ test("Engineering work orders on real Pyodide and PostgreSQL", async (t) => {
       },
     );
     await t.test("older inspection imports preserve booked deliveries and completed endings",async()=>{
-      const transition=session.events.findIndex(([action,value])=>action==="next" && value==="inspection");
+      const transition=session.events.findIndex(([action,value])=>action==="next" && value==="airlock");
       const legacy=[...session.events.slice(0,transition),["next",null],
         ...data.legacyInspection.queries.map(sql=>["run",sql]),
         ["run","INSERT INTO inventory(material,quantity,category) VALUES('Seal Kit',4,'Supply')"]];
