@@ -1,3 +1,4 @@
+import {chapterCard,replayControls,logInfo} from "./transit-view.js";
 import {itemGrid} from "./inventory-view.js";
 import {selector,translated,glossary} from "./i18n.js";
 import { milestones } from "./cinematic.js";
@@ -42,11 +43,11 @@ export function directory(s) {
     "Chapter Selection",
     `<div class="chapterfirst"><span class="eyebrow">CHAPTER 01 &nbsp; · &nbsp; ${s.completed}/${missions.length} COMPLETE</span><h3>The Chosen Few</h3><p>Earth · ARES Space Center</p>
  ${missions.map((m) => btn("mission-select", `<span class="idx">${num(m.id)}</span><span>${esc(m.title)}</span><small>${m.id <= s.completed ? "REPLAY" : m.id === s.completed + 1 ? "OPEN" : "LOCKED"}</small>`, "directory-row", `data-id="${m.id}" ${m.id > s.completed + 1 ? "disabled" : ""}`)).join("")}
- ${s.completed === missions.length ? btn("summary", "View flight crew", "primary") : ""}</div><div class="chapterfirst"><span class="eyebrow">CHAPTER 02 · ${s.engineering?.done?"COMPLETE":s.completed===missions.length?"UNLOCKED":"LOCKED"}</span><h3>Building the Future</h3><p>${s.engineering?"Engineering work order "+s.engineering.mission+" of 12.":"Build and install the systems that will take the crew to Mars."}</p>${btn("eng-start",s.engineering?"Continue Chapter 2":"Enter Chapter 2","primary",s.completed===missions.length && !s.pending_film?"":"disabled")}</div><div class="cap">PLANNED CHAPTERS</div>${chapters
-   .slice(2)
+ ${s.completed === missions.length ? btn("summary", "View flight crew", "primary") : ""}</div><div class="chapterfirst"><span class="eyebrow">CHAPTER 02 · ${s.engineering?.done?"COMPLETE":s.completed===missions.length?"UNLOCKED":"LOCKED"}</span><h3>Building the Future</h3><p>${s.engineering?"Engineering work order "+s.engineering.mission+" of 12.":"Build and install the systems that will take the crew to Mars."}</p>${btn("eng-start",s.engineering?"Continue Chapter 2":"Enter Chapter 2","primary",s.completed===missions.length && !s.pending_film?"":"disabled")}</div>${chapterCard(s)}<div class="cap">PLANNED CHAPTERS</div>${chapters
+   .slice(3)
    .map(
      ([title, place, story], i) =>
-       `<details class="guide-entry"><summary><span>${num(i + 3)} &nbsp; <span>${esc(title)}</span></span><small>${icon("lock", 11)} LOCKED</small></summary><p>${esc(place)}. ${esc(story)}</p><small>Coming in a future expansion.</small></details>`,
+       `<details class="guide-entry"><summary><span>${num(i + 4)} &nbsp; <span>${esc(title)}</span></span><small>${icon("lock", 11)} LOCKED</small></summary><p>${esc(place)}. ${esc(story)}</p><small>Coming in a future expansion.</small></details>`,
    )
    .join("")}`,
   );
@@ -59,7 +60,7 @@ export function settings(s) {
  <div class="setting"><label>Cinematic music volume <input class="score-volume" aria-label="Music volume" type="range" min="0" max="100" value="${s.volume}"></label></div>
  <div class="buttons">${btn("replay-intro","Replay introduction","secondary")}${btn("replay-tour","Replay tutorial","secondary")}</div>
  ${Object.entries(milestones).filter(([id]) => Number(id) <= s.completed && Number(id) !== s.pending_film).map(([id, scene]) => btn("replay-film", "Replay · " + esc(scene.title), "linkbutton", 'data-id="' + id + '"')).join("")}
- <div class="cap">LOCAL SAVE</div><p>Clearing browser data can erase your flight record. Keep an export to move your crew to another device.</p>
+ ${replayControls(s.transit)}<div class="cap">LOCAL SAVE</div><p>Clearing browser data can erase your flight record. Keep an export to move your crew to another device.</p>
  ${s.hasBackup ? '<p>Earlier save updated. Completed missions are kept. The new crew rules apply to the final selection.</p>'+btn("export-backup","Download original save","secondary") : ""}
  <div class="buttons">${btn("export", "Export Save", "secondary", s.started ? "" : "disabled")}${btn("import", "Import Save", "secondary")}<input hidden type="file" id="file" accept=".json,application/json"></div><hr>${btn("reset", "Reset Progress", "danger", s.started ? "" : "disabled")}`,
   );
@@ -69,10 +70,11 @@ export function tablesOverview(tables) {
     const labels=t.columns.map(c=>c.name);
     const rows=t.rows.map(row=>Array.isArray(row) ? row : labels.map(name=>row[name]));
     const places={applicants:"Applications",crew:"Crew",inventory:"Material storage",warehouse:"Equipment warehouse",crafting:"Crafting Station",recipes:"Recipe Book",spacecraft:"Spacecraft"};
+    const log=places[t.table]?null:logInfo(t.table,t.columns,rows);
     const legend = t.table === "warehouse" ? '<p class="quality-legend">0–29 · Unusable / 30–84 · Needs repair / 85–95 · Check again / 96–100 · Ready to use</p>' :
       t.table === "applicants" ? '<p>Experience is in years. Medical results: cleared = fit to fly, pending = waiting, rejected = unfit to fly.</p>' : "";
-    return `<details class="guide-entry table-entry"><summary><span><span>${esc(places[t.table])}</span> · <code>${esc(t.table)}</code></span><small>${rows.length} rows</small></summary>
-      ${legend}${table(labels,rows)}${["inventory","warehouse"].includes(t.table) ? itemGrid(t.rows) : ""}<details class="field-reference"><summary>Column information</summary>
+    return `<details class="guide-entry table-entry"><summary><span><span>${esc(log?.place??places[t.table])}</span> · <code>${esc(t.table)}</code></span><small>${rows.length} rows</small></summary>
+      ${log?.legend??legend}${table(labels,rows)}${["inventory","warehouse"].includes(t.table) ? itemGrid(t.rows) : ""}<details class="field-reference"><summary>Column information</summary>${log?.descriptions??""}
       ${table(["Column","Type","Key"],t.columns.map(c=>[c.name,c.type,c.foreign?"References "+c.foreign:c.primary?"Primary key":"—"])).replace("<table>",'<table class="schema-labels">')}</details></details>`;
   }).join(""));
 }

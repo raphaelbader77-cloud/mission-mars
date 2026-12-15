@@ -1,0 +1,220 @@
+import { expect, test } from "@playwright/test";
+import { readFile } from "node:fs/promises";
+import { missionCheckpoint } from "../src/js/playtest-checkpoints.js";
+import { lessons } from "../src/js/transit-course.js";
+import ready from "./fixtures/crew-ready.json" with { type: "json" };
+
+const button = (p, a) => p.locator(`[data-act="${a}"]:visible`).last();
+const click = (p, a) => button(p, a).click({ timeout: 30000 });
+async function upload(p, data, valid = true) {
+  await click(p, "settings");
+  await p
+    .locator("#file")
+    .setInputFiles(
+      {
+        name: "flight.json",
+        mimeType: "application/json",
+        buffer: Buffer.from(JSON.stringify(data)),
+      },
+      { timeout: 30000 },
+    );
+  await click(p, "confirm-import");
+  if (valid)
+    await expect(p.locator("#dialog")).not.toBeVisible({ timeout: 30000 });
+  else {
+    await expect(p.locator("#modal-notice")).toContainText("invalid");
+    await click(p, "close");
+  }
+}
+async function save(p) {
+  await click(p, "settings");
+  const d = p.waitForEvent("download");
+  await click(p, "export");
+  const data = JSON.parse(await readFile(await (await d).path(), "utf8"));
+  await click(p, "close");
+  return data;
+}
+async function run(p, sql) {
+  await p.locator(".cm-content").fill(sql.replaceAll("\n", " "));
+  await click(p, "transit-run");
+}
+async function reload(p) {
+  await p.reload();
+  await click(p, "continue");
+}
+const start = (n) =>
+  missionCheckpoint(
+    { ...ready, roster: "ares-25-v2" },
+    { chapter: 3, mission: n },
+  );
+test("v5 recovery, isolated practice, mobile deck, reset and tamper rejection", async ({
+  page: p,
+  browser,
+}, info) => {
+  test.setTimeout(240000);
+  const errors = [];
+  p.on("pageerror", (e) => errors.push(e.message));
+  await p.emulateMedia({ reducedMotion: "reduce" });
+  await p.goto("./");
+  await upload(p, start(6));
+  await click(p, "continue");
+  const editor = p.locator(".cm-content");
+  const initial = await save(p);
+  expect(initial.version).toBe(5);
+  for (const sql of [
+    "UPDATE link_samples SET margin_db=42",
+    "SELECT * FROM relay_passes",
+    lessons[6].sql,
+  ]) {
+    await run(p, sql);
+    await expect(p.locator("#result .retry")).toBeVisible();
+    expect(await save(p)).toEqual(initial);
+  }
+  await run(p, lessons[5].sql);
+  await expect(p.locator("#result .pass")).toBeVisible();
+  await expect(p.locator("#instruction")).toBeFocused();
+  await expect(p.locator("#deck")).toHaveCSS("animation-name", "none");
+  await click(p, "deck");
+  await expect(p.locator(".coverage .chosen")).toHaveCount(0);
+  await expect(p.locator(".coverage >div")).toHaveCount(5);
+  const coverage = await save(p);
+  await reload(p);
+  await expect(editor).toContainText("COUNT");
+  await expect(p.locator("#deck")).not.toHaveClass(/pulse/);
+  await click(p, "transit-restore-prompt");
+  await click(p, "transit-restore");
+  await expect(p.locator(".cm-placeholder")).toBeVisible();
+  expect(await save(p)).toEqual(initial);
+  await upload(p, coverage);
+  await click(p, "continue");
+  await expect(editor).toContainText("COUNT");
+  await editor.fill("SELECT window_id");
+  await click(p, "guide");
+  await p.locator("dialog[open] .language-select").selectOption("de");
+  await expect(p.locator("#guide-6")).toContainText("filtert einzelne Zeilen");
+  await click(p, "close");
+  await expect(editor).toHaveText("SELECT window_id");
+  await click(p, "deck");
+  for (const [width, height] of [
+    [360, 800],
+    [390, 844],
+    [720, 450],
+  ]) {
+    await p.setViewportSize({ width, height });
+    await expect(p.locator("#deck")).toContainText("Messabdeckung");
+    expect(
+      await p.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+    await p.screenshot({
+      path: info.outputPath("coverage-" + width + ".png"),
+      fullPage: true,
+    });
+  }
+  await p.setViewportSize({ width: 1440, height: 900 });
+  await p.evaluate(() => (document.documentElement.style.zoom = "200%"));
+  expect(
+    await p.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(1440);
+  await p.screenshot({ path: info.outputPath("zoom-200.png"), fullPage: true });
+  await p.evaluate(() => (document.documentElement.style.zoom = ""));
+  await p.setViewportSize({ width: 390, height: 844 });
+  await run(p, lessons[6].sql);
+  await expect(p.locator('.instrument[data-slot="6"] .chosen')).toHaveCount(3);
+  await expect(p.locator("#deck")).toContainText("Auswahl für die Probe");
+  await p.screenshot({
+    path: info.outputPath("shortlist.png"),
+    fullPage: true,
+  });
+  await p.locator("header .language-select").selectOption("en");
+  await reload(p);
+  await expect(button(p, "transit-next")).toBeVisible();
+  await button(p, "transit-next").evaluate((el) => {
+    el.click();
+    el.click();
+  });
+  await expect(p.locator(".transit-film")).toHaveAttribute("data-frame", "6");
+  await reload(p);
+  await click(p, "transit-skip");
+  await expect(p.locator("#deck")).toHaveAttribute("data-stage", "2");
+  await expect(p.locator("#instruction")).toHaveText(lessons[7].objective);
+  await click(p, "tables");
+  await expect(
+    p.locator(".table-entry").last().locator("tbody").first().locator("tr"),
+  ).toHaveCount(31);
+  await click(p, "close");
+  for (let n = 0; n < 3; n++) await click(p, "hint");
+  await expect(p.locator("#worked-example")).toBeEmpty();
+  await expect(p.locator("#hint-log p")).toHaveCount(3);
+  await p.screenshot({ path: info.outputPath("approach.png"), fullPage: true });
+  await editor.fill("SELECT window_id FROM link_samples");
+  const before = await save(p);
+  await click(p, "settings");
+  await click(p, "transit-replay");
+  await click(p, "transit-skip");
+  await expect(editor).toHaveText("SELECT window_id FROM link_samples");
+  await click(p, "chapters");
+  await p.locator('[data-act=transit-practice][data-mission="6"]').click();
+  await expect(p.locator("#instruction")).toHaveText(lessons[5].objective);
+  await run(p, lessons[5].sql);
+  await expect(p.locator("#result .pass")).toBeVisible();
+  await click(p, "practice-end");
+  await expect(editor).toHaveText("SELECT window_id FROM link_samples");
+  expect(await save(p)).toEqual(before);
+  for (const mutation of [
+    (s) => s.transit.events.splice(2, 1),
+    (s) => s.transit.events.push(["next", lessons[7].id]),
+    (s) => (s.transit.events[2][3] = "SELECT * FROM relay_passes"),
+    (s) => s.engineering.pop(),
+    (s) => (s.transit.version = "transit-v2"),
+    (s) => (s.format = "mission-mars-playtest"),
+  ]) {
+    const invalid = structuredClone(before);
+    mutation(invalid);
+    await upload(p, invalid, false);
+    expect(await save(p)).toEqual(before);
+  }
+  const fresh = await browser.newPage();
+  await fresh.goto(p.url());
+  await upload(fresh, coverage);
+  await click(fresh, "continue");
+  await expect(fresh.locator("#instruction")).toHaveText(lessons[6].objective);
+  expect(await save(fresh)).toEqual(coverage);
+  await fresh.close();
+  await editor.fill(lessons[7].sql.replaceAll("\n", " "));
+  await button(p, "transit-run").evaluate((el) => {
+    el.click();
+    el.click();
+  });
+  await expect(p.locator("#result .pass")).toContainText("Window 2");
+  await click(p, "transit-next");
+  await expect(p.locator(".transit-film")).toHaveAttribute("data-frame", "7");
+  await reload(p);
+  await expect(p.locator(".transit-film")).toHaveAttribute("data-frame", "7");
+  await click(p, "transit-forward");
+  await expect(p.locator(".transit-film")).toHaveAttribute("data-frame", "8");
+  await reload(p);
+  await expect(p.locator(".transit-film")).toHaveAttribute("data-frame", "8");
+  await click(p, "transit-back");
+  await expect(p.locator(".transit-film")).toHaveAttribute("data-frame", "7");
+  await click(p, "transit-skip");
+  await expect(p.locator(".finale")).toBeVisible();
+  await expect(p.locator("#deck")).toHaveAttribute("data-stage", "3");
+  const complete = await save(p);
+  await click(p, "transit-replay");
+  await click(p, "transit-skip");
+  expect(await save(p)).toEqual(complete);
+  await click(p, "transit-restart-prompt");
+  await click(p, "transit-restart");
+  await expect(p.locator(".transit-film")).toHaveAttribute("data-frame", "1");
+  await click(p, "transit-forward");
+  await expect(p.locator(".transit-film")).toHaveAttribute("data-frame", "2");
+  await reload(p);
+  await expect(p.locator(".transit-film")).toHaveAttribute("data-frame", "2");
+  await p.locator("header .language-select").selectOption("de");
+  await expect(p.locator("#frame-title")).toContainText("Wir heben ab");
+  const reset = await save(p);
+  expect(reset.engineering).toEqual(initial.engineering);
+  expect(reset.state.crew_ids).toEqual([1, 2, 4, 6, 11]);
+  expect(reset.transit.events).toHaveLength(2);
+  expect(errors).toEqual([]);
+});

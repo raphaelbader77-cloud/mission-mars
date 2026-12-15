@@ -2,7 +2,7 @@ import {richCopy} from "./i18n.js";
 import { btn, esc } from "./ui-kit.js";
 
 const keywords = new Set(
-  "SELECT FROM DISTINCT WHERE AND OR NOT IN BETWEEN LIKE INSERT INTO VALUES UPDATE SET DELETE TRUE FALSE".split(
+  "SELECT FROM DISTINCT WHERE AND OR NOT IN BETWEEN LIKE INSERT INTO VALUES UPDATE SET DELETE TRUE FALSE ORDER BY ASC DESC LIMIT COUNT SUM AVG MIN MAX GROUP HAVING".split(
     " ",
   ),
 );
@@ -33,7 +33,7 @@ export function learningText(copy) {
 }
 export function lessonBody(lesson) {
   return `<p>${learningText(lesson.explanation)}</p><div class="cap">GENERAL SYNTAX</div><pre>${teachingCode(lesson.syntax, lesson.focus)}</pre>
-  <div class="cap">EXAMPLE</div><pre>${teachingCode(lesson.example, lesson.focus)}</pre><p class="example-result">${learningText(lesson.result)}</p>`;
+  <div class="cap">EXAMPLE</div>${lesson.caption ? "<p>"+learningText(lesson.caption)+"</p>" : ""}<pre>${teachingCode(lesson.example, lesson.focus)}</pre><p class="example-result">${learningText(lesson.result)}</p>`;
 }
 export function assistance() {
   return (

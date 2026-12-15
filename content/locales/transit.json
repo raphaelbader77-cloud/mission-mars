@@ -1,0 +1,882 @@
+{
+  "enter": [
+    "Enter Chapter 3",
+    "Kapitel 3 starten"
+  ],
+  "deck": [
+    "Flight Deck",
+    "Flugdeck"
+  ],
+  "earth": [
+    "Earth orbit",
+    "Erd\u00adumlauf\u00adbahn"
+  ],
+  "cruise": [
+    "Cruise",
+    "Flug zum Mars"
+  ],
+  "approach": [
+    "Mars approach",
+    "Mars\u00adanflug"
+  ],
+  "orbit": [
+    "Mars orbit",
+    "Mars\u00adumlauf\u00adbahn"
+  ],
+  "nudge": [
+    "Open the Flight Deck to see the reports you've sent and the ship's current status.",
+    "Öffne das Flugdeck, um gesendete Berichte und den aktuellen Zustand des Schiffs zu sehen."
+  ],
+  "route": [
+    "Flight route",
+    "Flugroute"
+  ],
+  "link": [
+    "Link",
+    "Verbindung"
+  ],
+  "reserve": [
+    "Reserve",
+    "Reserve"
+  ],
+  "receiver": [
+    "Receiver",
+    "Empfänger"
+  ],
+  "archive": [
+    "Previous reports",
+    "Frühere Berichte"
+  ],
+  "coverage": [
+    "Coverage",
+    "Messabdeckung"
+  ],
+  "shortlist": [
+    "Rehearsal shortlist",
+    "Auswahl für die Probe"
+  ],
+  "awaiting": [
+    "Awaiting report",
+    "Bericht ausstehend"
+  ],
+  "confirmed": [
+    "Confirmed",
+    "Bestätigt"
+  ],
+  "wait": [
+    "Waiting for your report",
+    "Bericht ausstehend"
+  ],
+  "schedule": [
+    "Relay schedule",
+    "Funkplan"
+  ],
+  "contacts": [
+    "Reserved contacts",
+    "Reservierte Funkfenster"
+  ],
+  "backup": [
+    "Backup link",
+    "Ersatzverbindung"
+  ],
+  "power": [
+    "Receiver power",
+    "Empfängerenergie"
+  ],
+  "temperature": [
+    "Receiver temperature",
+    "Empfängertemperatur"
+  ],
+  "windows": [
+    "Rehearsal windows",
+    "Probefenster"
+  ],
+  "lock": [
+    "Beacon lock",
+    "Signal erfasst"
+  ],
+  "avg": [
+    "Average",
+    "Mittelwert"
+  ],
+  "min": [
+    "Lowest",
+    "Tiefster Wert"
+  ],
+  "max": [
+    "Highest",
+    "Höchster Wert"
+  ],
+  "range": [
+    "Operating range",
+    "Betriebsbereich"
+  ],
+  "budget": [
+    "{available} kWh available · {required} kWh needed",
+    "{available} kWh verfügbar · {required} kWh nötig"
+  ],
+  "checked": [
+    "{count} successful link checks",
+    "Erfolgreiche Funkprüfungen: {count}"
+  ],
+  "window": [
+    "Window {window} · {margin} dB",
+    "Funkfenster {window} · {margin} dB"
+  ],
+  "s1": [
+    "Schedule received",
+    "Funkplan erhalten"
+  ],
+  "s2": [
+    "Earth report sent",
+    "Bericht an die Erde gesendet"
+  ],
+  "s3": [
+    "Backup link confirmed",
+    "Ersatzverbindung bestätigt"
+  ],
+  "s4": [
+    "Power confirmed",
+    "Energie bestätigt"
+  ],
+  "s5": [
+    "Receiver ready",
+    "Empfänger bereit"
+  ],
+  "s6": [
+    "Rehearsal sent",
+    "Probebericht gesendet"
+  ],
+  "s8": [
+    "Mars orbit confirmed",
+    "Marsumlaufbahn bestätigt"
+  ],
+  "locked": [
+    "Complete the Chapter 2 handover to enter Liftoff.",
+    "Schliesse die Übergabe in Kapitel 2 ab, um abzuheben."
+  ],
+  "stub": [
+    "Landing operations will open in Chapter 4.",
+    "Die Landung beginnt in Kapitel 4."
+  ],
+  "intro": [
+    "Replay Liftoff introduction",
+    "Einleitung zu «Abheben» wiederholen"
+  ],
+  "arrival": [
+    "Replay arrival",
+    "Ankunft wiederholen"
+  ],
+  "restore": [
+    "Restore mission checkpoint",
+    "Missionsstand wiederherstellen"
+  ],
+  "restart": [
+    "Restart Chapter 3",
+    "Kapitel 3 neu starten"
+  ],
+  "practice": [
+    "Practise without changing your flight",
+    "Üben, ohne den Flugstand zu ändern"
+  ],
+  "confirm": [
+    "Restart Liftoff? This resets your flight reports and keeps your crew and ship.",
+    "Kapitel 3 neu starten? Das setzt deine Flugberichte zurück. Crew und Schiff bleiben erhalten."
+  ],
+  "policy": [
+    "Send one read-only report from an open flight log.",
+    "Sende eine einzelne Leseabfrage aus einem verfügbaren Flugprotokoll."
+  ],
+  "shape": [
+    "Check the order and types of the fields in your report.",
+    "Prüfe die Reihenfolge und Typen der Felder in deinem Bericht."
+  ],
+  "probe": [
+    "Your report fits these records. It needs to work when the readings change as well. Check the rule in the briefing.",
+    "Dein Bericht passt zu diesen Daten. Er muss auch bei anderen Messwerten stimmen. Prüfe die Regel im Auftrag."
+  ],
+  "syntax": [
+    "Check your SQL syntax and quotes.",
+    "Prüfe die SQL-Syntax und die Anführungszeichen."
+  ],
+  "fields": [
+    "Check the field names in Tables Overview.",
+    "Prüfe die Feldnamen in der Tabellenübersicht."
+  ],
+  "timeout": [
+    "This query took too long. Try a simpler report.",
+    "Die Abfrage dauerte zu lange. Versuche es mit einem einfacheren Bericht."
+  ],
+  "save": [
+    "We couldn't confirm the save. Reopen the flight deck before sending another report.",
+    "Der Spielstand konnte nicht bestätigt werden. Öffne das Flugdeck erneut, bevor du einen weiteren Bericht sendest."
+  ],
+  "ready": [
+    "ready ('Ready')",
+    "verfügbar ('Ready')"
+  ],
+  "hold": [
+    "on hold ('Hold')",
+    "gesperrt ('Hold')"
+  ],
+  "offline": [
+    "offline ('Offline')",
+    "abgeschaltet ('Offline')"
+  ],
+  "recv": [
+    "receiver ('Receiver')",
+    "Empfänger ('Receiver')"
+  ],
+  "cabin": [
+    "cabin ('Cabin')",
+    "Kabine ('Cabin')"
+  ],
+  "radio": [
+    "link ('Link')",
+    "Funk ('Link')"
+  ],
+  "thermal": [
+    "thermal ('Thermal')",
+    "Temperatur ('Thermal')"
+  ],
+  "rehearsal": [
+    "rehearsal ('Rehearsal')",
+    "Probe ('Rehearsal')"
+  ],
+  "current": [
+    "approach ('Approach')",
+    "Anflug ('Approach')"
+  ],
+  "L1miller": [
+    "I still have a fleck of paint from the workshop on my glove. I thought I'd scrape it off before launch. I think I'll leave it.",
+    "An meinem Handschuh klebt noch ein Farbfleck aus der Werkstatt. Ich wollte ihn vor dem Start abkratzen. Jetzt lasse ich ihn dran."
+  ],
+  "alt1": [
+    "ARES on the launchpad at dawn.",
+    "ARES bei Sonnenaufgang auf der Startrampe."
+  ],
+  "L2pilot": [
+    "Liftoff. ARES is flying.",
+    "Wir heben ab. ARES fliegt."
+  ],
+  "alt2": [
+    "ARES rises above the launch tower.",
+    "ARES steigt über den Startturm."
+  ],
+  "L3reyes": [
+    "I can see the coast. I used to think leaving Earth would make it look small. It doesn't.",
+    "Ich sehe die Küste. Ich dachte, von hier oben würde die Erde klein aussehen. Das tut sie nicht."
+  ],
+  "L3nova": [
+    "We're in Earth orbit. Before we go, let's put our last contact windows on the flight deck.",
+    "Wir sind in der Erdumlaufbahn. Holen wir vor dem Abflug unsere letzten Funkfenster aufs Flugdeck."
+  ],
+  "alt3": [
+    "Earth's blue coast curves below ARES.",
+    "Die blaue Küste der Erde zieht unter ARES vorbei."
+  ],
+  "L4control": [
+    "ARES, we have your report. The crew who built the launch tower are still outside, watching. You're clear to depart.",
+    "ARES, wir haben euren Bericht. Die Leute, die den Startturm gebaut haben, stehen immer noch draussen und schauen euch nach. Ihr habt Freigabe zum Abflug."
+  ],
+  "L4pilot": [
+    "Departure burn complete. Next stop, Mars.",
+    "Das Abflugmanöver ist abgeschlossen. Nächster Halt: Mars."
+  ],
+  "alt4": [
+    "ARES leaves Earth orbit.",
+    "ARES verlässt die Erdumlaufbahn."
+  ],
+  "L5reyes": [
+    "On our first night, we all watched Earth until it slipped behind the ship. Months later, I still look for it when I come on duty. Today I looked the other way. That orange speck is Mars.",
+    "In der ersten Nacht schauten wir alle zur Erde, bis sie hinter dem Schiff verschwand. Monate später suche ich sie immer noch, wenn meine Schicht beginnt. Heute habe ich in die andere Richtung geschaut. Der orange Punkt ist der Mars."
+  ],
+  "alt5": [
+    "An orange point appears beyond the cabin window.",
+    "Vor dem Fenster der Kabine erscheint ein orangefarbener Punkt."
+  ],
+  "L6pilot": [
+    "Come to the window. We're the first people to see the Sun rise over Mars from this close. When you're ready, I need one dependable beacon window for our position check.",
+    "Kommt ans Fenster. Wir sind die ersten Menschen, die die Sonne aus dieser Nähe über dem Mars aufgehen sehen. Sobald ihr bereit seid, brauche ich ein verlässliches Funkfenster für die Positionsprüfung."
+  ],
+  "alt6": [
+    "First light reaches the rim of Mars as ARES approaches.",
+    "Beim Anflug von ARES fällt das erste Licht auf den Rand des Mars."
+  ],
+  "L7nova": [
+    "Window {window} is clear. We have the position fix. The pilot is starting the burn to enter Mars orbit.",
+    "Fenster {window} ist klar. Unsere Position ist bestätigt. Der Pilot startet das Bremsmanöver für die Marsumlaufbahn."
+  ],
+  "alt7": [
+    "A receiver light turns green near Mars.",
+    "Beim Mars leuchtet die Anzeige des Empfängers grün."
+  ],
+  "L8chen": [
+    "We're in orbit. Save this for Earth: all six of us made it. The first home we build down there will be for the people who come after us.",
+    "Wir sind in der Umlaufbahn. Speichere das für die Erde: Wir haben es alle sechs geschafft. Das erste Zuhause, das wir dort unten bauen, ist für die Menschen, die nach uns kommen."
+  ],
+  "alt8": [
+    "ARES in orbit above Mars.",
+    "ARES in der Umlaufbahn über dem Mars."
+  ],
+  "c3-relay-schedule": [
+    "A View of Earth",
+    "Ein Blick auf die Erde"
+  ],
+  "r0.NOVA": [
+    "The pilot is planning backward from departure. Put the latest contacts at the top, including the ones on hold, so we know what we can count on before we go.",
+    "Im Cockpit planen sie vom Abflug aus rückwärts. Zeig die spätesten Funkfenster zuerst, auch die gesperrten. Dann wissen wir, auf welche Fenster wir zählen können."
+  ],
+  "r0.objective": [
+    "Send every relay pass. Show its pass number, start minute and status. Put the latest passes first. If two start together, put the smaller pass number first.",
+    "Sende alle Funkfenster. Zeige Nummer, Startminute und Status. Zeige die spätesten Fenster zuerst. Beginnen zwei gleichzeitig, steht die kleinere Nummer zuerst."
+  ],
+  "r0.intro": [
+    "Each row in `relay_passes` is a planned radio pass. The start minute is counted from the start of this schedule.",
+    "Jede Zeile in `relay_passes` ist ein geplantes Funkfenster. Die Startminute zählt ab dem Beginn dieses Plans."
+  ],
+  "r0.explanation": [
+    "`ORDER BY` sorts your results. `ASC` puts small numbers first and is the default. `DESC` puts large numbers first. A second field only decides ties in the first one.",
+    "`ORDER BY` sortiert das Ergebnis. `ASC` stellt kleine Zahlen nach vorne und ist die Voreinstellung. `DESC` stellt grosse Zahlen nach vorne. Das zweite Feld entscheidet nur bei Gleichstand im ersten."
+  ],
+  "r0.caption": [
+    "Put the tallest plants first. If two are the same height, put the smaller pot number first.",
+    "Zeige die höchsten Pflanzen zuerst. Sind zwei gleich hoch, steht die kleinere Topfnummer zuerst."
+  ],
+  "r0.1": [
+    "Start with what belongs on the screen: every pass and its full record.",
+    "Beginne mit dem, was auf den Bildschirm gehört: alle Funkfenster mit sämtlichen Angaben."
+  ],
+  "r0.2": [
+    "Which field tells you when a pass starts? When it ties, compare the pass numbers.",
+    "Welches Feld zeigt, wann ein Funkfenster beginnt? Vergleiche bei Gleichstand die Nummern."
+  ],
+  "r0.3": [
+    "Add `ORDER BY` after the table name. Sort the start minute down and the pass number up.",
+    "Ergänze `ORDER BY` nach dem Tabellennamen. Sortiere die Startminute absteigend und die Nummer aufsteigend."
+  ],
+  "r0.error0": [
+    "We need the latest start first. Break ties by the smaller pass number.",
+    "Der späteste Start gehört nach vorne. Bei Gleichstand zählt die kleinere Nummer."
+  ],
+  "r0.error1": [
+    "This is the full schedule. Include passes on hold as well.",
+    "Das ist der vollständige Plan. Zeige auch die gesperrten Funkfenster."
+  ],
+  "r0.success": [
+    "Schedule on the flight deck. The pilot can see both the open and closed passes. Let's pick our two contacts.",
+    "Der Funkplan ist auf dem Flugdeck. Der Pilot sieht die verfügbaren und die gesperrten Fenster. Wählen wir unsere beiden Kontakte."
+  ],
+  "r0.result": [
+    "The list starts with the tallest plant. Pot numbers settle height ties.",
+    "Die höchste Pflanze steht zuerst. Bei gleicher Höhe entscheidet die Topfnummer."
+  ],
+  "c3-first-contacts": [
+    "Two Calls Home",
+    "Zwei Funksprüche nach Hause"
+  ],
+  "r1.NOVA": [
+    "Earth control is waiting for our launch report. We'll send it through the first ready relay and listen for their reply through the next one. A pass on hold can't carry either message.",
+    "Die Leitstelle wartet auf unseren Startbericht. Wir senden ihn über die erste freie Relaisstation und hören beim nächsten Fenster auf die Antwort. Über ein gesperrtes Fenster geht keine Nachricht."
+  ],
+  "r1.objective": [
+    "Send the pass numbers and start minutes for the two earliest ready passes ('Ready'), earliest first. At the same minute, choose lower pass numbers first.",
+    "Sende Nummer und Startminute der beiden frühesten verfügbaren Funkfenster ('Ready'), das früheste zuerst. Bei gleicher Startminute haben kleinere Nummern Vorrang."
+  ],
+  "r1.explanation": [
+    "`LIMIT` keeps at most that many rows. Sort before you limit so the first rows are the ones you want. Use a second sort field if the first can tie.",
+    "`LIMIT` behält höchstens so viele Zeilen. Sortiere vorher, damit die richtigen Zeilen oben stehen. Nutze bei möglichen Gleichständen ein zweites Sortierfeld."
+  ],
+  "r1.caption": [
+    "Choose the two cheapest books. If prices match, the smaller book number wins.",
+    "Wähle die zwei günstigsten Bücher. Bei gleichem Preis hat die kleinere Buchnummer Vorrang."
+  ],
+  "r1.1": [
+    "A pass must be ready before its start time can matter.",
+    "Das Funkfenster muss verfügbar sein. Erst dann spielt die Startzeit eine Rolle."
+  ],
+  "r1.2": [
+    "Look at the minute first and the pass number second. Three passes can start together.",
+    "Vergleiche zuerst die Startminute und dann die Fensternummer. Drei Fenster können gleichzeitig beginnen."
+  ],
+  "r1.3": [
+    "After the two sorting fields, keep just two rows with `LIMIT 2`.",
+    "Behalte nach den beiden Sortierfeldern mit `LIMIT 2` nur zwei Zeilen."
+  ],
+  "r1.error0": [
+    "Passes on hold can't carry our calls. Check the status and take the two earliest ready passes.",
+    "Gesperrte Fenster können unsere Funksprüche nicht übertragen. Prüfe den Status und wähle die zwei frühesten verfügbaren Fenster."
+  ],
+  "r1.error1": [
+    "Take exactly two passes. At the same minute, the smaller pass number comes first.",
+    "Wähle genau zwei Fenster. Bei gleicher Minute steht die kleinere Nummer zuerst."
+  ],
+  "r1.success": [
+    "Earth received our launch report and the crew's farewell. Their reply is in. We can leave orbit.",
+    "Die Erde hat unseren Startbericht und den Abschiedsgruss der Crew erhalten. Die Antwort ist da. Wir dürfen die Umlaufbahn verlassen."
+  ],
+  "r1.result": [
+    "At most two books appear, starting with the cheapest.",
+    "Es erscheinen höchstens zwei Bücher. Das günstigste steht zuerst."
+  ],
+  "c3-receiver-checks": [
+    "Can We Hear Mars?",
+    "Hören wir den Mars?"
+  ],
+  "r2.Alex": [
+    "We can't send a technician out from Earth anymore. Sarah and I tried the backup path on the long-range receiver. We need to know whether it worked more than once.",
+    "Von der Erde kann niemand mehr für eine Reparatur zu uns kommen. Sarah und ich haben den Ersatzweg am Langstreckenempfänger getestet. Wir müssen wissen, ob er mehr als einmal funktioniert hat."
+  ],
+  "r2.NOVA": [
+    "Two good link checks are enough to confirm the backup path. Temperature checks have their own report.",
+    "Zwei erfolgreiche Funkprüfungen reichen, um die Ersatzverbindung zu bestätigen. Für die Temperaturprüfungen gibt es einen eigenen Bericht."
+  ],
+  "r2.objective": [
+    "Report how many link checks ('Link') passed. Send one number.",
+    "Melde, wie viele Funkprüfungen ('Link') erfolgreich waren. Sende eine Zahl."
+  ],
+  "r2.intro": [
+    "`receiver_checks` records link and temperature tests. `passed` shows whether the check passed. `temp_c` is measured in degrees Celsius.",
+    "`receiver_checks` enthält Funk- und Temperaturprüfungen. `passed` zeigt, ob die Prüfung erfolgreich war. `temp_c` ist die Temperatur in Grad Celsius."
+  ],
+  "r2.explanation": [
+    "`COUNT(*)` counts the rows left after `WHERE`. It gives one number, even when no rows match.",
+    "`COUNT(*)` zählt die Zeilen, die nach `WHERE` übrig sind. Es liefert eine Zahl, selbst wenn keine Zeile passt."
+  ],
+  "r2.caption": [
+    "Count only parcels that arrived.",
+    "Zähle nur die Pakete, die angekommen sind."
+  ],
+  "r2.1": [
+    "We need a number of successful link checks, not a list of checks.",
+    "Wir brauchen die Anzahl erfolgreicher Funkprüfungen. Eine Liste der Prüfungen reicht nicht."
+  ],
+  "r2.2": [
+    "The kind must be 'Link', and the check must have passed.",
+    "Die Prüfungsart muss 'Link' sein und die Prüfung muss erfolgreich sein."
+  ],
+  "r2.3": [
+    "Put `COUNT(*)` in the result and put both conditions after `WHERE`.",
+    "Setze `COUNT(*)` ins Ergebnis und beide Bedingungen hinter `WHERE`."
+  ],
+  "r2.error0": [
+    "Send a single count. Use both the check type and the pass flag.",
+    "Sende eine einzige Anzahl. Prüfe die Prüfungsart und das Erfolgsfeld."
+  ],
+  "r2.error1": [
+    "Count only successful 'Link' checks. A passed temperature check has a different job.",
+    "Zähle nur erfolgreiche Prüfungen mit 'Link'. Temperaturprüfungen gehören in einen anderen Bericht."
+  ],
+  "r2.success": [
+    "Backup link confirmed. Now we need enough power to keep the receiver on during the Mars pass.",
+    "Die Ersatzverbindung steht. Jetzt brauchen wir genug Energie für den Empfänger beim Vorbeiflug am Mars."
+  ],
+  "r2.result": [
+    "One number tells you how many parcels arrived.",
+    "Eine Zahl zeigt, wie viele Pakete angekommen sind."
+  ],
+  "c3-power-reserve": [
+    "Power to Listen",
+    "Energie fürs Empfangsfenster"
+  ],
+  "r3.Alex": [
+    "The receiver needs 16 kWh for the long listen. The cabin banks keep the crew supplied with air and heat. I want a full contact window using only the banks set aside for the receiver.",
+    "Der Empfänger braucht 16 kWh für das lange Empfangsfenster. Die Batterien der Kabine halten die Luftversorgung und die Heizung am Laufen. Ich will ein ganzes Empfangsfenster mit den Batterien abdecken, die für den Empfänger vorgesehen sind."
+  ],
+  "r3.objective": [
+    "Send the total energy in kWh from ready banks ('Ready') assigned to the receiver ('Receiver').",
+    "Sende die gesamte Energie in kWh aus verfügbaren Batterien ('Ready'), die dem Empfänger zugeteilt sind ('Receiver')."
+  ],
+  "r3.intro": [
+    "`power_reserve` shows each bank, what it powers, its status and the energy it holds.",
+    "`power_reserve` zeigt jede Batterie, ihren Zweck, ihren Status und ihren Energieinhalt."
+  ],
+  "r3.explanation": [
+    "`SUM(column)` adds values across the matching rows. It returns one total for the column.",
+    "`SUM(spalte)` addiert die Werte der passenden Zeilen. Das Ergebnis ist die Summe dieser Spalte."
+  ],
+  "r3.caption": [
+    "Add the weights of the crates already loaded.",
+    "Addiere die Gewichte der bereits verladenen Kisten."
+  ],
+  "r3.1": [
+    "We need total energy. Counting batteries gives us a different number.",
+    "Wir brauchen die gesamte Energie. Die Anzahl Batterien beantwortet eine andere Frage."
+  ],
+  "r3.2": [
+    "Keep the rows for 'Receiver' whose status is 'Ready'. The kWh are in `energy_kwh`.",
+    "Behalte die Zeilen mit 'Receiver' und dem Status 'Ready'. Die kWh stehen in `energy_kwh`."
+  ],
+  "r3.3": [
+    "Put `SUM` around the energy field after `SELECT`, then filter by purpose and status.",
+    "Setze nach `SELECT` die Funktion `SUM` um das Energiefeld. Filtere danach nach Zweck und Status."
+  ],
+  "r3.error0": [
+    "Add the energy figures for ready receiver banks. Leave out the cabin banks and offline banks.",
+    "Addiere die Energie der verfügbaren Empfängerbatterien. Lass Kabinenbatterien und abgeschaltete Batterien weg."
+  ],
+  "r3.error1": [
+    "We need the amount of energy, in kWh. Return one total.",
+    "Wir brauchen die Energiemenge in kWh. Gib eine einzige Summe zurück."
+  ],
+  "r3.success": [
+    "{available} kWh available. That's enough for the receiver. The cabin keeps its own power.",
+    "{available} kWh verfügbar. Das reicht für den Empfänger. Die Kabine behält ihre eigene Energie."
+  ],
+  "r3.result": [
+    "The report gives the combined weight of the loaded crates.",
+    "Der Bericht zeigt das Gesamtgewicht der verladenen Kisten."
+  ],
+  "c3-temperature-range": [
+    "A Steady Receiver",
+    "Stabile Temperatur"
+  ],
+  "r4.Alex": [
+    "The first call from Mars could last a while. We ran the receiver for a full shift to see if it could stay on. It works between 15 and 25 °C, including those limits. Show me where the temperature settled and how far it moved.",
+    "Der erste Kontakt beim Mars könnte eine Weile dauern. Wir liessen den Empfänger eine ganze Schicht laufen, um zu sehen, ob er durchhält. Er arbeitet zwischen 15 und 25 °C, einschliesslich der Grenzwerte. Zeig mir, wo die Temperatur im Mittel lag und wie stark sie schwankte."
+  ],
+  "r4.objective": [
+    "For the temperature checks ('Thermal'), report the average, lowest and highest temperature, in that order. Include every temperature reading from those checks.",
+    "Melde für die Temperaturprüfungen ('Thermal') die durchschnittliche, tiefste und höchste Temperatur, in dieser Reihenfolge. Berücksichtige alle Messwerte dieser Prüfungen."
+  ],
+  "r4.explanation": [
+    "`AVG` finds the mean, `MIN` the lowest value and `MAX` the highest. Each can read the same column and give its own result.",
+    "`AVG` berechnet den Mittelwert, `MIN` liefert den kleinsten und `MAX` den grössten Wert. Alle drei Funktionen können dieselbe Spalte auswerten."
+  ],
+  "r4.caption": [
+    "Compare the average, smallest and largest output of the test solar panels.",
+    "Vergleiche die mittlere, kleinste und grösste Leistung der getesteten Solarpanels."
+  ],
+  "r4.1": [
+    "The average says where readings tend to sit. The ends of the range show whether any reading went outside the band.",
+    "Der Mittelwert zeigt, wo die Werte ungefähr liegen. Die beiden Extremwerte zeigen, ob eine Messung ausserhalb des Bereichs lag."
+  ],
+  "r4.2": [
+    "Work with `temp_c` three times. Choose the temperature checks by kind.",
+    "Verwende `temp_c` dreimal. Wähle die Temperaturprüfungen über die Art der Prüfung aus."
+  ],
+  "r4.3": [
+    "In the result, write `AVG`, `MIN` and `MAX` in that order and separate them with commas.",
+    "Schreibe im Ergebnis `AVG`, `MIN` und `MAX` in dieser Reihenfolge und trenne sie mit Kommas."
+  ],
+  "r4.error0": [
+    "The pilot needs one row: mean first, then lowest, then highest.",
+    "Der Pilot braucht eine Zeile: zuerst den Mittelwert, dann den tiefsten und den höchsten Wert."
+  ],
+  "r4.error1": [
+    "Use the thermal checks only. Keep their full temperature range.",
+    "Verwende nur die Temperaturprüfungen. Behalte den ganzen gemessenen Temperaturbereich."
+  ],
+  "r4.success": [
+    "The receiver stayed inside its operating range. We're ready to listen at long range.",
+    "Der Empfänger blieb im erlaubten Temperaturbereich. Wir können jetzt Signale aus grösserer Entfernung empfangen."
+  ],
+  "r4.result": [
+    "One row gives the mean, the smallest value and the largest value.",
+    "Eine Zeile zeigt den Mittelwert, den kleinsten und den grössten Wert."
+  ],
+  "c3-rehearsal": [
+    "How Much Can We Trust?",
+    "Wie gut sind unsere Daten?"
+  ],
+  "r5.Maya": [
+    "No crew has flown this approach before. These recordings came from the relay. Before we trust the archive, tell me how often it recorded each window.",
+    "Noch keine Crew ist diesen Anflug geflogen. Die Aufnahmen stammen von der Relaisstation. Bevor wir uns auf das Archiv verlassen, sag mir, wie viele Messungen es für jedes Fenster gibt."
+  ],
+  "r5.objective": [
+    "In the rehearsal recordings ('Rehearsal'), show every window number and its reading count. Include windows with only one or two readings.",
+    "Zeige aus den Probeaufnahmen ('Rehearsal') jede Fensternummer und die Anzahl Messungen. Zeige auch Fenster mit nur einer oder zwei Messungen."
+  ],
+  "r5.intro": [
+    "`link_samples` contains one beacon reading per row. `window_id` groups readings from the same window. `phase` identifies the scan. `margin_db` says how far the signal is above the receiver's minimum.",
+    "`link_samples` enthält pro Zeile eine Signalmessung. `window_id` fasst Messungen aus demselben Fenster zusammen. `phase` bezeichnet die Messreihe. `margin_db` zeigt, wie weit das Signal über dem Empfangsminimum liegt."
+  ],
+  "r5.explanation": [
+    "GROUP BY collects rows that share a value. COUNT(*) counts the rows in each group.",
+    "GROUP BY fasst Zeilen mit gleichem Wert zusammen. COUNT(*) zählt die Zeilen in jeder Gruppe."
+  ],
+  "r5.caption": [
+    "Show how many readings each garden bed has in spring.",
+    "Zeige für jedes Gartenbeet, wie viele Messungen es im Frühling gibt."
+  ],
+  "r5.1": [
+    "One row is one reading. A window can have several readings.",
+    "Eine Zeile ist eine Messung. Ein Fenster kann mehrere Messungen haben."
+  ],
+  "r5.2": [
+    "Put readings with the same window number together.",
+    "Fasse Messungen mit derselben Fensternummer zusammen."
+  ],
+  "r5.3": [
+    "Show window_id and COUNT(*). Use GROUP BY window_id.",
+    "Zeige window_id und COUNT(*). Verwende GROUP BY window_id."
+  ],
+  "r5.error0": [
+    "Show one count per window and keep the windows with very few readings.",
+    "Zeige eine Anzahl pro Fenster und behalte auch Fenster mit sehr wenigen Messungen."
+  ],
+  "r5.success": [
+    "Coverage mapped. We can see which windows have very little evidence.",
+    "Die Messabdeckung steht fest. Jetzt sehen wir, zu welchen Fenstern es nur wenige Messungen gibt."
+  ],
+  "r5.result": [
+    "Every bed with spring readings appears once with its count.",
+    "Jedes Beet mit Frühlingsmessungen erscheint einmal mit seiner Anzahl."
+  ],
+  "r6.NOVA": [
+    "Your coverage map shows where we've only heard a moment of the signal. For the pilot's rehearsal, keep windows with at least three readings.",
+    "Deine Übersicht zeigt, wo wir das Signal nur kurz gehört haben. Behalte für die Probe im Cockpit die Fenster mit mindestens drei Messungen."
+  ],
+  "r6.objective": [
+    "From the rehearsal recordings ('Rehearsal'), send every window with at least three readings. Show each window number and how many readings it has.",
+    "Sende aus den Probeaufnahmen ('Rehearsal') jedes Fenster mit mindestens drei Messungen. Zeige die Fensternummer und die Anzahl Messungen."
+  ],
+  "r6.explanation": [
+    "`WHERE` filters individual rows. `GROUP BY` puts matching rows into groups. `COUNT(*)` can then count each group. `HAVING` keeps groups whose totals meet your rule.",
+    "`WHERE` filtert einzelne Zeilen. `GROUP BY` fasst passende Zeilen zu Gruppen zusammen. `COUNT(*)` zählt dann die Zeilen je Gruppe. `HAVING` behält Gruppen, deren Ergebnis die Regel erfüllt."
+  ],
+  "r6.caption": [
+    "List each garden bed with at least four spring readings and show its count.",
+    "Zeige jedes Gartenbeet mit mindestens vier Frühlingsmessungen und gib die Anzahl an."
+  ],
+  "r6.1": [
+    "One row is a reading. One window can have several readings. We need one count per window.",
+    "Eine Zeile ist eine Messung. Ein Fenster kann mehrere Messungen haben. Wir brauchen eine Anzahl pro Fenster."
+  ],
+  "r6.2": [
+    "Group the rows by `window_id`. Count what's in each group. A window with exactly three also qualifies.",
+    "Gruppiere nach `window_id`. Zähle die Zeilen je Gruppe. Ein Fenster mit genau drei Messungen zählt ebenfalls."
+  ],
+  "r6.3": [
+    "Keep the rehearsal rows with `WHERE`. After `GROUP BY`, use `HAVING COUNT(*) >= 3`.",
+    "Wähle mit `WHERE` die Probeaufnahmen. Nutze nach `GROUP BY` die Bedingung `HAVING COUNT(*) >= 3`."
+  ],
+  "r6.error0": [
+    "We need one total per window. Group by window number.",
+    "Wir brauchen eine Anzahl je Fenster. Gruppiere nach der Fensternummer."
+  ],
+  "r6.error1": [
+    "Include windows with exactly three readings. Check that your rule counts whole groups.",
+    "Fenster mit genau drei Messungen gehören dazu. Prüfe, ob deine Regel ganze Gruppen zählt."
+  ],
+  "r6.success": [
+    "Three windows have enough rehearsal data. The pilot has the report format. Here's the first scan from Mars.",
+    "Drei Fenster haben genügend Probemessungen. Der Pilot kennt den Bericht. Jetzt trifft die erste Messreihe vom Mars ein."
+  ],
+  "r6.result": [
+    "A bed appears once if it has at least four spring readings.",
+    "Jedes Beet mit mindestens vier Frühlingsmessungen erscheint einmal."
+  ],
+  "c3-beacon-lock": [
+    "One Clear Signal",
+    "Ein klares Signal"
+  ],
+  "r7.NOVA": [
+    "There's the relay. Some windows look strong for a moment and then fade. If we try the wrong one, the pilot may lose the beacon during the position check.",
+    "Da ist die Relaisstation. In manchen Fenstern ist das Signal kurz stark und fällt dann ab. Wählen wir das falsche Fenster, könnte der Pilot das Signal während der Positionsprüfung verlieren."
+  ],
+  "r7.Alex": [
+    "Give the pilot one window that holds up across several readings. The approach scan is live. The old recordings are still open for comparison.",
+    "Gib dem Piloten ein Fenster, in dem das Signal über mehrere Messungen stabil genug war. Die aktuelle Messreihe ist da. Die alten Aufnahmen bleiben zum Vergleich verfügbar."
+  ],
+  "r7.objective": [
+    "Send one window from the current scan ('Approach'). It needs at least 3 readings, a weakest reading of at least 8 dB and an average of at least 12 dB. Choose the highest average. If averages tie, take the smaller window number. Send the window number and its average in dB.",
+    "Sende ein Fenster aus der aktuellen Messreihe ('Approach'). Es braucht mindestens 3 Messungen, einen tiefsten Messwert von mindestens 8 dB und einen Mittelwert von mindestens 12 dB. Wähle den höchsten Mittelwert. Bei Gleichstand gewinnt die kleinere Fensternummer. Sende die Nummer und den Mittelwert in dB."
+  ],
+  "r7.explanation": [
+    "Reopen the earlier guide pages for groups, averages and ranking. The pilot needs one window number and its average.",
+    "Öffne bei Bedarf die bisherigen Handbuchseiten zu Gruppen, Mittelwerten und Reihenfolge. Der Pilot braucht eine Fensternummer und ihren Mittelwert."
+  ],
+  "r7.1": [
+    "A strong instant can be misleading. Judge each window using all of its readings from the current scan.",
+    "Ein kurz starkes Signal kann täuschen. Beurteile jedes Fenster anhand aller seiner Messungen aus der aktuellen Reihe."
+  ],
+  "r7.2": [
+    "Calculate the count, lowest reading and average per window. Apply the three checks to each whole group.",
+    "Berechne Anzahl, tiefsten Wert und Mittelwert pro Fenster. Prüfe die drei Bedingungen für jede ganze Gruppe."
+  ],
+  "r7.3": [
+    "Use the group rules before ranking. Sort by average down and window number up, then keep one row.",
+    "Prüfe die Gruppen vor dem Sortieren. Sortiere nach dem Mittelwert absteigend und der Fensternummer aufsteigend. Behalte dann eine Zeile."
+  ],
+  "r7.error0": [
+    "The pilot needs the current scan only. Judge the whole window before filtering by its weakest reading.",
+    "Der Pilot braucht nur die aktuelle Messreihe. Beurteile das ganze Fenster, bevor du nach dem tiefsten Messwert filterst."
+  ],
+  "r7.error1": [
+    "Each window needs enough readings and must meet both dB limits. The exact limits count.",
+    "Jedes Fenster braucht genügend Messungen und muss beide dB-Grenzen erfüllen. Die Grenzwerte selbst zählen mit."
+  ],
+  "r7.error2": [
+    "Choose one window. Prefer the highest average, and use the smaller window number when averages tie.",
+    "Wähle ein Fenster. Der höchste Mittelwert hat Vorrang. Bei Gleichstand gewinnt die kleinere Fensternummer."
+  ],
+  "r7.success": [
+    "Window {window} locked at an average of {margin} dB. The pilot has a steady beacon for the position check.",
+    "Fenster {window} ist erfasst. Der Mittelwert liegt bei {margin} dB. Der Pilot hat ein stabiles Signal für die Positionsprüfung."
+  ],
+  "control": [
+    "Earth Control",
+    "Leitstelle"
+  ],
+  "rule": [
+    "Current scan → Check each window → Rank the windows that qualify",
+    "Aktuelle Messreihe → Jedes Fenster prüfen → Geeignete Fenster sortieren"
+  ],
+  "rules": [
+    "Pilot’s checklist",
+    "Checkliste des Piloten"
+  ],
+  "nextChapter": [
+    "Next chapter · The Red Planet",
+    "Nächstes Kapitel · Der rote Planet"
+  ],
+  "beacon": [
+    "Beacon window {window} · {margin} dB",
+    "Funkfenster {window} · {margin} dB"
+  ],
+  "directory": [
+    "CHAPTER 03",
+    "KAPITEL 03"
+  ],
+  "resume": [
+    "Continue Chapter 3",
+    "Kapitel 3 fortsetzen"
+  ],
+  "flight": [
+    "Flight reports",
+    "Flugberichte"
+  ],
+  "departure": [
+    "Replay departure",
+    "Abflug wiederholen"
+  ],
+  "crossing": [
+    "Replay crossing",
+    "Überflug wiederholen"
+  ],
+  "sight": [
+    "Replay approach",
+    "Anflug wiederholen"
+  ],
+  "replay3": [
+    "Replay chapter 3 introduction",
+    "Einleitung zu Kapitel 3 wiederholen"
+  ],
+  "example": [
+    "Example only. These tables are separate from the flight logs.",
+    "Nur ein Beispiel. Diese Tabellen gehören nicht zu den Flugprotokollen."
+  ],
+  "tourTables": [
+    "Open a log to see its rows, units and field names.",
+    "Öffne ein Protokoll für die Zeilen, Einheiten und Feldnamen."
+  ],
+  "tourGuide": [
+    "Use the Guide for syntax and examples from other situations.",
+    "Im Handbuch findest du die Syntax und Beispiele aus anderen Situationen."
+  ],
+  "back": [
+    "Return to your flight",
+    "Zurück zum Flug"
+  ],
+  "invalid": [
+    "This flight record is incomplete or invalid. Your current save is unchanged.",
+    "Dieser Flugbericht ist unvollständig oder ungültig. Dein Spielstand bleibt unverändert."
+  ],
+  "pass_id": [
+    "Pass number",
+    "Fensternummer"
+  ],
+  "start_minute": [
+    "Start minute from the beginning of the schedule",
+    "Startminute ab Beginn des Plans"
+  ],
+  "status": [
+    "Status",
+    "Status"
+  ],
+  "check_id": [
+    "Check ID",
+    "Prüfungsnummer"
+  ],
+  "kind": [
+    "Check type",
+    "Prüfungsart"
+  ],
+  "passed": [
+    "Passed",
+    "Erfolgreich"
+  ],
+  "temp_c": [
+    "Receiver housing temperature (°C)",
+    "Temperatur des Empfängergehäuses (°C)"
+  ],
+  "bank_id": [
+    "Bank number",
+    "Batterienummer"
+  ],
+  "purpose": [
+    "Purpose",
+    "Zweck"
+  ],
+  "energy_kwh": [
+    "Energy stored (kWh)",
+    "Gespeicherte Energie (kWh)"
+  ],
+  "sample_id": [
+    "Sample ID",
+    "Messnummer"
+  ],
+  "phase": [
+    "Phase",
+    "Messreihe"
+  ],
+  "window_id": [
+    "Window number within this phase",
+    "Fensternummer in dieser Messreihe"
+  ],
+  "sample_minute": [
+    "Sample minute from the start of this survey",
+    "Messminute ab Beginn dieser Messreihe"
+  ],
+  "margin_db": [
+    "Signal margin above minimum (dB)",
+    "Signalreserve über dem Minimum (dB)"
+  ],
+  "checks": [
+    "Receiver checks",
+    "Empfängerprüfungen"
+  ],
+  "samples": [
+    "Beacon readings",
+    "Signalmessungen"
+  ],
+  "pilotFix": [
+    "Position check",
+    "Positionsprüfung"
+  ],
+  "restartTitle": [
+    "Restart Liftoff?",
+    "Kapitel 3 neu starten?"
+  ],
+  "confirmRestore": [
+    "Restore the start of this mission and clear its reports?",
+    "Den Missionsbeginn wiederherstellen und die Berichte dieser Mission löschen?"
+  ],
+  "open": [
+    "Open flight log",
+    "Flugprotokoll öffnen"
+  ],
+  "powerLabel": [
+    "Energy reserve",
+    "Energiereserve"
+  ],
+  "dismiss": [
+    "Exit practice",
+    "Übung beenden"
+  ],
+  "metric": [
+    "{number} °C",
+    "{number} °C"
+  ]
+}

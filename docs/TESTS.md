@@ -1,8 +1,8 @@
-# Testprotokoll · Kapitel 1 und 2
+# Testprotokoll · Kapitel 1 bis 3
 
 ## Zweisprachige Abschlussmissionen
 
-Der automatisierte Katalogvergleich prüft 814 Texte auf vorhandene deutsche Fassungen, Schweizer Orthografie und übereinstimmende Platzhalter. Darunter sind die Aufgaben, Dialoge und Hinweise aller 21 Missionen, die zehn SQL-Handbucheinträge, die Filmtexte, die alte Endabnahme und 462 Meldungen für Oberfläche, Tutorial, Rückmeldungen und Wortschatz. SQL-Beispiele, Datenbankwerte und Eigennamen werden in beiden Sprachen gemeinsam verwendet.
+Der automatisierte Katalogvergleich prüft die Texte auf vorhandene deutsche Fassungen, Schweizer Orthografie und übereinstimmende Platzhalter. Darunter sind die Aufgaben, Dialoge und Hinweise aller 21 Missionen, die zehn SQL-Handbucheinträge, die Filmtexte, die alte Endabnahme und 462 Meldungen für Oberfläche, Tutorial, Rückmeldungen und Wortschatz. SQL-Beispiele, Datenbankwerte und Eigennamen werden in beiden Sprachen gemeinsam verwendet.
 
 Der Chromium-Test in `tests/bilingual.spec.js` startet mit `de-CH`, wechselt im Menü, in den Einstellungen, im Film, im Rundgang, in den Abschlussmissionen und im Rezeptbuch die Sprache. Er reicht die Crewberichte in umgekehrter Reihenfolge ein, lädt den Spielstand nach dem ersten Bericht und später mit einer halbfertigen Schleusendichtung neu und prüft die Übergabe an die Startleitung. Die Bildschirmaufnahmen im README stammen aus diesem Durchlauf. Der Pages-Workflow wiederholt den Test am öffentlichen Einstiegspunkt. Die regulären Browserdurchläufe testen zusätzlich beide Kapitel auf Englisch, die gesperrte Release-Konfiguration und den Export/Import älterer Spielstände.
 
@@ -39,11 +39,19 @@ Ein zusätzlicher Kompatibilitätstest importierte einen echten Export aus der v
 
 ## Entwicklermodus
 
-Der Playtest-Build läuft beim Browsertest auf einem zweiten lokalen Port. Alle 21 Missionen werden in wechselnder Reihenfolge direkt geöffnet und jeweils über den SQL-Editor abgeschlossen. Im letzten Bauauftrag sind die drei Systeme eingebaut. Die neu geprüfte Ersatzdichtung hat Qualität 15. Nickel liegt im Materiallager, Sarahs zwei Dichtungskits sind noch nicht erfasst. Der Test prüft auch die verbrauchten Rohstoffe.
+Der Playtest-Build läuft beim Browsertest auf einem zweiten lokalen Port. Alle 28 Missionen werden in wechselnder Reihenfolge direkt geöffnet und jeweils über den SQL-Editor abgeschlossen. Im letzten Bauauftrag sind die drei Systeme eingebaut. Die neu geprüfte Ersatzdichtung hat Qualität 15. Nickel liegt im Materiallager, Sarahs zwei Dichtungskits sind noch nicht erfasst. Der Test prüft auch die verbrauchten Rohstoffe.
 
 Ein zweiter Durchlauf verwendet einen gespeicherten regulären Werftauftrag mit einer Einheit Kupfer auf der Werkbank. Zwei Tabs auf demselben Ursprung verwenden parallel ihre eigenen Datenbanken. Beide Intros, Neustart, Wechsel zwischen Kapiteln, Export, Import, Neuladen und Zurücksetzen erhalten die Trennung. Nach dem Ausschalten des Entwicklermodus entspricht der reguläre Export dem ursprünglichen Spielstand.
 
 Beim Produktionsbuild prüft Playwright die ausgegebenen JavaScript-Dateien und öffnet ausdrücklich eine URL mit `?playtest=1`. Von einem neuen Spielstand aus ist genau die erste Mission wählbar. Erst nach ihrer Lösung wird die zweite Mission zugänglich. Der reguläre Spieldurchlauf prüft den späteren Übergang zur Montagehalle.
+
+## Abheben
+
+`tests/transit.test.mjs` führt die acht Berichte mit jeweils zwei Lösungen in PGlite aus. Es prüft die Tupel unabhängig vom SQL-Vergleich, einschliesslich der zweiten Datenmenge, einer zusätzlichen fehlerhaften Temperaturmessung und eines Anflugs ohne geeignetes Fenster. Für dieselben Python-Regeln in Pyodide werden die beiden älteren Inspektionen und die aktuelle Reparatur vollständig nachgespielt. Der Test simuliert auch eine fehlende Speicherbestätigung.
+
+`tests/expedition.spec.js` spielt alle drei Kapitel im regulären Build auf Englisch und Deutsch bis zur gespeicherten Umlaufbahn. Die englische Route zeigt die acht Tafeln, die deutsche überspringt die Filme von Kapitel 3. Die Messung pro Bericht beginnt vor dem Tastenkürzel und endet mit dem sichtbaren Beleg. `tests/transit.spec.js` prüft unter anderem den Wechsel zwischen den beiden Probeberichten, Übungskopien, doppelte Eingaben, manipulierte Importe, einen neuen Browserkontext und das Zurückblättern nach Ankunft. Aufnahmen entstehen unter `test-results/` mit 360, 390 und 720 CSS-Pixeln sowie bei 200 % CSS-Zoom. Das sind simulierte Ansichten.
+
+Für einen zusätzlichen Durchlauf in Firefox nach dem Build `npx playwright install firefox` und `npx playwright test tests/expedition.spec.js --browser=firefox` ausführen. Die reguläre Vorschau nutzt Port 4290, da Firefox Port 4190 blockiert. Der Entwicklermodus nutzt weiter Port 4191.
 
 ## Wiederholen
 

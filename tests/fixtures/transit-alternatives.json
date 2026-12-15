@@ -1,0 +1,10 @@
+[
+  "SELECT * FROM relay_passes ORDER BY start_minute DESC, pass_id;",
+  "SELECT p.pass_id AS pass, p.start_minute AS minute FROM relay_passes AS p WHERE p.status IN ('Ready') ORDER BY 2, 1 LIMIT 2;",
+  "SELECT COUNT(check_id) AS good_checks FROM receiver_checks WHERE passed AND kind IN ('Link');",
+  "SELECT SUM(p.energy_kwh) AS total_kwh FROM power_reserve p WHERE p.status IN ('Ready') AND p.purpose = 'Receiver';",
+  "SELECT AVG(c.temp_c) AS mean_c, MIN(c.temp_c) AS low_c, MAX(c.temp_c) AS high_c FROM receiver_checks c WHERE c.kind IN ('Thermal');",
+  "SELECT s.window_id AS window_no, COUNT(s.sample_id) AS readings FROM link_samples s WHERE s.phase IN ('Rehearsal') GROUP BY s.window_id ORDER BY window_no;",
+  "SELECT s.window_id, COUNT(s.sample_id) AS readings FROM link_samples s WHERE s.phase IN ('Rehearsal') GROUP BY s.window_id HAVING COUNT(s.sample_id) > 2 ORDER BY s.window_id;",
+  "SELECT s.window_id AS window_no, AVG(s.margin_db) AS mean_db\nFROM link_samples AS s\nWHERE s.phase IN ('Approach')\nGROUP BY s.window_id\nHAVING AVG(s.margin_db) >= 12 AND MIN(s.margin_db) >= 8 AND COUNT(s.sample_id) > 2\nORDER BY mean_db DESC, window_no\nLIMIT 1;"
+]

@@ -77,7 +77,7 @@ export function engineeringEnd() {
     .map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`)
     .join(
       "",
-    )}</dl><h3>Next Chapter – Liftoff</h3>${btn("home", "Main menu", "primary")}</div></section>`;
+    )}</dl><h3>Next Chapter – Liftoff</h3>${btn("transit-start","Enter Chapter 3","primary")} ${btn("home", "Main menu", "secondary")}</div></section>`;
 }
 const heading = (name, side = "") =>
   `<div class="paneltitle"><strong>${name}</strong><small>${side}</small></div>`;
