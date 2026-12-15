@@ -1,3 +1,6 @@
+import * as trip from "./transit-view.js";
+import {lessons,gates} from "./transit-course.js";
+import {t} from "./i18n.js";
 import { cinematic, welcomeFrame, score } from "./cinematic.js";
 import {engineeringLesson} from "./engineering-session.js";
 import {engineeringScreen, engineeringFilm, engineeringEnd, engineeringFeedback, engineeringGuide, tourMenu, tours, tourAt} from "./engineering-view.js";
@@ -48,7 +51,7 @@ let screen = "menu",
   busy = false;
 let databaseCache, engineeringFields, bootError, pendingImport;
 let hintMission;
-let selectedReport;
+let selectedReport, practiceOrigin;
 function crewReport() {
   const reports = mission().reports;
   if (!reports) return;
@@ -78,6 +81,9 @@ function paint() {
   editor?.destroy();
   editor = null;
   const content =
+    screen==="transit-film" ? trip.film(state,replay) :
+    screen==="transit-end" ? trip.orbit(state.transit) :
+    screen==="transit" ? trip.workbench(state,output) :
     dev && screen === "engineering-replay" ? engineeringFilm({ scene: "opening", frame: replay.frame }) :
     screen === "engineering"
       ? engineeringScreen(state.engineering,output)
@@ -96,20 +102,21 @@ function paint() {
     foot() +
     "</main>";
   toolbar();
-  score(inFilm() || screen === "engineering-film" || (dev && screen === "engineering-replay"), state.volume);
+  score(inFilm() || screen==="transit-film" || screen === "engineering-film" || (dev && screen === "engineering-replay"), state.volume);
   window.scrollTo(0, 0);
   document.querySelector("#frame-title")?.focus({ preventScroll:true });
-  if (screen === "mission" || screen === "engineering") {
+  if (screen === "mission" || screen === "engineering" || screen==="transit") {
+    const flying=screen==="transit";
     const eng = screen === "engineering";
-    const key = eng ? "eng-"+state.engineering.mission : mission().id;
+    const key = flying ? transitKey() : eng ? "eng-"+state.engineering.mission : mission().id;
     const target = $("editor");
     import("./editor.js")
       .then(({ buildEditor }) => {
         if (!target.isConnected) return;
         editor = buildEditor(
           target,
-          drafts.get(key) ?? "",
-          () => dispatch(eng ? "eng-run" : "run"),
+          drafts.get(key) ?? (flying?state.transit.starter:""),
+          () => dispatch(flying?"transit-run":eng ? "eng-run" : "run"),
           (val) => {
             drafts.set(key,val);
             if(output) { output=null; renderResult(); }
@@ -126,6 +133,10 @@ function enter(next) {
   replay = null;
   screen = next;
   output = null;
+  if(next==="transit"){
+    if(hintMission!==transitKey())hints=0;
+    hintMission=transitKey();
+  }
   if (next === "mission" || next === "engineering") {
     const key = next === "mission" ? "flight-" + state.current : "engineering-" + state.engineering.mission;
     if (key !== hintMission) hints = 0;
@@ -134,6 +145,10 @@ function enter(next) {
   paint();
 }
 function renderResult() {
+  if(screen==="transit"){
+    $("result").innerHTML=trip.receipt(state,output);
+    return;
+  }
   if(screen==="engineering") {
     $("eng-result").outerHTML=engineeringFeedback(state.engineering,output);
     return;
@@ -151,6 +166,11 @@ function renderResult() {
   else $("result").innerHTML = '<div class="panel"><strong>Query results</strong><small> · Awaiting transmission</small></div>';
 }
 function renderHints() {
+  if(screen==="transit"){
+    const m=lessons[state.transit.slot];
+    showHints(m.hints,hints,null,m.focus);
+    return;
+  }
   if (screen === "engineering") {
     const {mission,step}=state.engineering;
     const m=engineeringLesson(state.engineering);
@@ -220,7 +240,21 @@ function refreshWorkbench() {
   }
   document.querySelector('[data-act="eng-run"]').disabled=state.engineering.passed;
 }
+const transitKey = () => (state.practice ? "practice-" : "transit-") + state.transit.mission;
+function clearTrip() {
+  for (const key of drafts.keys()) if (/^(practice|transit)-/.test(key)) drafts.delete(key);
+  hints = 0;
+  hintMission = null;
+}
+function flightTour() {
+  startTour({ steps: trip.introSteps, nova: true });
+}
 function resume() {
+  if(state.transit){
+    const s=state.transit;
+    enter(s.scene?"transit-film":s.done?"transit-end":"transit");
+    return;
+  }
   if(state.engineering) { engineeringResume(); return; }
   if (!state.intro_seen) enter("brief");
   else if (state.pending_film === state.current) enter("film");
@@ -261,10 +295,10 @@ async function handler(action, el) {
       return;
     }
     if (action === "dev-jump" || action === "dev-restart") {
-      const current = state.engineering;
+      const current = state.transit??state.engineering;
       const target = action === "dev-jump"
         ? { chapter: Number(el.dataset.chapter), mission: Number(el.dataset.mission) }
-        : { chapter: current ? 2 : 1, mission: current?.mission ?? state.current };
+        : { chapter: state.transit?3:current ? 2 : 1, mission: current?.mission ?? state.current };
       await send("dev-jump", target);
       drafts.clear();
       hintMission = null;
@@ -275,6 +309,9 @@ async function handler(action, el) {
       const origin = replay?.origin ?? screen;
       closeModal();
       replay = { origin, frame: 0, milestone: 0 };
+      if(el.dataset.chapter==="3"){
+        replay.scene="opening";screen="transit-film";paint();return;
+      }
       screen = el.dataset.chapter === "1" ? "replay" : "engineering-replay";
       paint();
       return;
@@ -301,6 +338,132 @@ async function handler(action, el) {
     }
   }
   switch (action) {
+    case "transit-start":
+      await ensure();
+      if (state.practice) await send("practice-end");
+      if (!state.transit) await send("transit-start");
+      resume();
+      break;
+    case "transit-tour":
+      flightTour();
+      break;
+    case "transit-replay":
+      if (!state.transit?.seen.includes(el.dataset.gate)) break;
+      closeModal();
+      replay = { scene: el.dataset.gate, origin: replay?.origin ?? screen, frame: 0 };
+      screen = "transit-film";
+      paint();
+      break;
+    case "transit-back":
+    case "transit-forward":
+    case "transit-skip": {
+      const move = { "transit-back": "back", "transit-forward": "next", "transit-skip": "skip" }[
+        action
+      ];
+      if (replay) {
+        if (move === "back") replay.frame--;
+        else if (move === "skip" || ++replay.frame === gates[replay.scene].length) {
+          screen = replay.origin;
+          replay = null;
+        }
+        paint();
+      } else {
+        const scene = state.transit.scene;
+        await send("transit-scene", move);
+        resume();
+        if (screen === "transit" && scene === "opening") flightTour();
+        if (screen === "transit" && ["departure", "approach"].includes(scene))
+          $("deck").classList.add("pulse");
+      }
+      break;
+    }
+    case "transit-next": {
+      await send("transit-next", lessons[state.transit.slot].id);
+      resume();
+      break;
+    }
+    case "transit-run": {
+      if (!editor || state.transit.passed) break;
+      const slot = state.transit.slot;
+      const value = editor.state.doc.toString();
+      const answer = await send(action, value);
+      output = { ...answer, slot };
+      tone(answer.accepted ? "ok" : "bad", state.sound);
+      if (answer.accepted) {
+        const open = !$("instruments").hidden;
+        $("deck").outerHTML = trip.deck(state.transit, open);
+        $("deck").classList.add("pulse");
+        document.querySelector('[data-act="transit-run"]').disabled = state.transit.passed;
+        if (state.transit.passed) {
+          document.querySelector(".transit-head .active").className = "done";
+        } else {
+          hints = 0;
+          renderHints();
+          document.querySelector(".briefing-panel").outerHTML = trip.briefing(state);
+          $("instruction").focus();
+        }
+      } else if (editor.state.doc.toString() !== value) output = null;
+      renderResult();
+      break;
+    }
+    case "deck":
+      $("instruments").hidden = !$("instruments").hidden;
+      el.setAttribute("aria-expanded", String(!$("instruments").hidden));
+      break;
+    case "transit-restore-prompt":
+      confirmPanel(
+        trip.label("restore"),
+        trip.label("confirmRestore"),
+        "transit-restore",
+        trip.label("restore"),
+      );
+      break;
+    case "transit-restart-prompt":
+      confirmPanel(
+        trip.label("restartTitle"),
+        trip.label("confirm"),
+        "transit-restart",
+        trip.label("restart"),
+      );
+      break;
+    case "transit-restore":
+    case "transit-restart":
+      await send(action);
+      if (state.practice) drafts.delete(transitKey());
+      else clearTrip();
+      hints = 0;
+      resume();
+      break;
+    case "transit-practice":
+      if (state.practice) await send("practice-end");
+      practiceOrigin = {
+        screen,
+        locale: language(),
+        hints,
+        output,
+        open: $("instruments")?.hidden === false,
+      };
+      await send(action, Number(el.dataset.mission));
+      drafts.delete(transitKey());
+      hints = 0;
+      resume();
+      break;
+    case "practice-end":
+      await send(action);
+      if (practiceOrigin) {
+        const old = practiceOrigin;
+        practiceOrigin = null;
+        if (old.locale !== language()) setLanguage(old.locale);
+        enter(old.screen);
+        if (screen === "transit") {
+          output = old.output;
+          hints = old.hints;
+          renderHints();
+          renderResult();
+          if (old.open) $("deck").outerHTML = trip.deck(state.transit, true);
+        }
+      } else resume();
+      break;
     case "crew-report":
       selectedReport = el.dataset.report;
       hints = 0; output = null; paint(); break;
@@ -309,6 +472,7 @@ async function handler(action, el) {
       selectedReport = null; hints = 0; output = null; paint(); break;
     case "eng-start":
       await ensure();
+      if(state.practice)await send("practice-end");
       if (!state.engineering) await send("eng-start");
       engineeringResume();
       break;
@@ -351,13 +515,15 @@ async function handler(action, el) {
       await send(action); for(const key of drafts.keys()) if(String(key).startsWith("eng-")) drafts.delete(key);
       engineeringResume(); break;
     case "home":
+      if(state.practice){await send("practice-end");practiceOrigin=null;}
       enter("menu");
       break;
     case "close":
       closeModal();
       break;
     case "guide":
-      if(screen.startsWith("engineering")) modal("Engineering SQL guide",engineeringGuide(state.engineering) || "<p>Use SELECT and WHERE to inspect material records.</p>");
+      if(screen.startsWith("transit") && state.transit)modal("SQL Guide",trip.guide(state.transit));
+      else if(screen.startsWith("engineering")) modal("Engineering SQL guide",engineeringGuide(state.engineering) || "<p>Use SELECT and WHERE to inspect material records.</p>");
       else guidePanel(state);
       break;
     case "credits":
@@ -437,6 +603,7 @@ async function handler(action, el) {
       break;
     }
     case "tables":
+      if(screen==="transit"){tablesOverview(await send("transit-inspect"));break;}
       if(screen==="engineering") {
         engineeringFields ??= await send("engineering-fields");
         const {rows,mission}=state.engineering;
@@ -561,7 +728,7 @@ async function dispatch(action, el) {
   if (busy) return;
   busy = true;
   try {
-    if (!["run", "sound"].includes(action))
+    if (!["run", "sound","transit-run"].includes(action))
       tone("click", state.sound);
     await handler(action, el);
   } catch (e) {
@@ -573,7 +740,8 @@ async function dispatch(action, el) {
           "</p>" +
           btn("reload", "Retry connection", "primary"),
       );
-    else notify(e.message);
+    else if(e.message==="transit.save")modal("Flight Deck","<p>"+esc(trip.label("save"))+"</p>"+btn("reload","Retry connection","primary"));
+    else notify(e.message==="transit.invalid"||e.message==="invalid"?t("transit.invalid"):e.message);
   } finally {
     busy = false;
   }
@@ -588,7 +756,7 @@ document.addEventListener("click", (e) => {
   dispatch(el.dataset.act, el);
 });
 document.addEventListener("input", e => {
-  if (e.target.matches(".score-volume") && (inFilm() || screen==="engineering-film")) score(true, Number(e.target.value));
+  if (e.target.matches(".score-volume") && (inFilm() || screen==="transit-film" || screen==="engineering-film")) score(true, Number(e.target.value));
 });
 document.addEventListener("change", async (e) => {
   try {

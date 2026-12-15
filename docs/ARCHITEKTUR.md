@@ -62,3 +62,15 @@ Die erste Person zeigt eine gültige, aber unvollständige Abfrage in Mission 6.
 Nach den Missionen 3, 6 und 9 speichert Python die ausstehende Übertragung zusammen mit dem Missionsfortschritt. **Continue** setzt die Einleitung oder die Übertragung an der gespeicherten Position fort. Das Bestätigen einer Übertragung öffnet die nächste Mission oder den Abschlussbericht. Beim Wiederholen einer Szene liest die Oberfläche den Film ohne Fortschrittsänderung.
 
 Die Orientierung ist eine unabhängige UI-Tour in `src/js/tour.js`. Schritte verbinden jeweils ein Bedienelement mit einer Erklärung. Das Python-Modell erzeugt ausschliesslich SQL-Missionen.
+
+## Abheben und Spielstand in Kapitel 3
+
+Die Integration baut auf `25eeb5884ca80b196f6b50e66d35db1ef877037c` auf. Kapitel 3 behält die Crew des Spielstands und übernimmt die drei eingebauten und verifizierten Systeme. Für die moderne Reparatur prüft Python zusätzlich den Drucktest. Ältere Inspektionen werden nach ihren damaligen Regeln wiederholt. Erst der Abschluss der letzten Übertragung erlaubt den Start.
+
+`transit-sql.js` prüft einen SELECT-Syntaxbaum und führt die serialisierte Abfrage in einer schreibgeschützten Transaktion mit festem Suchpfad aus. Nur freigegebene Protokolle sind lesbar. Die Tabellenstruktur und die Werte stammen aus `content/transit-data.json`. Zur Bewertung dienen die sichtbaren Daten, eine Kalibrierung und zwei spezielle Grenzfälle. Die Reihenfolge ist bei Mission 1, 2 und 7 Teil des Auftrags. Die übrigen Vergleiche erhalten die Häufigkeit jeder Zeile. Bei Zahlen bleiben die Dezimalstellen aus PostgreSQL bis zum Vergleich erhalten.
+
+`transit.py` bestimmt anhand der geprüften Zeilen, welche Verbindung, Energiereserve und Temperaturspanne bestätigt sind. Der Worker speichert die nächste Sitzung und allfällige Änderungen an den Protokollen gemeinsam. Die Werte des Anflugs kommen beim Weitergehen nach dem zweiten Probebericht hinzu. Erst nach `syncToFs()` übernimmt der Worker den neuen Stand. Fehlt die Bestätigung, liest er den Datensatz erneut und sperrt weitere Versuche bis zum erneuten Laden.
+
+Ein begonnener Flug verwendet Version 5 mit `transit.version = "transit-v1"`. Gespeichert werden Start, bis zu fünf Filmpositionen, acht erfolgreiche SQL-Berichte und sieben Übergänge. Jede Filmposition hält die höchste besuchte und die gerade angezeigte Tafel sowie die Bestätigung fest. Beim Zurückblättern bleibt ein bereits erreichter Orbit erhalten. Ein erneutes Abspielen verändert keine Ereignisse.
+
+Für Importe und Übungen stehen getrennte Prüfschemata mit dem Archiv allein und mit der späteren Messreihe bereit. So lässt sich die Abfrage für die Probe auch nach der Ankunft auf dem damaligen Datenstand wiederholen. Die gelesenen Ergebnisse werden erst nach erfolgreicher Wiederherstellung der Montagehalle in der richtigen Reihenfolge angewandt. Die Schaltfläche zur Wiederherstellung verwendet alle Ereignisse bis unmittelbar vor dem ersten Bericht der Mission. Eine Übungskopie verwirft der Worker beim Verlassen. Nur der gesonderte Playtest-Build kann aus Referenzberichten einen späteren Kontrollpunkt aufbauen.

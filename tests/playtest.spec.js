@@ -1,3 +1,4 @@
+import {missions as transit,lessons} from "../src/js/transit-course.js";
 import { solution } from "./engineering-solutions.js";
 import { expect, test } from "@playwright/test";
 import { readFile, readdir } from "node:fs/promises";
@@ -16,7 +17,7 @@ async function jump(page, chapter, mission) {
   await picker(page);
   await page.locator(`[data-act="dev-chapter"][data-chapter="${chapter}"]`).click();
   await page.locator(`[data-act="dev-jump"][data-chapter="${chapter}"][data-mission="${mission}"]`).click();
-  const definition = (chapter === 1 ? crew : yard.missions)[mission - 1];
+  const definition = (chapter === 1 ? crew : chapter===3?transit:yard.missions)[mission - 1];
   await expect(page.getByRole("heading", { name: definition.title, exact: true })).toBeVisible();
   await expect(page.locator("#editor .cm-placeholder")).toBeVisible();
   await expect(button(page, "Run Query")).toBeEnabled();
@@ -62,7 +63,7 @@ test("every playable mission opens unfinished and can be solved from its own che
   page.on("pageerror", e => errors.push(e.message));
   await page.goto(process.env.MARS_LIVE_URL || review);
   await picker(page);
-  await expect(page.locator('[data-act="dev-jump"]:enabled')).toHaveCount(21);
+  await expect(page.locator('[data-act="dev-jump"]:enabled')).toHaveCount(28);
   await button(page, "Close dialog").click();
   for (const id of [9, 1, 7, 2, 6, 3, 8, 4, 5]) {
     await jump(page, 1, id);
@@ -96,6 +97,22 @@ test("every playable mission opens unfinished and can be solved from its own che
     }
     for (const sql of solution(id)) await runYard(page, sql);
     await expect(button(page, id === 12 ? "Transfer to launch control" : "Next mission")).toBeVisible();
+  }
+  for (const n of [7, 1, 6, 4, 2, 5, 3, 7]) {
+    await jump(page, 3, n);
+    await expect(page.locator("#deck")).toHaveAttribute(
+      "data-stage",
+      String(n === 7 ? 2 : n <= 2 ? 0 : 1),
+    );
+    if (n === 7) await expect(page.locator(".systems .online")).toHaveCount(3);
+    for (const m of lessons.filter((m) => m.id === transit[n - 1].id)) {
+      await writeSQL(page, m.sql);
+      await button(page, "Run Query").click();
+      await expect(page.locator("#result .pass")).toContainText(m.success.split("{")[0] || "18");
+      if (m === lessons[5])
+        await expect(page.locator("#instruction")).toHaveText(lessons[6].objective);
+    }
+    await expect(page.locator('[data-act="transit-next"]')).toBeVisible();
   }
   expect(errors).toEqual([]);
 });

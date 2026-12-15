@@ -12,7 +12,7 @@ const flightSteps = [
   [".lesson summary", "SQL learning support", "Open Learning for explanations and underlined new syntax. NOVA Assistance just below it offers three optional hints, from a small clue to detailed help."]
 ];
 
-export function startTour({ save, onClose, steps=flightSteps } = {}) {
+export function startTour({ save, onClose, steps=flightSteps, nova=steps===flightSteps } = {}) {
   const dialog = document.createElement("dialog");
   dialog.className = "nova-tour";
   dialog.setAttribute("aria-labelledby","tour-title");
@@ -37,7 +37,7 @@ export function startTour({ save, onClose, steps=flightSteps } = {}) {
     target = document.querySelector(selector);
     observer.observe(target);
     ring.dataset.target = selector;
-    dialog.innerHTML = `<div class="tour-head"><img src="${art(steps === flightSteps ? "nova" : "chen")}" alt="">${languageSelector()}<span>${steps === flightSteps ? "NOVA" : "Alex Chen"} · ${index+1} / ${steps.length}</span></div>
+    dialog.innerHTML = `<div class="tour-head"><img src="${art(nova ? "nova" : "chen")}" alt="">${languageSelector()}<span>${nova ? "NOVA" : "Alex Chen"} · ${index+1} / ${steps.length}</span></div>
     <h3 id="tour-title">${esc(title)}</h3><p>${esc(copy)}</p>
     ${locations ? '<dl class="workplace-map">'+locations.map(([place,name])=>'<div><dt>'+esc(place)+'</dt><dd><code>'+esc(name)+'</code></dd></div>').join("")+'</dl>' : ""}
     ${example ? "<pre>"+esc(example)+"</pre>" : ""}

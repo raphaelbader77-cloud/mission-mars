@@ -1,5 +1,7 @@
 // Checkpoints are ordinary, replayable save records. Only the playtest build
 // imports this module. The worker validates them through its normal import path.
+import course from "../../content/transit.json" with {type:"json"};
+import {reportId} from "./transit-session.js";
 import flight from "../../content/missions.json" with { type: "json" };
 import yard from "../../content/engineering.json" with { type: "json" };
 
@@ -45,11 +47,37 @@ function engineeringCheckpoint(target) {
   }
   return events;
 }
+function transitCheckpoint(save, target) {
+  const events = [
+    ["start", "transit-v1"],
+    ["scene", "opening", 2, 2, true],
+  ];
+  for (let i = 0; i < course.lessons.length; i++) {
+    const mission = [1, 2, 3, 4, 5, 6, 6, 7][i];
+    if (mission === target) break;
+    const { sql, id } = course.lessons[i];
+    events.push(["pass", ...reportId(i), sql]);
+    if (i === 5) continue;
+    events.push(["next", id]);
+    const scene = { 2: "departure", 5: "crossing", 6: "approach" }[mission];
+    if (scene) events.push(["scene", scene, 0, 0, true]);
+  }
+  const engineering = engineeringCheckpoint(12);
+  engineering.push(
+    run(yard.missions[11].queries[0]),
+    run("INSERT INTO inventory(material,quantity,category) VALUES('Seal Kit',2,'Supply')"),
+    run("INSERT INTO crafting VALUES('Seal Kit',2),('Nickel',1)"),
+    run("UPDATE spacecraft SET verified=TRUE WHERE installed"),
+    ["next", null],
+    ["scene", "skip"],
+  );
+  return { ...save, version: 5, engineering, transit: { version: "transit-v1", events } };
+}
 export function missionCheckpoint(previous, { chapter, mission }) {
-  const total = chapter === 1 ? flight.length : chapter === 2 ? yard.missions.length : 0;
+  const total = chapter === 1 ? flight.length : chapter === 2 ? yard.missions.length : chapter===3 ? 7 : 0;
   if (!Number.isInteger(mission) || mission < 1 || mission > total)
     throw new Error("Choose a playable chapter and mission.");
-  const inYard = chapter === 2;
+  const inYard = chapter >= 2;
   const state = {
     ...previous.state, started: true, intro_seen: true, tour_seen: true, intro_frame: cinematics.intro.length - 1,
     current: inYard ? flight.length : mission, completed: inYard ? flight.length : mission - 1,
@@ -57,5 +85,6 @@ export function missionCheckpoint(previous, { chapter, mission }) {
   };
   delete state.final_reports;
   const save = { format: previous.format, roster: previous.roster, version: 3, state };
+  if(chapter===3)return transitCheckpoint(save,mission);
   return inYard ? { ...save, version: 4, engineering: engineeringCheckpoint(mission) } : save;
 }

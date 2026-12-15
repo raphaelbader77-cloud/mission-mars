@@ -117,8 +117,13 @@ function bind(node, attr) {
     else node.data = rendered;
   }
 }
-const excluded = "script,style,svg,pre,code,select.language-select,[data-term],table:not(.schema-labels),.cm-line,[data-copy]";
+const excluded = "script,style,svg,pre,code,select.language-select,[data-term],[data-metric],table:not(.schema-labels),.cm-line,[data-copy]";
 function visit(node) {
+  if(node.dataset?.metric){
+    const text=new Intl.NumberFormat(locale,{maximumFractionDigits:2}).format(node.dataset.metric)+" °C";
+    if(node.textContent!==text)node.textContent=text;
+    return;
+  }
   if (node.nodeType===3) {
     if (!node.parentElement?.closest(excluded)) bind(node,null);
     return;

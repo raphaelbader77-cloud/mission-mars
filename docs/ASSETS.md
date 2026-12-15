@@ -6,6 +6,10 @@ Die acht Pixel-Art-Illustrationen für die Handlung wurden mit Bildgenerierung e
 
 Für Kapitel 2 entstanden acht weitere eigens generierte Illustrationen. Die WebP-Dateien in `public/art/engineering/` messen 512 × 288 Pixel. Ein gezeichneter Spritebogen enthält 16 Material- und Systemicons. Auftrag und Einbauzustand bestimmen, welche Werftansicht und welche aktiven Anschlüsse erscheinen.
 
+Für Kapitel 3 wurden sechs neue Pixel-Art-Szenen mit OpenAI-Bildgenerierung für Mission Mars erstellt. Als Vorlage für Rumpf, Fenster und Triebwerke diente das eigene Bild `engineering/sunrise.webp`. Die Dateien unter `public/art/transit/` zeigen Start, Erdorbit, Abflug, Überfahrt, Marsanflug und Signalerfassung. Die Bilder wurden für 512 × 288 Pixel aufbereitet und als WebP gespeichert. Die Instrumentenansicht verwendet eine eigens gezeichnete Seitenansicht mit 128 × 64 Pixeln. Zusammen belegen die sieben Dateien 357 868 Bytes. Es kamen keine neuen Fremdgrafiken oder Lizenzpakete hinzu.
+
+Die erste und letzte Filmtafel verwenden die bestehenden Bilder der Startfreigabe und des Hauptmenüs. Das stilisierte Menüschiff weicht in Form und Farbe vom langen Rumpf der Startszene ab. Die Bildfolge, Alternativtexte und Sprecher stehen in `content/transit.json`, die Übersetzungen in `content/locales/transit.json`. Der Film lädt höchstens eine weitere Tafel der laufenden Sequenz vor.
+
 Die Filmmusik in `src/js/cinematic.js` spielt eine Folge von vier Akkorden mit drei Oszillatoren. Ihre Lautstärke lässt sich bis auf null regeln. Beim Verlassen der Szene endet die Wiedergabe.
 
 Die kurzen Klangeffekte entstehen im Browser mit einfachen Wellenformen. Der vollständige Synthesecode steht in `src/js/ui-kit.js`. Es gibt keine aufgenommenen Samples und keine Musikdateien.

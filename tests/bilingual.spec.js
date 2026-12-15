@@ -1,3 +1,6 @@
+import {missions as transit} from "../src/js/transit-course.js";
+import copy from "../content/locales/transit.json" with {type:"json"};
+const deTransit=transit.map(m=>({title:copy[m.id][1]}));
 import { expect, test } from "@playwright/test";
 import crew from "../content/missions.json" with {type:"json"};
 import yard from "../content/engineering.json" with {type:"json"};
@@ -11,11 +14,11 @@ const lang = (p,id)=>p.locator("dialog[open] .language-select, body:not(:has(dia
 async function jump(p,c,m) {
   await act(p,"chapters").click();
   const tabs=p.locator('dialog [data-act="dev-chapter"]');
-  await expect(tabs).toHaveCount(2,{timeout:45000});
+  await expect(tabs).toHaveCount(3,{timeout:45000});
   await tabs.nth(c-1).click();
   await p.locator('[data-act="dev-jump"][data-chapter="'+c+'"][data-mission="'+m+'"]').click();
   await expect(p.locator("#dialog")).not.toBeVisible({timeout:45000});
-  await expect(p.locator(".mission-heading h2,.eng-head h2")).toHaveText((c===1?deCrew:deYard)[m-1].title);
+  await expect(p.locator(".mission-heading h2,.eng-head h2,.transit-head h2")).toHaveText((c===1?deCrew:c===2?deYard:deTransit)[m-1].title);
   await expect(p.locator(".cm-editor")).toBeVisible();
 }
 async function submit(p,sql,chapter) {
@@ -48,9 +51,9 @@ test("bilingual flight deck keeps editor, tutorials, inventory and inspection ch
   await p.locator('.nova-tour [value="next"]').click();
   await lang(p,"de"); await expect(p.locator("#tour-title")).toHaveText("Einsatzbesprechung");
   await p.locator('.nova-tour [value="skip"]').click();
-  for(const [chapter,list] of [[1,deCrew],[2,deYard]]) for(const [index,m] of list.entries()){
+  for(const [chapter,list] of [[1,deCrew],[2,deYard],[3,deTransit]]) for(const [index,m] of list.entries()){
     await jump(p,chapter,index+1);
-    await expect(p.locator(".mission-heading h2,.eng-head h2")).toHaveText(m.title);
+    await expect(p.locator(".mission-heading h2,.eng-head h2,.transit-head h2")).toHaveText(m.title);
     await act(p,"hint").click();
     await expect(p.locator("#hint-log p")).not.toBeEmpty();
     await expect(p.locator("#hint-btn")).toHaveText("Hinweis 2 von 3 anzeigen");

@@ -1,0 +1,346 @@
+{
+  "lessons": [
+    {
+      "id": "c3-relay-schedule",
+      "title": "A View of Earth",
+      "say": [
+        [
+          "nova",
+          "The pilot is planning backward from departure. Put the latest contacts at the top, including the ones on hold, so we know what we can count on before we go."
+        ]
+      ],
+      "hints": [
+        "Start with what belongs on the screen: every pass and its full record.",
+        "Which field tells you when a pass starts? When it ties, compare the pass numbers.",
+        "Add `ORDER BY` after the table name. Sort the start minute down and the pass number up."
+      ],
+      "wrong": [
+        "We need the latest start first. Break ties by the smaller pass number.",
+        "This is the full schedule. Include passes on hold as well."
+      ],
+      "focus": [
+        "ORDER",
+        "BY",
+        "ASC",
+        "DESC"
+      ],
+      "objective": "Send every relay pass. Show its pass number, start minute and status. Put the latest passes first. If two start together, put the smaller pass number first.",
+      "intro": "Each row in `relay_passes` is a planned radio pass. The start minute is counted from the start of this schedule.",
+      "explanation": "`ORDER BY` sorts your results. `ASC` puts small numbers first and is the default. `DESC` puts large numbers first. A second field only decides ties in the first one.",
+      "caption": "Put the tallest plants first. If two are the same height, put the smaller pot number first.",
+      "success": "Schedule on the flight deck. The pilot can see both the open and closed passes. Let's pick our two contacts.",
+      "syntax": "SELECT field1, field2 FROM example_table ORDER BY field2 DESC, field1 ASC;",
+      "result": "The list starts with the tallest plant. Pot numbers settle height ties.",
+      "example": "SELECT pot_id, height_cm FROM plants ORDER BY height_cm DESC, pot_id ASC;",
+      "sql": "SELECT pass_id, start_minute, status FROM relay_passes\nORDER BY start_minute DESC, pass_id ASC;"
+    },
+    {
+      "id": "c3-first-contacts",
+      "title": "Two Calls Home",
+      "say": [
+        [
+          "nova",
+          "Earth control is waiting for our launch report. We'll send it through the first ready relay and listen for their reply through the next one. A pass on hold can't carry either message."
+        ]
+      ],
+      "hints": [
+        "A pass must be ready before its start time can matter.",
+        "Look at the minute first and the pass number second. Three passes can start together.",
+        "After the two sorting fields, keep just two rows with `LIMIT 2`."
+      ],
+      "wrong": [
+        "Passes on hold can't carry our calls. Check the status and take the two earliest ready passes.",
+        "Take exactly two passes. At the same minute, the smaller pass number comes first."
+      ],
+      "focus": [
+        "LIMIT"
+      ],
+      "objective": "Send the pass numbers and start minutes for the two earliest ready passes ('Ready'), earliest first. At the same minute, choose lower pass numbers first.",
+      "explanation": "`LIMIT` keeps at most that many rows. Sort before you limit so the first rows are the ones you want. Use a second sort field if the first can tie.",
+      "caption": "Choose the two cheapest books. If prices match, the smaller book number wins.",
+      "success": "Earth received our launch report and the crew's farewell. Their reply is in. We can leave orbit.",
+      "syntax": "SELECT field1, field2 FROM example_table ORDER BY field2 ASC, field1 ASC LIMIT 2;",
+      "result": "At most two books appear, starting with the cheapest.",
+      "example": "SELECT book_id, price FROM books ORDER BY price ASC, book_id ASC LIMIT 2;",
+      "sql": "SELECT pass_id, start_minute FROM relay_passes\nWHERE status = 'Ready' ORDER BY start_minute ASC, pass_id ASC LIMIT 2;"
+    },
+    {
+      "id": "c3-receiver-checks",
+      "title": "Can We Hear Mars?",
+      "say": [
+        [
+          "chen",
+          "We can't send a technician out from Earth anymore. Sarah and I tried the backup path on the long-range receiver. We need to know whether it worked more than once."
+        ],
+        [
+          "nova",
+          "Two good link checks are enough to confirm the backup path. Temperature checks have their own report."
+        ]
+      ],
+      "hints": [
+        "We need a number of successful link checks, not a list of checks.",
+        "The kind must be 'Link', and the check must have passed.",
+        "Put `COUNT(*)` in the result and put both conditions after `WHERE`."
+      ],
+      "wrong": [
+        "Send a single count. Use both the check type and the pass flag.",
+        "Count only successful 'Link' checks. A passed temperature check has a different job."
+      ],
+      "focus": [
+        "COUNT"
+      ],
+      "objective": "Report how many link checks ('Link') passed. Send one number.",
+      "intro": "`receiver_checks` records link and temperature tests. `passed` shows whether the check passed. `temp_c` is measured in degrees Celsius.",
+      "explanation": "`COUNT(*)` counts the rows left after `WHERE`. It gives one number, even when no rows match.",
+      "caption": "Count only parcels that arrived.",
+      "success": "Backup link confirmed. Now we need enough power to keep the receiver on during the Mars pass.",
+      "syntax": "SELECT COUNT(*) FROM example_table WHERE condition;",
+      "result": "One number tells you how many parcels arrived.",
+      "example": "SELECT COUNT(*) FROM parcels WHERE arrived = TRUE;",
+      "sql": "SELECT COUNT(*) FROM receiver_checks WHERE kind = 'Link' AND passed = TRUE;"
+    },
+    {
+      "id": "c3-power-reserve",
+      "title": "Power to Listen",
+      "say": [
+        [
+          "chen",
+          "The receiver needs 16 kWh for the long listen. The cabin banks keep the crew supplied with air and heat. I want a full contact window using only the banks set aside for the receiver."
+        ]
+      ],
+      "hints": [
+        "We need total energy. Counting batteries gives us a different number.",
+        "Keep the rows for 'Receiver' whose status is 'Ready'. The kWh are in `energy_kwh`.",
+        "Put `SUM` around the energy field after `SELECT`, then filter by purpose and status."
+      ],
+      "wrong": [
+        "Add the energy figures for ready receiver banks. Leave out the cabin banks and offline banks.",
+        "We need the amount of energy, in kWh. Return one total."
+      ],
+      "focus": [
+        "SUM"
+      ],
+      "objective": "Send the total energy in kWh from ready banks ('Ready') assigned to the receiver ('Receiver').",
+      "intro": "`power_reserve` shows each bank, what it powers, its status and the energy it holds.",
+      "explanation": "`SUM(column)` adds values across the matching rows. It returns one total for the column.",
+      "caption": "Add the weights of the crates already loaded.",
+      "success": "{available} kWh available. That's enough for the receiver. The cabin keeps its own power.",
+      "syntax": "SELECT SUM(number_field) FROM example_table WHERE condition;",
+      "result": "The report gives the combined weight of the loaded crates.",
+      "example": "SELECT SUM(weight_kg) FROM crates WHERE loaded = TRUE;",
+      "sql": "SELECT SUM(energy_kwh) FROM power_reserve\nWHERE purpose = 'Receiver' AND status = 'Ready';"
+    },
+    {
+      "id": "c3-temperature-range",
+      "title": "A Steady Receiver",
+      "say": [
+        [
+          "chen",
+          "The first call from Mars could last a while. We ran the receiver for a full shift to see if it could stay on. It works between 15 and 25 °C, including those limits. Show me where the temperature settled and how far it moved."
+        ]
+      ],
+      "hints": [
+        "The average says where readings tend to sit. The ends of the range show whether any reading went outside the band.",
+        "Work with `temp_c` three times. Choose the temperature checks by kind.",
+        "In the result, write `AVG`, `MIN` and `MAX` in that order and separate them with commas."
+      ],
+      "wrong": [
+        "The pilot needs one row: mean first, then lowest, then highest.",
+        "Use the thermal checks only. Keep their full temperature range."
+      ],
+      "focus": [
+        "AVG",
+        "MIN",
+        "MAX"
+      ],
+      "objective": "For the temperature checks ('Thermal'), report the average, lowest and highest temperature, in that order. Include every temperature reading from those checks.",
+      "explanation": "`AVG` finds the mean, `MIN` the lowest value and `MAX` the highest. Each can read the same column and give its own result.",
+      "caption": "Compare the average, smallest and largest output of the test solar panels.",
+      "success": "The receiver stayed inside its operating range. We're ready to listen at long range.",
+      "syntax": "SELECT AVG(number_field), MIN(number_field), MAX(number_field) FROM example_table WHERE condition;",
+      "result": "One row gives the mean, the smallest value and the largest value.",
+      "example": "SELECT AVG(watts), MIN(watts), MAX(watts) FROM solar_trials WHERE batch = 'Test';",
+      "sql": "SELECT AVG(temp_c), MIN(temp_c), MAX(temp_c)\nFROM receiver_checks WHERE kind = 'Thermal';"
+    },
+    {
+      "id": "c3-rehearsal",
+      "title": "How Much Can We Trust?",
+      "say": [
+        [
+          "reyes",
+          "No crew has flown this approach before. These recordings came from the relay. Before we trust the archive, tell me how often it recorded each window."
+        ]
+      ],
+      "hints": [
+        "One row is one reading. A window can have several readings.",
+        "Put readings with the same window number together.",
+        "Show window_id and COUNT(*). Use GROUP BY window_id."
+      ],
+      "wrong": [
+        "Show one count per window and keep the windows with very few readings."
+      ],
+      "focus": [
+        "GROUP",
+        "BY"
+      ],
+      "objective": "In the rehearsal recordings ('Rehearsal'), show every window number and its reading count. Include windows with only one or two readings.",
+      "intro": "`link_samples` contains one beacon reading per row. `window_id` groups readings from the same window. `phase` identifies the scan. `margin_db` says how far the signal is above the receiver's minimum.",
+      "explanation": "GROUP BY collects rows that share a value. COUNT(*) counts the rows in each group.",
+      "caption": "Show how many readings each garden bed has in spring.",
+      "success": "Coverage mapped. We can see which windows have very little evidence.",
+      "syntax": "SELECT group_field, COUNT(*) FROM example_table WHERE condition GROUP BY group_field;",
+      "result": "Every bed with spring readings appears once with its count.",
+      "example": "SELECT bed_id, COUNT(*) FROM garden_reads WHERE season = 'Spring' GROUP BY bed_id;",
+      "sql": "SELECT window_id, COUNT(*) FROM link_samples\nWHERE phase = 'Rehearsal'\nGROUP BY window_id;"
+    },
+    {
+      "id": "c3-rehearsal",
+      "title": "How Much Can We Trust?",
+      "say": [
+        [
+          "nova",
+          "Your coverage map shows where we've only heard a moment of the signal. For the pilot's rehearsal, keep windows with at least three readings."
+        ]
+      ],
+      "hints": [
+        "One row is a reading. One window can have several readings. We need one count per window.",
+        "Group the rows by `window_id`. Count what's in each group. A window with exactly three also qualifies.",
+        "Keep the rehearsal rows with `WHERE`. After `GROUP BY`, use `HAVING COUNT(*) >= 3`."
+      ],
+      "wrong": [
+        "We need one total per window. Group by window number.",
+        "Include windows with exactly three readings. Check that your rule counts whole groups."
+      ],
+      "focus": [
+        "HAVING"
+      ],
+      "objective": "From the rehearsal recordings ('Rehearsal'), send every window with at least three readings. Show each window number and how many readings it has.",
+      "explanation": "`WHERE` filters individual rows. `GROUP BY` puts matching rows into groups. `COUNT(*)` can then count each group. `HAVING` keeps groups whose totals meet your rule.",
+      "caption": "List each garden bed with at least four spring readings and show its count.",
+      "success": "Three windows have enough rehearsal data. The pilot has the report format. Here's the first scan from Mars.",
+      "syntax": "SELECT group_field, COUNT(*) FROM example_table WHERE condition GROUP BY group_field HAVING COUNT(*) >= 4;",
+      "result": "A bed appears once if it has at least four spring readings.",
+      "example": "SELECT bed_id, COUNT(*) FROM garden_reads WHERE season = 'Spring' GROUP BY bed_id HAVING COUNT(*) >= 4;",
+      "sql": "SELECT window_id, COUNT(*) FROM link_samples\nWHERE phase = 'Rehearsal'\nGROUP BY window_id HAVING COUNT(*) >= 3;"
+    },
+    {
+      "id": "c3-beacon-lock",
+      "title": "One Clear Signal",
+      "say": [
+        [
+          "nova",
+          "There's the relay. Some windows look strong for a moment and then fade. If we try the wrong one, the pilot may lose the beacon during the position check."
+        ],
+        [
+          "chen",
+          "Give the pilot one window that holds up across several readings. The approach scan is live. The old recordings are still open for comparison."
+        ]
+      ],
+      "hints": [
+        "A strong instant can be misleading. Judge each window using all of its readings from the current scan.",
+        "Calculate the count, lowest reading and average per window. Apply the three checks to each whole group.",
+        "Use the group rules before ranking. Sort by average down and window number up, then keep one row."
+      ],
+      "wrong": [
+        "The pilot needs the current scan only. Judge the whole window before filtering by its weakest reading.",
+        "Each window needs enough readings and must meet both dB limits. The exact limits count.",
+        "Choose one window. Prefer the highest average, and use the smaller window number when averages tie."
+      ],
+      "focus": [],
+      "objective": "Send one window from the current scan ('Approach'). It needs at least 3 readings, a weakest reading of at least 8 dB and an average of at least 12 dB. Choose the highest average. If averages tie, take the smaller window number. Send the window number and its average in dB.",
+      "explanation": "Reopen the earlier guide pages for groups, averages and ranking. The pilot needs one window number and its average.",
+      "success": "Window {window} locked at an average of {margin} dB. The pilot has a steady beacon for the position check.",
+      "sql": "SELECT window_id, AVG(margin_db)\nFROM link_samples\nWHERE phase = 'Approach'\nGROUP BY window_id\nHAVING COUNT(*) >= 3 AND MIN(margin_db) >= 8 AND AVG(margin_db) >= 12\nORDER BY AVG(margin_db) DESC, window_id ASC\nLIMIT 1;"
+    }
+  ],
+  "frames": [
+    {
+      "art": "engineering/sunrise.webp",
+      "alt": "ARES on the launchpad at dawn.",
+      "say": [
+        [
+          "miller",
+          "I still have a fleck of paint from the workshop on my glove. I thought I'd scrape it off before launch. I think I'll leave it."
+        ]
+      ]
+    },
+    {
+      "art": "transit/liftoff.webp",
+      "alt": "ARES rises above the launch tower.",
+      "say": [
+        [
+          "pilot",
+          "Liftoff. ARES is flying."
+        ]
+      ]
+    },
+    {
+      "art": "transit/earth-orbit.webp",
+      "alt": "Earth's blue coast curves below ARES.",
+      "say": [
+        [
+          "reyes",
+          "I can see the coast. I used to think leaving Earth would make it look small. It doesn't."
+        ],
+        [
+          "nova",
+          "We're in Earth orbit. Before we go, let's put our last contact windows on the flight deck."
+        ]
+      ]
+    },
+    {
+      "art": "transit/earth-departure.webp",
+      "alt": "ARES leaves Earth orbit.",
+      "say": [
+        [
+          "control",
+          "ARES, we have your report. The crew who built the launch tower are still outside, watching. You're clear to depart."
+        ],
+        [
+          "pilot",
+          "Departure burn complete. Next stop, Mars."
+        ]
+      ]
+    },
+    {
+      "art": "transit/cruise.webp",
+      "alt": "An orange point appears beyond the cabin window.",
+      "say": [
+        [
+          "reyes",
+          "On our first night, we all watched Earth until it slipped behind the ship. Months later, I still look for it when I come on duty. Today I looked the other way. That orange speck is Mars."
+        ]
+      ]
+    },
+    {
+      "art": "transit/mars-approach.webp",
+      "alt": "First light reaches the rim of Mars as ARES approaches.",
+      "say": [
+        [
+          "pilot",
+          "Come to the window. We're the first people to see the Sun rise over Mars from this close. When you're ready, I need one dependable beacon window for our position check."
+        ]
+      ]
+    },
+    {
+      "art": "transit/beacon-lock.webp",
+      "alt": "A receiver light turns green near Mars.",
+      "say": [
+        [
+          "nova",
+          "Window {window} is clear. We have the position fix. The pilot is starting the burn to enter Mars orbit."
+        ]
+      ]
+    },
+    {
+      "art": "orbit.png",
+      "alt": "ARES in orbit above Mars.",
+      "say": [
+        [
+          "chen",
+          "We're in orbit. Save this for Earth: all six of us made it. The first home we build down there will be for the people who come after us."
+        ]
+      ]
+    }
+  ]
+}

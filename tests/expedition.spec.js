@@ -1,3 +1,6 @@
+import {lessons} from "../src/js/transit-course.js";
+import copy from "../content/locales/transit.json" with {type:"json"};
+import alternatives from "./fixtures/transit-alternatives.json" with {type:"json"};
 import { expect, test } from "@playwright/test";
 import crew from "../content/missions.json" with {type:"json"};
 import deCrew from "../content/locales/de/crew.json" with {type:"json"};
@@ -6,8 +9,9 @@ import engineering from "../content/engineering.json" with {type:"json"};
 import { solution } from "./engineering-solutions.js";
 
 for (const locale of ["en","de"]) {
-  test("new regular crew flies both chapters in "+locale, async ({page},info)=>{
-    test.setTimeout(180000);
+  test("new regular crew flies all three chapters in "+locale, async ({page},info)=>{
+    test.setTimeout(300000);
+    await page.setViewportSize({width:1440,height:900});
     const errors=[];
     page.on("pageerror",e=>errors.push(e.message));
     const button=action=>page.locator('[data-act="'+action+'"]:visible').last();
@@ -60,6 +64,89 @@ for (const locale of ["en","de"]) {
     await expect(page.locator(".launch-manifest")).toContainText(locale==="de"?"Freigegeben":"Cleared");
     await page.reload(); await button("continue").click();
     await expect(page.locator(".launch-manifest")).toBeVisible();
+    page.on("console", (m) => {
+      if (m.type() === "error") errors.push(m.text());
+    });
+    page.on("requestfailed", (r) => errors.push(r.url()));
+    await button("transit-start").click();
+    const film = async (frame) => {
+      await expect(page.locator(".transit-film")).toHaveAttribute("data-frame", String(frame));
+      await expect
+        .poll(() => page.locator(".film-image img").evaluate((img) => img.naturalWidth))
+        .toBe(512);
+      if (locale === "en" && [4, 5].includes(frame)) {
+        await page.reload();
+        await button("continue").click();
+        await expect(page.locator(".transit-film")).toHaveAttribute("data-frame", String(frame));
+      }
+      if (locale === "en")
+        await page.screenshot({ path: info.outputPath("film-" + frame + ".png"), fullPage: true });
+      await button(locale === "de" ? "transit-skip" : "transit-forward").click();
+    };
+    await film(1);
+    if (locale === "en") {
+      await film(2);
+      await film(3);
+    }
+    await skipTour();
+    const times = [];
+    for (const [slot, m] of lessons.entries()) {
+      await expect(page.locator("#instruction")).toHaveText(
+        locale === "de" ? copy["r" + slot + ".objective"][1] : m.objective,
+      );
+      await button("hint").click();
+      await expect(page.locator("#hint-log p")).toHaveText(
+        locale === "de" ? copy["r" + slot + ".1"][1] : m.hints[0].replaceAll("`", ""),
+      );
+      await button("tables").click();
+      await expect(page.locator(".table-entry")).toHaveCount([1, 1, 2, 3, 3, 4, 4, 4][slot]);
+      if (slot >= 5)
+        await expect(
+          page.locator(".table-entry").last().locator("tbody").first().locator("tr"),
+        ).toHaveCount(slot === 7 ? 31 : 13);
+      await button("close").click();
+      await button("guide").click();
+      await expect(page.locator("#guide-" + Math.min(slot, 6))).toBeVisible();
+      await button("close").click();
+      const editor = page.locator(".cm-content");
+      if (slot === 6) await expect(editor).toContainText("COUNT");
+      await editor.fill((locale === "en" ? m.sql : alternatives[slot]).replaceAll("\n", " "));
+      await button("deck").click();
+      const start = await page.evaluate(() => performance.now());
+      await editor.press("Control+Enter");
+      await page.waitForFunction(
+        (i) =>
+          document.querySelector("#result .pass") &&
+          (i === 5
+            ? document.querySelector("#deck .coverage")
+            : document.querySelector('[data-act="transit-next"]')),
+        slot,
+        { timeout: 5000 },
+      );
+      times.push(Math.round((await page.evaluate(() => performance.now())) - start));
+      if (slot === 4)
+        await expect(page.locator(".band + span ~ div b").first()).toHaveText(
+          locale === "de" ? "20,5 °C" : "20.5 °C",
+        );
+      if ([4, 5, 6, 7].includes(slot))
+        await page.screenshot({
+          path: info.outputPath("deck-" + locale + "-" + slot + ".png"),
+          fullPage: true,
+        });
+      if (slot === 5) {
+        await button("deck").click();
+        continue;
+      }
+      await button("transit-next").click();
+      if ([1, 4, 6, 7].includes(slot)) await film({ 1: 4, 4: 5, 6: 6, 7: 7 }[slot]);
+    }
+    console.log("Liftoff " + locale + " submission to receipt (ms)", times);
+    if (locale === "en") await film(8);
+    await expect(page.locator(".finale")).toContainText(copy.s8[locale === "en" ? 0 : 1]);
+    await expect(page.locator(".finale")).toContainText("2 · 16 dB");
+    await page.reload();
+    await button("continue").click();
+    await expect(page.locator(".finale")).toContainText("2 · 16 dB");
     expect(errors).toEqual([]);
   });
 }

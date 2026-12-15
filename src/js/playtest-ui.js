@@ -1,3 +1,4 @@
+import {missions as transit} from "./transit-course.js";
 import "../playtest.css";
 import { btn, esc, num } from "./ui-kit.js";
 import { chapters, missions } from "./screens.js";
@@ -6,8 +7,8 @@ import yard from "../../content/engineering.json";
 export const modeButton = btn("chapters", "DEV MODE", "tiny dev-mode", 'aria-label="DEV MODE · Mission picker"');
 
 export function picker(state) {
-  const current = state.engineering ? 2 : 1;
-  const playable = [missions, yard.missions];
+  const current = state.transit ? 3 : state.engineering ? 2 : 1;
+  const playable = [missions, yard.missions, transit];
   const tabs = playable.map((_, index) => btn("dev-chapter",
     num(index + 1) + " · " + esc(chapters[index][0]), "secondary",
     `data-chapter="${index + 1}" aria-pressed="${current === index + 1}" aria-controls="dev-list-${index + 1}"`));

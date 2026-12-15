@@ -1,7 +1,7 @@
 import { defineConfig } from "@playwright/test";
 
 const base = "/mission-mars/";
-const url = `http://127.0.0.1:4190${base}`;
+const url = `http://127.0.0.1:4290${base}`;
 
 export default defineConfig({
   testDir: "tests",
@@ -17,7 +17,7 @@ export default defineConfig({
     viewport: { width: 1280, height: 850 },
   },
   webServer: process.env.MARS_LIVE_URL ? undefined : [{
-    command: `node node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 4190 --strictPort --base ${base}`,
+    command: `node node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 4290 --strictPort --base ${base}`,
     url,
     reuseExistingServer: false,
     gracefulShutdown: { signal: "SIGINT", timeout: 5000 },

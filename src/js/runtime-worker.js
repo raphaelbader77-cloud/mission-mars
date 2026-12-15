@@ -8,9 +8,17 @@ import engineeringSource from "../python/engineering.py?raw";
 import engineeringData from "../../content/engineering.json";
 import { EngineeringSession } from "./engineering-session.js";
 
+import transitSource from "../python/transit.py?raw";
+import { TransitSession } from "./transit-session.js";
+import { grade, seedTransit } from "./transit-sql.js";
+
+let transit,
+  practice,
+  crewPractice,
+  reviewed = false;
 let engine, database, engineering, playtest, hasBackup;
 const flightSave = (save) =>
-  save?.version === 4
+  [4, 5].includes(save?.version)
     ? {
         format: save.format,
         roster: save.roster,
@@ -18,10 +26,55 @@ const flightSave = (save) =>
         state: save.state,
       }
     : save;
-const combined = (flight, session) =>
-  session.state
-    ? { ...flight, version: 4, engineering: session.events }
-    : flight;
+function combined(flight, session, trip = transit) {
+  if (!session.state) return flight;
+  const save = { ...flight, version: 4, engineering: session.events };
+  return trip?.state ? { ...save, version: 5, transit: trip.pack() } : save;
+}
+async function prepareReview() {
+  if (!reviewed) {
+    await database.pg.transaction((tx) => seedTransit(tx, 6, false, true));
+    reviewed = true;
+  }
+}
+// Grade inside short read-only transactions. Consume that evidence only
+// after replaying the upstream engineering record in the atomic restore.
+async function review(record) {
+  if (!Array.isArray(record?.events) || record.events.length > 21)
+    throw new Error("invalid");
+  await prepareReview();
+  const answers = [];
+  for (const entry of record.events) {
+    if (entry?.[0] !== "pass") continue;
+    const slot = answers.length;
+    if (slot >= 8) throw new Error("invalid");
+    const sql = entry[3],
+      mission = [1, 2, 3, 4, 5, 6, 6, 7][slot];
+    const answer = await grade(database.pg, { slot, mission }, sql, true);
+    if (!answer.accepted) throw new Error("invalid");
+    answers.push({ ...answer, sql });
+  }
+  return answers;
+}
+async function restoreTrip(tx, flight, yard, trip, record, checked) {
+  trip.start(flight.state.crew, yard);
+  await trip.replay(database.pg, record, checked);
+  await trip.writeLogs(tx);
+}
+async function saveRestored(tx, original, current) {
+  // Keep the first pre-migration payload in the existing backup slot.
+  const migrated =
+    original &&
+    (original.roster !== current.roster ||
+      original.version !== current.version ||
+      original.engineering?.length !== current.engineering?.length);
+  if (migrated)
+    await tx.query(
+      "INSERT INTO public.game_save VALUES(2,$1::jsonb) ON CONFLICT DO NOTHING",
+      [JSON.stringify(original)],
+    );
+  await database.save(current, tx);
+}
 function requireCrew(flight) {
   if (
     flight.state.completed !== definitions.length ||
@@ -30,7 +83,10 @@ function requireCrew(flight) {
     throw new Error("Finish the crew handover before entering engineering.");
 }
 async function boot({ base, slot, playtest: requested }) {
-  playtest = __MARS_PLAYTEST__ && requested === true && slot.startsWith("mission-mars-playtest-v1-");
+  playtest =
+    __MARS_PLAYTEST__ &&
+    requested === true &&
+    slot.startsWith("mission-mars-playtest-v1-");
   const pyURL = new URL("vendor/pyodide/", base).href;
   const pgURL = new URL("vendor/pglite/index.js", base).href;
   const [{ loadPyodide }, { PGlite }] = await Promise.all([
@@ -60,20 +116,38 @@ async function boot({ base, slot, playtest: requested }) {
   engineering = new EngineeringSession((...args) =>
     JSON.parse(rules(description, JSON.stringify(args))),
   );
+  // Keep startup of a crew or engineering save independent of transit imports.
+  let decide;
+  transit = new TransitSession((...args) => {
+    if (!decide) {
+      py.runPython(transitSource);
+      decide = py.globals.get("transit_decision");
+    }
+    return JSON.parse(decide(JSON.stringify(args)));
+  });
   const flight = await call("status");
-  // Copy the original before any migrated event log can replace its payload.
-  if (saved && saved.roster !== flight.save.roster)
-    await database.commit(tx=>tx.query("INSERT INTO public.game_save VALUES(2,$1::jsonb) ON CONFLICT DO NOTHING",[JSON.stringify(saved)]));
-  if (saved?.version === 4) {
+  if ([4, 5].includes(saved?.version)) {
+    const checked = saved.version === 5 ? await review(saved.transit) : null;
     requireCrew(flight);
-    await database.commit(async tx => {
-      await engineering.restore(tx,saved.engineering);
+    await database.commit(async (tx) => {
+      await engineering.restore(tx, saved.engineering);
       await engineering.upgrade(tx);
-      await database.save(combined(flight.save,engineering),tx);
+      if (checked)
+        await restoreTrip(
+          tx,
+          flight,
+          engineering,
+          transit,
+          saved.transit,
+          checked,
+        );
+      await saveRestored(tx, saved, combined(flight.save, engineering));
     });
-  }
-  if (saved?.version !== 4 && saved && saved.roster !== flight.save.roster)
-    await database.commit(tx => database.save(flight.save,tx));
+  } else if (
+    saved &&
+    (saved.version < 3 || saved.roster !== flight.save.roster)
+  )
+    await database.commit((tx) => saveRestored(tx, saved, flight.save));
   hasBackup = Boolean(await database.readSave(2));
   return present(flight);
 }
@@ -82,13 +156,17 @@ async function call(action, value) {
 }
 function present(flight) {
   flight.state.engineering = engineering.view();
+  flight.state.transit = (practice ?? transit).view();
+  flight.state.practice = Boolean(practice || crewPractice);
   flight.state.hasBackup = hasBackup;
   return flight;
 }
 async function execute(action, value) {
-  if (action === "export-backup") return {answer:await database.readSave(2)};
+  if (database.uncertain) throw new Error("transit.save");
+  if (action === "export-backup") return { answer: await database.readSave(2) };
   if (action === "inspect") return { answer: await database.inspect() };
-  if (action === "engineering-fields" && engineering.state) return {answer: await database.describe("engineering")};
+  if (action === "engineering-fields" && engineering.state)
+    return { answer: await database.describe("engineering") };
   const prior = await call("status");
   if (__MARS_PLAYTEST__ && playtest && action === "dev-jump") {
     const { missionCheckpoint } = await import("./playtest-checkpoints.js");
@@ -97,10 +175,89 @@ async function execute(action, value) {
   }
   if (action === "export") {
     const save = combined(prior.save, engineering);
-    return { answer: __MARS_PLAYTEST__ && playtest ? { ...save, format: "mission-mars-playtest" } : save };
+    return {
+      answer:
+        __MARS_PLAYTEST__ && playtest
+          ? { ...save, format: "mission-mars-playtest" }
+          : save,
+    };
   }
-  if (__MARS_PLAYTEST__ && playtest && action === "import" && value?.format === "mission-mars-playtest")
+  if (
+    __MARS_PLAYTEST__ &&
+    playtest &&
+    action === "import" &&
+    value?.format === "mission-mars-playtest"
+  )
     value = { ...value, format: "mission-mars" };
+  if (action === "practice-end") {
+    practice = crewPractice = null;
+    return present(prior);
+  }
+  if (action.startsWith("transit-")) {
+    requireCrew(prior);
+    const current = practice ?? transit;
+    if (!current.state && action !== "transit-start")
+      throw new Error("invalid");
+    if (action === "transit-inspect" && current.state)
+      return { answer: await current.inspect(database, !!practice) };
+    const next = current.fork();
+    let answer,
+      reset = false;
+    if (action === "transit-practice" || action === "transit-restore") {
+      const isPractice = action === "transit-practice";
+      if (
+        isPractice &&
+        (practice || !(value < current.state.mission || current.state.done))
+      )
+        throw new Error("invalid");
+      if (!isPractice && (current.state.scene || current.state.done))
+        throw new Error("invalid");
+      await prepareReview();
+      next.start(prior.state.crew, engineering);
+      await next.replay(
+        database.pg,
+        current.checkpoint(isPractice ? value : current.state.mission),
+      );
+      if (isPractice) {
+        practice = next;
+        return present(prior);
+      }
+    } else if (action === "transit-restart" || action === "transit-start") {
+      if (practice || (action === "transit-start" && current.state))
+        throw new Error("invalid");
+      next.start(prior.state.crew, engineering);
+      reset = true;
+    } else if (action === "transit-run") {
+      answer = await next.run(database.pg, value, !!practice);
+      if (!answer.accepted) return present({ ...prior, answer });
+    } else if (action === "transit-next" && !practice) next.next(value);
+    else if (action === "transit-scene" && !practice) next.scene(value);
+    else throw new Error("invalid");
+    if (practice) practice = next;
+    else {
+      await database.commit(async (tx) => {
+        await next.writeLogs(tx, reset ? null : current.state);
+        await database.save(combined(prior.save, engineering, next), tx);
+      });
+      transit = next;
+    }
+    return present({ ...prior, answer });
+  }
+  if (
+    transit.state &&
+    ["select", "attempt", "restart-reports"].includes(action)
+  ) {
+    // A completed crew assignment can still be practised, in isolation.
+    try {
+      await call("import", crewPractice ?? prior.save);
+      const result = await call(action, value);
+      crewPractice = result.save;
+      return present(result);
+    } finally {
+      await call("import", prior.save);
+    }
+  }
+  if (transit.state && action.startsWith("eng-")) throw new Error("invalid");
   if (action.startsWith("eng-")) {
     requireCrew(prior);
     const next = engineering.fork();
@@ -127,26 +284,43 @@ async function execute(action, value) {
       if (error.code === "23503")
         message =
           "That material is not in inventory. Check its name and capitalisation.";
-      return present({ ...prior, answer: { error: true, accepted: false, message,
-        help:error.code && !["23514","23503"].includes(error.code) ? "Database request failed. Check your values and the table columns." : "" } });
+      return present({
+        ...prior,
+        answer: {
+          error: true,
+          accepted: false,
+          message,
+          help:
+            error.code && !["23514", "23503"].includes(error.code)
+              ? "Database request failed. Check your values and the table columns."
+              : "",
+        },
+      });
     }
   }
   const next = engineering.fork();
   try {
+    if (action === "import" && value?.version !== 5 && value?.transit)
+      throw new Error("transit.invalid");
     const result = await call(
       action,
       action === "import" ? flightSave(value) : value,
     );
     if (["import", "new", "reset"].includes(action)) {
+      const trip = new TransitSession(transit.decide);
+      const checked =
+        action === "import" && value?.version === 5
+          ? await review(value.transit)
+          : null;
       await database.commit(async (tx) => {
-        if (action === "import" && value.roster !== result.save.roster)
-          await tx.query("INSERT INTO public.game_save VALUES(2,$1::jsonb) ON CONFLICT DO NOTHING",[JSON.stringify(value)]);
-        if (action === "import" && value?.version === 4) {
+        if (action === "import" && [4, 5].includes(value?.version)) {
           requireCrew(result);
           if (!value.engineering?.length)
             throw new Error("Missing engineering record.");
           await next.restore(tx, value.engineering);
           await next.upgrade(tx);
+          if (checked)
+            await restoreTrip(tx, result, next, trip, value.transit, checked);
         } else {
           if (__MARS_PLAYTEST__ && playtest && next.state) {
             // These two schemas belong to this isolated playtest database.
@@ -154,15 +328,25 @@ async function execute(action, value) {
           }
           await next.restore(tx, []);
         }
-        await database.save(combined(result.save, next), tx);
+        await saveRestored(
+          tx,
+          action === "import" ? value : null,
+          combined(result.save, next, trip),
+        );
       });
+      transit = trip;
+      practice = crewPractice = null;
       engineering = next;
       hasBackup = Boolean(await database.readSave(2));
     } else if (JSON.stringify(prior.save) !== JSON.stringify(result.save))
-      await database.commit(tx => database.save(combined(result.save, engineering),tx));
+      await database.commit((tx) =>
+        database.save(combined(result.save, engineering), tx),
+      );
     return present(result);
   } catch (error) {
     await call("import", prior.save);
+    if (action === "import" && value?.version === 5 && !database.uncertain)
+      throw new Error("transit.invalid");
     throw error;
   }
 }

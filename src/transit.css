@@ -1,0 +1,342 @@
+.transit-head,
+.deck-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.transit-head {
+  padding: 1rem 1.4rem;
+  background: linear-gradient(105deg, #172d3e, #111b26 75%);
+}
+.transit-head h2 {
+  font-size: clamp(1.6rem, 3vw, 2.45rem);
+  line-height: 1.14;
+  margin: 0.25rem 0 0;
+}
+.transit-head .segments {
+  width: min(14rem, 100%);
+  margin: 0;
+}
+.transit button,
+.transit summary {
+  min-height: 44px;
+  cursor: pointer;
+}
+.transit summary {
+  padding-block: 10px;
+}
+.transit .objective h3 {
+  font-size: 1.12rem;
+}
+.transit .speech img {
+  width: 52px;
+  height: 52px;
+  image-rendering: pixelated;
+}
+.transit .speech p {
+  margin-top: 0.2rem;
+}
+.transit-film .film-copy p {
+  font-size: clamp(1.05rem, 1.7vw, 1.38rem);
+  margin: 0.25rem 0 0.75rem;
+}
+.transit-film .film-image img {
+  image-rendering: pixelated;
+}
+.transit-film .film-controls {
+  margin-top: 12px;
+}
+.transit .cm-editor {
+  min-height: 12rem;
+}
+#deck {
+  background: linear-gradient(180deg, #0e1d2c, #142332);
+  padding: 14px;
+}
+.route-strip,
+.systems,
+.coverage,
+.passes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  text-align: center;
+  font-size: 0.86rem;
+  overflow-wrap: anywhere;
+}
+.route-strip > div {
+  position: relative;
+  color: var(--muted);
+}
+.route-strip i {
+  display: grid;
+  place-items: center;
+  height: 20px;
+  margin: 0 auto 4px;
+}
+.route-strip > div:not(:first-child):before {
+  content: "";
+  width: 76%;
+  position: absolute;
+  top: 10px;
+  right: 62%;
+  border-top: 2px dashed #425368;
+}
+.route-strip > .travelled:before {
+  border-top: 2px solid var(--mint) !important;
+}
+.route-strip > div:not([aria-current]) i:after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+}
+.route-strip .travelled,
+.systems .online,
+.deck-head strong {
+  color: var(--mint);
+}
+.route-strip [aria-current] {
+  color: var(--orange);
+  font-weight: 700;
+}
+.schematic img {
+  display: block;
+  image-rendering: pixelated;
+  width: 80%;
+  height: auto;
+  max-width: 260px;
+  margin: -0.6rem auto -1.1rem;
+}
+.systems {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  color: var(--muted);
+  gap: 5px;
+}
+.systems small {
+  display: block;
+  font-size: 0.8rem;
+}
+.systems > div:before {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 14px;
+  background: currentColor;
+  margin: 0 auto 4px;
+}
+.deck-head {
+  margin-top: 12px;
+  border-top: 1px solid #384654;
+  padding-top: 12px;
+  gap: 0.5rem;
+}
+.deck-head button {
+  padding: 8px 14px;
+}
+.instrument {
+  border-top: 1px solid var(--line);
+  margin-top: 0.7rem;
+  padding: 0.6rem 0;
+}
+.instrument h4 {
+  color: var(--orange);
+  margin: 0.3rem 0 0.65rem;
+}
+.passes,
+.coverage {
+  gap: 5px;
+  grid-template-columns: repeat(auto-fit, minmax(58px, 1fr));
+}
+.passes div,
+.coverage div {
+  padding: 5px 3px;
+  background: #0c1621;
+  border: 1px solid #435771;
+}
+.passes b,
+.passes code,
+.coverage b,
+.instrument meter {
+  display: block;
+}
+.passes .Hold {
+  border-style: dashed;
+  color: #ffaf8e;
+}
+.passes .chosen,
+.coverage .chosen {
+  background: #16433a;
+  border-color: var(--mint);
+  color: var(--mint);
+}
+.chosen b:after {
+  content: " ✓";
+}
+.coverage span {
+  display: block;
+  background: repeating-linear-gradient(
+    0deg,
+    currentColor 0 6px,
+    transparent 6px 9px
+  );
+  height: calc(var(--n) * 9px);
+  margin: calc(46px - var(--n) * 9px) 8px 3px;
+}
+.band {
+  height: 12px;
+  position: relative;
+  margin: 1rem 0;
+  background: linear-gradient(
+    to right,
+    #623e37 25%,
+    #35685e 25% 75%,
+    #623e37 75%
+  );
+}
+.band:before,
+.band:after {
+  content: "";
+  position: absolute;
+  left: var(--min);
+  width: var(--width);
+  height: 100%;
+  background: var(--mint);
+}
+.band:after {
+  top: -4px;
+  left: var(--mean);
+  width: 3px;
+  height: 20px;
+  background: white;
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.still) #deck.pulse .deck-head strong,
+  body:not(.still) #deck.pulse [aria-current] {
+    animation: acknowledge 0.4s ease-out;
+  }
+}
+@keyframes acknowledge {
+  from {
+    color: white;
+    text-shadow: 0 0 8px var(--mint);
+  }
+}
+@media (max-width: 780px) {
+  .transit.workarea {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .transit .left-pane,
+  .transit .right-pane {
+    display: contents;
+  }
+  .transit .briefing-panel {
+    order: -3;
+  }
+  .transit .editorpanel {
+    order: -2;
+  }
+  .transit #result {
+    order: -1;
+    min-width: 0;
+  }
+  .transit .hintbox {
+    order: 1;
+  }
+  .transit-head {
+    gap: 0.5rem;
+  }
+  .transit-head .segments {
+    width: 100%;
+  }
+  .transit .speech {
+    gap: 10px;
+  }
+  .transit .speech img {
+    width: 40px;
+    height: 40px;
+  }
+  .transit .objective h3 {
+    font-size: 1.04rem;
+  }
+  .transit .editorbar {
+    gap: 0.45rem;
+  }
+  .transit button {
+    overflow-wrap: anywhere;
+  }
+}
+.coverage {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.schematic {
+  position: relative;
+}
+.schematic .wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.schematic figure {
+  position: relative;
+  margin: 0 auto;
+  width: min(100%, 360px);
+}
+.schematic img {
+  margin: 0 auto;
+  width: 72%;
+  max-width: none;
+}
+.systems > div:before {
+  height: 6px;
+}
+.transit-end .end-art {
+  height: auto;
+}
+.transit-end #deck {
+  max-width: 38rem;
+  margin: 1rem auto;
+  text-align: left;
+}
+.transit-end .briefbody {
+  padding-block: 1.5rem;
+}
+.route-strip span {
+  hyphens: auto;
+}
+@media (max-width: 460px) {
+  .transit .cm-editor {
+    min-height: 9rem;
+  }
+  .transit .coverage div {
+    padding: 4px 0;
+  }
+  .route-strip {
+    font-size: 0.8rem;
+  }
+  .top:has(+ .breadcrumb + .transit-head) [data-act="guide"] span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .top:has(+ .breadcrumb + .transit-head) .tiny {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+.systems {
+  max-width: 360px;
+  margin-inline: auto;
+}
+.route-strip {
+  gap: 4px;
+}
+.route-strip span {
+  display: block;
+  padding-inline: 1px;
+}

@@ -55,10 +55,19 @@ export class Database {
     });
   }
   async commit(work) {
+    if(this.uncertain) throw new Error("transit.save");
     const result = await this.pg.transaction(work);
     // PGlite suppresses file sync while COMMIT is still inside transaction().
     // Await IndexedDB persistence before acknowledging a checkpoint to the UI.
-    await this.pg.syncToFs();
+    try {
+      await this.pg.syncToFs();
+    } catch {
+      // COMMIT may have succeeded in memory. Fence off retries until the
+      // owning worker reopens its IndexedDB slot and replays durable state.
+      this.uncertain = true;
+      try { this.recoveryPayload = await this.readSave(); } catch {}
+      throw new Error("transit.save");
+    }
     return result;
   }
   async readSave(id = 1) {
