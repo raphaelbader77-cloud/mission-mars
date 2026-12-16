@@ -1,3 +1,4 @@
+import { engineeringSolution } from "./engineering-help.js";
 import * as trip from "./transit-view.js";
 import {lessons,gates} from "./transit-course.js";
 import {t} from "./i18n.js";
@@ -168,7 +169,7 @@ function renderResult() {
 function renderHints() {
   if(screen==="transit"){
     const m=lessons[state.transit.slot];
-    showHints(m.hints,hints,null,m.focus);
+    showHints(m.hints,hints,m.sql,m.focus);
     return;
   }
   if (screen === "engineering") {
@@ -176,6 +177,7 @@ function renderHints() {
     const m=engineeringLesson(state.engineering);
     const lines=Array.isArray(m.hints[0]) ? m.hints[step] : m.hints;
     const flight=state.engineering;
+    const solution = hints === 3 && !flight.passed ? engineeringSolution(flight) : undefined;
     const remaining=flight.rows.spacecraft.filter(r=>!r.installed && (mission===11 || r.system==="Power Module"));
     if ([10,11].includes(mission) && remaining.length) {
       const target=remaining.find(r=>flight.rows.inventory.some(i=>i.material===r.system && i.quantity>0)) ?? remaining[0];
@@ -184,11 +186,11 @@ function renderHints() {
       const clue=stock.get(target.system)>0 ? "Ready to install: "+target.system : missing.length
         ? "Still needed for "+target.system+": "+missing.map(r=>r.material+" × "+(r.quantity-(stock.get(r.material)??0))).join(", ")
         : "Ingredients ready for "+target.system;
-      showHints([clue,...lines.slice(1)],hints,null,m.focus);
-    } else showHints(lines,hints,null,m.focus);
+      showHints([clue,...lines.slice(1)],hints,solution,m.focus);
+    } else showHints(lines,hints,solution,m.focus);
   } else {
     const m=mission();
-    showHints(crewReport()?.hints ?? m.hints,hints,m.reports ? null : m.solution,guideEntries[m.guide-1].focus);
+    showHints(crewReport()?.hints ?? m.hints,hints,crewReport()?.solution ?? m.solution,guideEntries[m.guide-1].focus);
   }
 }
 function replaceQuery(value) {
@@ -229,6 +231,11 @@ function engineeringResume() {
   enter(s.scene ? "engineering-film" : s.done ? "engineering-end" : "engineering");
   const id=tourAt(s.mission);
   if(screen==="engineering" && id && !s.tours.includes(id)) engineeringTour(id);
+}
+function focusStep() {
+  const objective = document.querySelector(".briefing-panel .objective");
+  objective.querySelector("h3").focus({preventScroll: true});
+  objective.scrollIntoView({block: "nearest", behavior: "instant"});
 }
 function refreshWorkbench() {
   const template=document.createElement("template");
@@ -271,6 +278,7 @@ async function attempt(value) {
   if (report && ["partial","pass"].includes(answer.status)) {
     hints = 0;
     paint();
+    if (answer.status === "partial") focusStep();
   }
   renderResult();
   tone(["pass","partial"].includes(answer.status) ? "ok" : "bad", state.sound);
@@ -396,11 +404,14 @@ async function handler(action, el) {
         document.querySelector('[data-act="transit-run"]').disabled = state.transit.passed;
         if (state.transit.passed) {
           document.querySelector(".transit-head .active").className = "done";
+          if (state.transit.mission === 6)
+            document.querySelector(".briefing-panel").outerHTML = trip.briefing(state);
         } else {
           hints = 0;
           renderHints();
           document.querySelector(".briefing-panel").outerHTML = trip.briefing(state);
-          $("instruction").focus();
+          document.querySelector(".transit .lesson").outerHTML = trip.lesson(state.transit);
+          focusStep();
         }
       } else if (editor.state.doc.toString() !== value) output = null;
       renderResult();
@@ -487,7 +498,10 @@ async function handler(action, el) {
         tone(output.product?"fabricate":output.error?"bad":output.advance?"ok":"click",state.sound);
         if(editor.state.doc.toString()!==value) output=null;
         refreshWorkbench();
-        if(step!==state.engineering.step) hints=0;
+        if(step!==state.engineering.step) {
+          hints=0;
+          focusStep();
+        }
         renderHints();
       }
       break;
@@ -603,15 +617,18 @@ async function handler(action, el) {
       break;
     }
     case "tables":
-      if(screen==="transit"){tablesOverview(await send("transit-inspect"));break;}
-      if(screen==="engineering") {
+      if(screen==="engineering" || screen==="transit") {
         engineeringFields ??= await send("engineering-fields");
         const {rows,mission}=state.engineering;
         const visible=["inventory","warehouse"];
         if(mission>=9) visible.push("crafting","recipes");
         visible.push("spacecraft");
         const flight = await send("inspect");
-        tablesOverview([...visible.map(table=>({table,columns:engineeringFields[table],rows:rows[table]})),flight.find(t=>t.table==="crew")]);
+        const yard = visible.map(table=>({table,columns:engineeringFields[table],rows:rows[table]}));
+        if (screen === "transit")
+          tablesOverview(await send("transit-inspect"), [...flight, ...yard]);
+        else
+          tablesOverview(yard, flight);
       } else {
         databaseCache = await send("inspect");
         tablesOverview(databaseCache);

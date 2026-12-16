@@ -1294,3 +1294,24 @@ dialog.nova-tour{position:fixed;inset:auto 12px auto auto;margin:0;width:min(400
 
 .terms { display:grid; grid-template-columns:repeat(auto-fit,minmax(13rem,1fr)); gap:.6rem; }
 .terms dd { margin:0; }
+
+/* Keep the next objective visible alongside the receipt for the previous one. */
+.step-progress {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .4rem .8rem;
+  padding: .65rem .8rem;
+  margin: 0 0 .8rem;
+  background: #0a151f;
+  border-left: 3px solid var(--orange);
+}
+.step-progress strong { color: var(--mint); }
+.step-progress b { margin-left: auto; white-space: nowrap; }
+.step-progress + .eyebrow { display: block; }
+.briefing-panel .objective { scroll-margin-block: 1rem; }
+.briefing-panel .objective h3:focus { outline-offset: 4px; }
+.table-archive > summary { color: var(--mint); }
+.table-archive > p, #worked-example p { margin-block: .75rem; }
+#worked-example summary { cursor: pointer; padding-block: .7rem; }
+#worked-example pre { user-select: text; }

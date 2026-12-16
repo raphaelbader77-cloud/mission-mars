@@ -6,17 +6,17 @@
       "say": [
         [
           "nova",
-          "The pilot is planning backward from departure. Put the latest contacts at the top, including the ones on hold, so we know what we can count on before we go."
+          "Before we leave Earth, we have time for two last calls home. When is our last chance to reach Earth?"
         ]
       ],
       "hints": [
-        "Start with what belongs on the screen: every pass and its full record.",
-        "Which field tells you when a pass starts? When it ties, compare the pass numbers.",
+        "Look at `relay_passes`. You need all three columns and every row.",
+        "Sort by `start_minute` first. If two times match, compare `pass_id`.",
         "Add `ORDER BY` after the table name. Sort the start minute down and the pass number up."
       ],
       "wrong": [
         "We need the latest start first. Break ties by the smaller pass number.",
-        "This is the full schedule. Include passes on hold as well."
+        "Include every time, even those on hold."
       ],
       "focus": [
         "ORDER",
@@ -24,11 +24,11 @@
         "ASC",
         "DESC"
       ],
-      "objective": "Send every relay pass. Show its pass number, start minute and status. Put the latest passes first. If two start together, put the smaller pass number first.",
-      "intro": "Each row in `relay_passes` is a planned radio pass. The start minute is counted from the start of this schedule.",
+      "objective": "List all radio times, including those on hold. Show the ID, start minute and status. Put the latest time first. If two start together, put the smaller ID first.",
+      "intro": "Each row in `relay_passes` is a time when we could call Earth. The status tells us if we can use it.",
       "explanation": "`ORDER BY` sorts your results. `ASC` puts small numbers first and is the default. `DESC` puts large numbers first. A second field only decides ties in the first one.",
       "caption": "Put the tallest plants first. If two are the same height, put the smaller pot number first.",
-      "success": "Schedule on the flight deck. The pilot can see both the open and closed passes. Let's pick our two contacts.",
+      "success": "The full schedule is on the Flight Deck. Now we can pick two times to call home.",
       "syntax": "SELECT field1, field2 FROM example_table ORDER BY field2 DESC, field1 ASC;",
       "result": "The list starts with the tallest plant. Pot numbers settle height ties.",
       "example": "SELECT pot_id, height_cm FROM plants ORDER BY height_cm DESC, pot_id ASC;",
@@ -40,22 +40,22 @@
       "say": [
         [
           "nova",
-          "Earth control is waiting for our launch report. We'll send it through the first ready relay and listen for their reply through the next one. A pass on hold can't carry either message."
+          "Earth is waiting for our launch report. We need one time to send it and another to hear the reply."
         ]
       ],
       "hints": [
-        "A pass must be ready before its start time can matter.",
-        "Look at the minute first and the pass number second. Three passes can start together.",
+        "Start with the times marked 'Ready'.",
+        "Several calls can start at the same minute. Sort by time, then by ID.",
         "After the two sorting fields, keep just two rows with `LIMIT 2`."
       ],
       "wrong": [
-        "Passes on hold can't carry our calls. Check the status and take the two earliest ready passes.",
-        "Take exactly two passes. At the same minute, the smaller pass number comes first."
+        "Check the status. We can only use the first two times marked 'Ready'.",
+        "Keep just two times. If they start together, the smaller ID goes first."
       ],
       "focus": [
         "LIMIT"
       ],
-      "objective": "Send the pass numbers and start minutes for the two earliest ready passes ('Ready'), earliest first. At the same minute, choose lower pass numbers first.",
+      "objective": "Find the first two available times ('Ready'). Show the ID and start minute, earliest first. If times match, put the smaller ID first.",
       "explanation": "`LIMIT` keeps at most that many rows. Sort before you limit so the first rows are the ones you want. Use a second sort field if the first can tie.",
       "caption": "Choose the two cheapest books. If prices match, the smaller book number wins.",
       "success": "Earth received our launch report and the crew's farewell. Their reply is in. We can leave orbit.",
@@ -70,11 +70,11 @@
       "say": [
         [
           "chen",
-          "We can't send a technician out from Earth anymore. Sarah and I tried the backup path on the long-range receiver. We need to know whether it worked more than once."
+          "We’re on our own now. Sarah and I tested the receiver’s backup radio link. Did it work more than once?"
         ],
         [
           "nova",
-          "Two good link checks are enough to confirm the backup path. Temperature checks have their own report."
+          "Two successful radio tests are enough. We’ll check the temperature later."
         ]
       ],
       "hints": [
@@ -89,8 +89,8 @@
       "focus": [
         "COUNT"
       ],
-      "objective": "Report how many link checks ('Link') passed. Send one number.",
-      "intro": "`receiver_checks` records link and temperature tests. `passed` shows whether the check passed. `temp_c` is measured in degrees Celsius.",
+      "objective": "How many radio tests ('Link') passed? Return one number.",
+      "intro": "`receiver_checks` lists the receiver’s radio and temperature tests.",
       "explanation": "`COUNT(*)` counts the rows left after `WHERE`. It gives one number, even when no rows match.",
       "caption": "Count only parcels that arrived.",
       "success": "Backup link confirmed. Now we need enough power to keep the receiver on during the Mars pass.",
@@ -105,7 +105,7 @@
       "say": [
         [
           "chen",
-          "The receiver needs 16 kWh for the long listen. The cabin banks keep the crew supplied with air and heat. I want a full contact window using only the banks set aside for the receiver."
+          "The receiver needs 16 kWh. We can’t use the batteries that keep the cabin warm and supply our air."
         ]
       ],
       "hints": [
@@ -120,8 +120,8 @@
       "focus": [
         "SUM"
       ],
-      "objective": "Send the total energy in kWh from ready banks ('Ready') assigned to the receiver ('Receiver').",
-      "intro": "`power_reserve` shows each bank, what it powers, its status and the energy it holds.",
+      "objective": "How much energy can the receiver use? Add up the kWh in batteries marked 'Receiver' and 'Ready'.",
+      "intro": "`power_reserve` shows what each battery powers and how much energy it holds.",
       "explanation": "`SUM(column)` adds values across the matching rows. It returns one total for the column.",
       "caption": "Add the weights of the crates already loaded.",
       "success": "{available} kWh available. That's enough for the receiver. The cabin keeps its own power.",
@@ -136,7 +136,7 @@
       "say": [
         [
           "chen",
-          "The first call from Mars could last a while. We ran the receiver for a full shift to see if it could stay on. It works between 15 and 25 °C, including those limits. Show me where the temperature settled and how far it moved."
+          "Our receiver works from 15 to 25 °C. We left it on for a whole shift. Did the temperature stay in that range?"
         ]
       ],
       "hints": [
@@ -153,7 +153,7 @@
         "MIN",
         "MAX"
       ],
-      "objective": "For the temperature checks ('Thermal'), report the average, lowest and highest temperature, in that order. Include every temperature reading from those checks.",
+      "objective": "Use all temperature tests ('Thermal'). Show the average, lowest and highest temperature in that order.",
       "explanation": "`AVG` finds the mean, `MIN` the lowest value and `MAX` the highest. Each can read the same column and give its own result.",
       "caption": "Compare the average, smallest and largest output of the test solar panels.",
       "success": "The receiver stayed inside its operating range. We're ready to listen at long range.",
@@ -168,7 +168,7 @@
       "say": [
         [
           "reyes",
-          "No crew has flown this approach before. These recordings came from the relay. Before we trust the archive, tell me how often it recorded each window."
+          "A satellite near Mars recorded the signal at different times. Each time period is called a window. Let’s practise with those recordings before we arrive."
         ]
       ],
       "hints": [
@@ -183,11 +183,11 @@
         "GROUP",
         "BY"
       ],
-      "objective": "In the rehearsal recordings ('Rehearsal'), show every window number and its reading count. Include windows with only one or two readings.",
-      "intro": "`link_samples` contains one beacon reading per row. `window_id` groups readings from the same window. `phase` identifies the scan. `margin_db` says how far the signal is above the receiver's minimum.",
+      "objective": "Count the practice readings ('Rehearsal') for each window. Show the window number and count, even if there’s only one reading.",
+      "intro": "Each row in `link_samples` is one reading. Readings with the same `window_id` belong to the same window.",
       "explanation": "GROUP BY collects rows that share a value. COUNT(*) counts the rows in each group.",
       "caption": "Show how many readings each garden bed has in spring.",
-      "success": "Coverage mapped. We can see which windows have very little evidence.",
+      "success": "You counted the readings in each window. In step 2, keep only windows with enough readings.",
       "syntax": "SELECT group_field, COUNT(*) FROM example_table WHERE condition GROUP BY group_field;",
       "result": "Every bed with spring readings appears once with its count.",
       "example": "SELECT bed_id, COUNT(*) FROM garden_reads WHERE season = 'Spring' GROUP BY bed_id;",
@@ -199,7 +199,7 @@
       "say": [
         [
           "nova",
-          "Your coverage map shows where we've only heard a moment of the signal. For the pilot's rehearsal, keep windows with at least three readings."
+          "One or two readings could be a coincidence. The pilot needs at least three to judge the signal."
         ]
       ],
       "hints": [
@@ -214,7 +214,7 @@
       "focus": [
         "HAVING"
       ],
-      "objective": "From the rehearsal recordings ('Rehearsal'), send every window with at least three readings. Show each window number and how many readings it has.",
+      "objective": "Keep only windows with at least three practice readings ('Rehearsal'). Show each window number and its count.",
       "explanation": "`WHERE` filters individual rows. `GROUP BY` puts matching rows into groups. `COUNT(*)` can then count each group. `HAVING` keeps groups whose totals meet your rule.",
       "caption": "List each garden bed with at least four spring readings and show its count.",
       "success": "Three windows have enough rehearsal data. The pilot has the report format. Here's the first scan from Mars.",
@@ -229,11 +229,11 @@
       "say": [
         [
           "nova",
-          "There's the relay. Some windows look strong for a moment and then fade. If we try the wrong one, the pilot may lose the beacon during the position check."
+          "There’s the satellite. The pilot needs a steady signal to check our position."
         ],
         [
           "chen",
-          "Give the pilot one window that holds up across several readings. The approach scan is live. The old recordings are still open for comparison."
+          "The higher the reading in dB, the stronger the signal. One weak reading can interrupt the call."
         ]
       ],
       "hints": [
@@ -247,7 +247,7 @@
         "Choose one window. Prefer the highest average, and use the smaller window number when averages tie."
       ],
       "focus": [],
-      "objective": "Send one window from the current scan ('Approach'). It needs at least 3 readings, a weakest reading of at least 8 dB and an average of at least 12 dB. Choose the highest average. If averages tie, take the smaller window number. Send the window number and its average in dB.",
+      "objective": "Choose one window from the approach ('Approach'). Show its number and average signal in dB.",
       "explanation": "Reopen the earlier guide pages for groups, averages and ranking. The pilot needs one window number and its average.",
       "success": "Window {window} locked at an average of {margin} dB. The pilot has a steady beacon for the position check.",
       "sql": "SELECT window_id, AVG(margin_db)\nFROM link_samples\nWHERE phase = 'Approach'\nGROUP BY window_id\nHAVING COUNT(*) >= 3 AND MIN(margin_db) >= 8 AND AVG(margin_db) >= 12\nORDER BY AVG(margin_db) DESC, window_id ASC\nLIMIT 1;"
@@ -284,7 +284,7 @@
         ],
         [
           "nova",
-          "We're in Earth orbit. Before we go, let's put our last contact windows on the flight deck."
+          "We're in Earth orbit. The Flight Deck shows our route and the ship’s systems. Open Tables Overview for our radio schedule. Your crew and ship records are still there."
         ]
       ]
     },
@@ -318,7 +318,7 @@
       "say": [
         [
           "pilot",
-          "Come to the window. We're the first people to see the Sun rise over Mars from this close. When you're ready, I need one dependable beacon window for our position check."
+          "Come to the window. No one has ever seen the sun rise over Mars from this close. Help me find a steady radio signal so I can check our position."
         ]
       ]
     },

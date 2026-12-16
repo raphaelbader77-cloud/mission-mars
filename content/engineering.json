@@ -273,7 +273,7 @@
       [
         "control",
         "Alex Chen watches the ship from engineering control.",
-        "Welcome to the assembly hall! I'm Alex Chen, one of the engineers you chose. The ship has a hull, but it still needs power, life support and navigation. Many factories have closed. Together, we'll build the missing systems from the materials we have. Then we'll test the ship for launch."
+        "Welcome! I’m Alex Chen, your engineer. Our ship still needs power, life support and navigation. Check inventory for materials, warehouse for equipment and spacecraft for installed systems. Your crew and the applications are still in Tables Overview."
       ]
     ],
     "delivery": [
@@ -690,7 +690,7 @@
     "title": "Building the Future – The Final Inspection",
     "dialogue": "A cable failed under load. The hatch crew needs a spare seal before we roll out. Trace the affected equipment, reconcile the last crate, then send me the release papers.",
     "objectives": [
-      "Find the seals and check their condition. Show their full details.",
+      "Trace the solar circuit. Show full details for every warehouse item whose name starts with 'Solar'.",
       "The repair bench needs the stock cards for copper, nickel and lithium. Send all three, including any empty shelves.",
       "The solar inspection raised another question. Send full equipment cards graded 85 to 95, including both limits, for retesting.",
       "The packing slip lists four 'Seal Kit' units under 'Supply'. Register this delivery.",

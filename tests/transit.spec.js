@@ -101,7 +101,7 @@ test("v5 recovery, isolated practice, mobile deck, reset and tamper rejection", 
     [720, 450],
   ]) {
     await p.setViewportSize({ width, height });
-    await expect(p.locator("#deck")).toContainText("Messabdeckung");
+    await expect(p.locator("#deck")).toContainText("Anzahl Messungen");
     expect(
       await p.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);
@@ -120,7 +120,7 @@ test("v5 recovery, isolated practice, mobile deck, reset and tamper rejection", 
   await p.setViewportSize({ width: 390, height: 844 });
   await run(p, lessons[6].sql);
   await expect(p.locator('.instrument[data-slot="6"] .chosen')).toHaveCount(3);
-  await expect(p.locator("#deck")).toContainText("Auswahl für die Probe");
+  await expect(p.locator("#deck")).toContainText("Zeitfenster für die Probe");
   await p.screenshot({
     path: info.outputPath("shortlist.png"),
     fullPage: true,
@@ -143,7 +143,11 @@ test("v5 recovery, isolated practice, mobile deck, reset and tamper rejection", 
   ).toHaveCount(31);
   await click(p, "close");
   for (let n = 0; n < 3; n++) await click(p, "hint");
-  await expect(p.locator("#worked-example")).toBeEmpty();
+  await expect(p.locator("#worked-example details")).not.toHaveAttribute("open", "");
+  await p.locator("#worked-example summary").click();
+  await expect(p.locator("#worked-example pre")).toHaveText(lessons[7].sql);
+  await expect(p.locator(".signal-rules li")).toHaveCount(3);
+  await expect(p.locator(".cm-placeholder")).toBeVisible();
   await expect(p.locator("#hint-log p")).toHaveCount(3);
   await p.screenshot({ path: info.outputPath("approach.png"), fullPage: true });
   await editor.fill("SELECT window_id FROM link_samples");

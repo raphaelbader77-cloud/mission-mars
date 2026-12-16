@@ -104,6 +104,13 @@ test("a veteran crew builds the full spacecraft in the browser", async ({
       await expect(page.getByRole("dialog")).toContainText("first build sheet");
       await button("Close dialog").click();
       await button("Tables Overview").click();
+      await page.locator(".table-archive > summary").click();
+      await expect(page.locator(".archive-entry")).toHaveCount(2);
+      const applicants = page.locator(".archive-entry").filter({ hasText: "applicants" });
+      await applicants.locator("summary").first().click();
+      await expect(applicants.locator("tbody").first().locator("tr")).toHaveCount(25);
+      await expect(page.locator(".archive-entry").last()).toContainText("Sarah Miller");
+      await page.locator(".table-archive > summary").click();
       await page
         .locator(".table-entry")
         .filter({ hasText: "warehouse" })

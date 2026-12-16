@@ -59,9 +59,17 @@ test("bilingual flight deck keeps editor, tutorials, inventory and inspection ch
     await expect(p.locator("#hint-btn")).toHaveText("Hinweis 2 von 3 anzeigen");
   }
   await jump(p,1,9);
+  async function revealSolution(sql) {
+    for (let i = 0; i < 3; i++) await act(p, "hint").click();
+    await p.locator("#worked-example summary").click();
+    await expect(p.locator("#worked-example pre").first()).toHaveText(sql);
+  }
   // File the two independent reports in reverse order.
   await p.locator('[data-report="watch"]').click();
+  await revealSolution(crew[8].reports[1].solution);
   await submit(p,crew[8].reports[1].solution,1);
+  await expect(p.locator(".step-progress")).toContainText("Schritt 2 / 3");
+  await expect(p.locator("#worked-example")).toBeEmpty();
   await expect(p.locator('[data-report="watch"]')).toBeDisabled();
   await p.reload(); await act(p,"continue").click();
   await expect(p.locator('[data-report="watch"]')).toBeDisabled();
@@ -71,13 +79,17 @@ test("bilingual flight deck keeps editor, tutorials, inventory and inspection ch
   await lang(p,"de"); await p.screenshot({path:info.outputPath("crew-final-de.png")});
   await submit(p,crew[8].reports[0].solution,1);
   await expect(p.locator('[data-report="coverage"]')).toBeDisabled();
+  await revealSolution(crew[8].solution);
   await submit(p,crew[8].solution,1);
   await expect(act(p,"next")).toHaveText("Besatzung ansehen");
   await jump(p,2,12);
   const q=yard.missions[11].queries;
+  await revealSolution(q[0]+";");
   const steps=[q[0],"INSERT INTO inventory(material,quantity,category) VALUES('Seal Kit',2,'Supply')"];
   for(const [i,sql] of steps.entries()){
-    await submit(p,sql,2); await expect(p.locator(".objective .eyebrow")).toContainText((i+2)+" / 4");
+    await submit(p,sql,2);
+    await expect(p.locator("#worked-example")).toBeEmpty();
+    await expect(p.locator(".objective .eyebrow")).toContainText((i+2)+" / 4");
   }
   await submit(p,"INSERT INTO crafting VALUES ('Nickel',1)",2);
   await expect(p.locator("#station")).toContainText("Nickel × 1");
@@ -99,8 +111,9 @@ test("bilingual flight deck keeps editor, tutorials, inventory and inspection ch
   await p.screenshot({path:info.outputPath("inspection-de.png")});
   await submit(p,"INSERT INTO crafting VALUES ('Seal Kit',2)",2);
   await expect(p.locator(".manufactured")).toContainText("gefertigt");
-  await submit(p,"UPDATE spacecraft SET verified=true WHERE installed",2);
   await expect(p.locator(".objective .eyebrow")).toContainText("4 / 4");
+  await submit(p,"UPDATE spacecraft SET verified=true WHERE installed",2);
+  await expect(p.locator(".step-progress")).toContainText("Alle Schritte erledigt");
   await act(p,"eng-next").click();
   await expect(first).toContainText("Eine Zukunft");
   await act(p,"eng-forward").click(); await expect(p.locator(".launch-manifest")).toContainText("Freigegeben");
