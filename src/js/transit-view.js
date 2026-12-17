@@ -1,3 +1,11 @@
+import * as mars from "./surface-view.js";
+import {
+  surfaceLessons,
+  surfaceFrames,
+  chapterLessons,
+  surfaceText,
+} from "./surface-course.js";
+import chapters from "../../content/chapters.json";
 import { art, btn, esc, icon, num, table } from "./ui-kit.js";
 import {
   help,
@@ -42,6 +50,10 @@ const instruments = [
   "lock",
 ];
 const names = {
+  brown: "Oliver Brown",
+  kim: "Daniel Kim",
+  morgan: "Dr. Elena Morgan",
+  player: "Player",
   miller: "Sarah Miller",
   chen: "Alex Chen",
   nova: "NOVA",
@@ -58,11 +70,11 @@ export const introSteps = [
 ];
 
 export function chapterCard(state) {
-  const s = state.transit,
+  const s = state.orbit,
     open = state.engineering?.done;
   return `<section class="chapterfirst"><span class="eyebrow">${copy("directory")} · <span>${s?.done ? "COMPLETE" : open ? "UNLOCKED" : "LOCKED"}</span></span><h3>Liftoff</h3><p>Transit · ARES spacecraft</p>
   ${!open ? "<p>" + copy("locked") + "</p>" : ""}
-  ${btn("transit-start", copy(s ? "resume" : "enter"), "primary", open ? "" : "disabled")}
+  ${state.surface ? "" : btn("transit-start", copy(s ? "resume" : "enter"), "primary", open ? "" : "disabled")}
   ${s ? "<p>" + copy("practice") + "</p>" + missions.map((m, i) => btn("transit-practice", `<span class="idx">${num(i + 1)}</span><span>${esc(m.title)}</span><small>${i + 1 < s.mission || s.done ? "REPLAY" : i + 1 === s.mission ? "OPEN" : "LOCKED"}</small>`, "directory-row", `data-mission="${i + 1}" ${i + 1 < s.mission || s.done ? "" : "disabled"}`)).join("") : ""}</section>`;
 }
 export function replayControls(s) {
@@ -72,13 +84,13 @@ export function replayControls(s) {
 export function film(state, replay) {
   const s = state.transit,
     { scene, frame } = replay ?? s;
-  const sequence = gates[scene],
-    f = frames[sequence[frame]];
+  const sequence = surfaceFrames[scene] ?? gates[scene].map((i) => frames[i]),
+    f = sequence[frame];
   if (sequence[frame + 1] != null) {
     const image = new Image();
-    image.src = asset(frames[sequence[frame + 1]].art);
+    image.src = asset(sequence[frame + 1].art);
   }
-  return `<section class="film framed eng-film transit-film" data-frame="${sequence[frame] + 1}" aria-label="Flight transmission">
+  return `<section class="film framed eng-film transit-film" data-frame="${gates[scene]?.[frame] != null ? gates[scene][frame] + 1 : scene + "-" + frame}" aria-label="Flight transmission">
   <div class="film-image"><img width="512" height="288" src="${asset(f.art)}" alt="${esc(f.alt)}"></div>
   <div class="film-copy"><div id="frame-title" tabindex="-1">${f.say.map(([who, text]) => `<div class="eyebrow">${names[who]}</div><p>${esc(text.replace("{window}", s?.beacon?.[0]))}</p>`).join("")}
   ${scene === "ending" ? "<small>" + copy("beacon", reading(s)) + "</small>" : ""}</div>
@@ -86,11 +98,13 @@ export function film(state, replay) {
   <label>Music <input class="score-volume" aria-label="Music volume" type="range" min="0" max="100" value="${state.volume}"></label></div></div></section>`;
 }
 export function orbit(s) {
+  if (s.chapter) return mars.finish(s);
   return `<section class="framed finale transit-end"><img class="end-art" width="512" height="288" src="${art("orbit")}" alt="${esc(frames[7].alt)}"><div class="briefbody">
   <span class="eyebrow">${copy("s8")}</span><h2>${copy("beacon", reading(s))}</h2>
-  <h3>${copy("nextChapter")}</h3><p>${copy("stub")}</p><div class="buttons">${btn("home", "Main menu", "primary")}${btn("transit-replay", copy("arrival"), "secondary", 'data-gate="ending"')}${btn("transit-restart-prompt", copy("restart"), "linkbutton")}</div>${deck(s)}</div></section>`;
+  <h3>${copy("nextChapter")}</h3><p>${surfaceText("choose")}</p><div class="buttons">${btn("surface-enter", surfaceText("enter4"), "primary", 'data-chapter="4"')}${btn("home", "Main menu", "secondary")}${btn("transit-replay", copy("arrival"), "secondary", 'data-gate="ending"')}${btn("transit-restart-prompt", copy("restart"), "linkbutton")}</div>${deck(s)}</div></section>`;
 }
 export function guide(s) {
+  if (s.chapter) return mars.guide(s);
   const order =
     s.slot === 7
       ? [6, 5, 4, 1, 0, 2, 3]
@@ -102,6 +116,8 @@ export function guide(s) {
     ${order.map((i, j) => `<details id="guide-${i}" class="guide-entry" ${!j ? "open" : ""}><summary>${topic[i]}</summary>${lessonBody(lessons[i])}</details>`).join("")}<details class="guide-entry"><summary>${copy("flight")}</summary>${["ready", "hold", "offline", "recv", "cabin", "radio", "thermal", "rehearsal", "current"].map((k) => "<p>" + learningText(label(k)) + "</p>").join("")}</details>${glossary()}`;
 }
 export function logInfo(tableName, columns, rows) {
+  const surface = mars.info(tableName, columns);
+  if (surface) return surface;
   const [index, key, terms] = {
     relay_passes: [0, "schedule", ["ready", "hold"]],
     receiver_checks: [2, "checks", ["radio", "thermal"]],
@@ -161,6 +177,7 @@ function instrument(s, i) {
   return `<section class="instrument" data-slot="${i}"><h4>${copy(instruments[i])}</h4>${detail}${!rows ? "<small>" + copy("wait") + "</small>" : ""}</section>`;
 }
 export function deck(s, expanded = false) {
+  if (s.chapter) return mars.station(s, expanded);
   const flags = [s.link, s.powered, s.receiverReady];
   const status = s.done
     ? "s8"
@@ -189,49 +206,62 @@ export function receipt(state, out) {
   const s = state.transit;
   const success = out?.accepted ?? s.passed;
   const slot = out?.slot ?? s.slot;
-  const m = lessons[slot];
+  const m = (s.chapter ? surfaceLessons : lessons)[slot];
   const reason = out?.reason;
-  const text = success
-    ? label("r" + slot + ".success", reading(s))
-    : out
-      ? typeof reason === "number"
-        ? m.wrong[reason]
-        : label(reason)
-      : label("wait");
+  const text = s.chapter
+    ? mars.response(s, out, label)
+    : success
+      ? label("r" + slot + ".success", reading(s))
+      : out
+        ? typeof reason === "number"
+          ? m.wrong[reason]
+          : label(reason)
+        : label("wait");
   return `<div class="panel${feedbackClasses(out?.accepted ?? (s.passed ? true : null))}"><strong>Query results</strong><p>${esc(text)}</p>
     ${out?.preview ? table(out.preview.columns, out.preview.rows) : ""}
     ${s.passed ? (state.practice ? btn("practice-end", copy("back"), "primary") : btn("transit-next", "Continue", "primary")) : ""}</div>`;
 }
 export function lesson(s) {
+  if (s.chapter) {
+    const m = surfaceLessons[s.slot];
+    const final = [4, 8].includes(s.slot);
+    return `<details class="panel lesson" ${final ? "" : "open"}><summary>${icon("book", 16)} Learning · ${final ? surfaceText("review" + s.chapter) : m.topic}</summary>${lessonBody(m)}</details>`;
+  }
   const m = lessons[s.slot];
   const review = s.slot === 7;
-  const example = "SELECT team, AVG(points) FROM games\nGROUP BY team HAVING COUNT(*) >= 4\nORDER BY AVG(points) DESC, team ASC LIMIT 1;";
+  const example =
+    "SELECT team, AVG(points) FROM games\nGROUP BY team HAVING COUNT(*) >= 4\nORDER BY AVG(points) DESC, team ASC LIMIT 1;";
   return `<details class="panel lesson" ${review ? "" : "open"}>
     <summary>${icon("book", 16)} Learning · ${esc(review ? help("finalReview") : topic[s.slot])}</summary>
-    ${review ? `<p>${help("finalHelp")}</p><div class="cap">EXAMPLE</div>
+    ${
+      review
+        ? `<p>${help("finalHelp")}</p><div class="cap">EXAMPLE</div>
       <p>${help("finalExample")}</p><pre>${teachingCode(example)}</pre><p>${help("finalResult")}</p>`
-      : lessonBody(m)}
+        : lessonBody(m)
+    }
   </details>`;
 }
 export function briefing(state) {
   const s = state.transit,
-    m = lessons[s.slot];
+    m = (s.chapter ? surfaceLessons : lessons)[s.slot];
   return `<div class="panel briefing-panel">${m.say.map(([key, text]) => `<div class="speech"><img src="${art(key)}" alt=""><div><strong>${esc(state.characters[key].name)}</strong><p>${learningText(text)}</p></div></div>`).join("")}
-  ${m.intro || s.slot === 7 ? `<div class="log-intro"><strong>${help(m.intro ? "newTable" : "newReadings")}</strong> ${learningText(m.intro ?? help("incoming"))}</div>` : ""}
+  ${m.intro || (!s.chapter && s.slot === 7) ? `<div class="log-intro"><strong>${s.chapter && [0, 2, 5].includes(s.slot) ? surfaceText("links") : help(m.intro ? "newTable" : "newReadings")}</strong> ${learningText(m.intro ?? help("incoming"))}</div>` : ""}
   <div class="objective">${s.mission === 6 ? stepProgress(s.slot - 5, 2, s.passed) : ""}
   <span class="eyebrow">${s.mission === 6 ? copy(instruments[s.slot]) : "MISSION OBJECTIVE"}</span><h3 id="instruction" tabindex="-1">${learningText(m.objective)}</h3>
-  ${s.slot === 6 && !s.passed ? `<p class="carry-query">${help("partTwo")}</p>` : ""}
-  ${s.slot === 7 ? `<ul class="signal-rules">${["minimumCount", "minimumSignal", "meanSignal"].map(key => `<li>${help(key)}</li>`).join("")}</ul><p>${copy("rule")}</p>` : ""}</div></div>`;
+  ${m.rules?.length ? `<ul class="signal-rules">${m.rules.map((rule) => `<li>${learningText(rule)}</li>`).join("")}</ul>` : ""}
+  ${!s.chapter && s.slot === 6 && !s.passed ? `<p class="carry-query">${help("partTwo")}</p>` : ""}
+  ${!s.chapter && s.slot === 7 ? `<ul class="signal-rules">${["minimumCount", "minimumSignal", "meanSignal"].map((key) => `<li>${help(key)}</li>`).join("")}</ul><p>${copy("rule")}</p>` : ""}</div></div>`;
 }
 export function workbench(state, out) {
   const s = state.transit,
-    m = lessons[s.slot];
-  return `<nav class="breadcrumb">${state.practice ? btn("practice-end", copy("dismiss"), "secondary") : btn("chapters", "Mission directory", "linkbutton")} <span>${copy("directory")}</span> · <span>Liftoff</span> ${btn("transit-tour", "Interface tour", "linkbutton")}</nav>
-  <section class="transit-head framed"><div><span class="eyebrow">ARES · ${num(s.mission)} / 07</span><h2>${esc(m.title)}</h2></div>
-  <div class="segments">${missions.map((_, i) => `<i class="${i + 1 < s.mission || (i + 1 === s.mission && s.passed) ? "done" : i + 1 === s.mission ? "active" : ""}"></i>`).join("")}</div></section>
+    m = (s.chapter ? surfaceLessons : lessons)[s.slot];
+  const list = s.chapter ? chapterLessons(s.chapter) : missions;
+  return `<nav class="breadcrumb">${state.practice ? btn("practice-end", copy("dismiss"), "secondary") : btn("chapters", "Mission directory", "linkbutton")} <span>${s.chapter ? surfaceText("chapter" + s.chapter) : copy("directory")}</span> · <span>${chapters[(s.chapter ?? 3) - 1][0]}</span> ${btn("transit-tour", "Interface tour", "linkbutton")}</nav>
+  <section class="transit-head framed"><div><span class="eyebrow">ARES · ${num(s.mission)} / ${num(list.length)}</span><h2>${esc(m.title)}</h2></div>
+  <div class="segments">${list.map((_, i) => `<i class="${i + 1 < s.mission || (i + 1 === s.mission && s.passed) ? "done" : i + 1 === s.mission ? "active" : ""}"></i>`).join("")}</div></section>
   <div class="workarea transit"><section class="left-pane">${briefing(state)}${lesson(s)}${deck(s)}</section>
   <section class="right-pane"><section class="panel editorpanel"><div class="paneltitle"><span>${icon("terminal", 17)} SQL console</span><span class="micro">POSTGRESQL</span></div>
   <div id="editor"></div><div class="editorbar">${btn("transit-run", icon("play", 13) + "Run Query", "primary", s.passed ? "disabled" : "")}${btn("clear", "Clear", "linkbutton")}${btn("tables", "Tables Overview", "linkbutton")}<span class="micro key">CTRL / ⌘ ↵</span></div></section>
   <div id="result" aria-live="polite">${receipt(state, out)}</div>${assistance()}</section></div>
-  <div class="eng-recovery">${btn("transit-restore-prompt", copy("restore"), "linkbutton")}${state.practice ? "" : btn("transit-restart-prompt", copy("restart"), "linkbutton")}</div>`;
+  <div class="eng-recovery">${btn("transit-restore-prompt", copy("restore"), "linkbutton")}${state.practice ? "" : btn("transit-restart-prompt", s.chapter ? surfaceText("restart" + s.chapter) : copy("restart"), "linkbutton")}</div>`;
 }

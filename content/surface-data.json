@@ -1,0 +1,33 @@
+{
+ "tables":{
+ "sites":[0,"site_id INTEGER PRIMARY KEY, site TEXT UNIQUE NOT NULL"],
+ "scans":[0,"scan_id INTEGER PRIMARY KEY, site_id INTEGER UNIQUE NOT NULL REFERENCES sites, slope_deg INTEGER NOT NULL, ice_m INTEGER NOT NULL"],
+ "habitats":[2,"hab_id INTEGER PRIMARY KEY, habitat TEXT UNIQUE NOT NULL, beds INTEGER NOT NULL"],
+ "crates":[2,"crate_id INTEGER PRIMARY KEY, hab_id INTEGER NOT NULL REFERENCES habitats, part TEXT NOT NULL, intact BOOLEAN NOT NULL, mass_kg INTEGER NOT NULL, UNIQUE(hab_id,part)"],
+ "pioneers":[5,"person_id INTEGER PRIMARY KEY, name TEXT NOT NULL"],
+ "duties":[5,"duty_id INTEGER PRIMARY KEY, person_id INTEGER NOT NULL REFERENCES pioneers, station TEXT NOT NULL, shift TEXT NOT NULL"],
+ "cells":[6,"cell_id INTEGER PRIMARY KEY, energy_kwh INTEGER NOT NULL, charged BOOLEAN NOT NULL, damaged BOOLEAN NOT NULL"],
+ "loops":[7,"loop_id INTEGER PRIMARY KEY, loop TEXT UNIQUE NOT NULL, sealed BOOLEAN NOT NULL, energy_kwh INTEGER NOT NULL, active BOOLEAN NOT NULL"],
+ "yields":[8,"test_id INTEGER PRIMARY KEY, loop_id INTEGER NOT NULL REFERENCES loops, day INTEGER NOT NULL, meals INTEGER NOT NULL, water_l INTEGER NOT NULL, UNIQUE(loop_id,day)"]
+ },
+ "live":{
+ "sites":[[1,"Dune"],[2,"Copper"],[3,"Echo"],[4,"Delta"],[5,"Spire"],[6,"Beacon"]],
+ "scans":[[11,4,4,3],[12,2,5,2],[13,6,9,1],[14,1,2,6],[15,3,3,2]],
+ "habitats":[[1,"Pine",4],[2,"Willow",6],[3,"Maple",8],[4,"Cedar",6],[5,"Ash",6],[6,"Elm",8]],
+ "crates":[[11,1,"Shell",true,10],[12,2,"Air",true,23],[13,4,"Shell",true,25],[14,5,"Shell",true,21],[15,1,"Air",true,15],[16,4,"Air",true,16],[17,6,"Shell",true,20],[18,2,"Shell",true,29],[19,5,"Air",false,12]],
+ "duties":[[1,3,"Water","Night"],[2,0,"Radio","Night"],[3,1,"Power","Night"],[4,2,"Power","Day"],[5,4,"Clinic","Day"],[6,5,"Radio","Day"],[7,4,"Clinic","Night"],[8,3,"Seeds","Day"]],
+ "cells":[[1,6,true,false],[2,13,true,true],[3,5,false,false],[4,4,true,false],[5,8,true,false]],
+ "loops":[[1,"Brook",true,15,false],[2,"Tide",true,18,false],[3,"Lake",false,10,false],[4,"Rain",true,21,false],[5,"Spring",true,14,false],[6,"Mist",true,17,false]],
+ "yields":[[1,1,1,11,15],[2,1,2,5,14],[3,1,3,11,14],[4,2,1,8,12],[5,2,2,8,14],[6,2,3,9,13],[7,3,1,12,16],[8,3,2,12,16],[9,3,3,12,16],[10,4,1,10,17],[11,4,2,10,17],[12,4,3,10,17],[13,5,1,7,16],[14,5,2,6,14],[15,5,3,8,16],[16,6,1,10,16],[17,6,2,9,11],[18,6,3,11,17]]
+ },
+ "probe":{
+ "sites":[[42,"Oak"],[43,"Rain"],[44,"Blue"],[45,"Dawn"]],
+ "scans":[[4,43,3,5],[9,42,4,8],[2,45,1,4],[3,44,5,4]],
+ "habitats":[[7,"Zen",6],[6,"Sky",8],[4,"Mars",5],[8,"Frost",6],[12,"Red",6]],
+ "crates":[[5,7,"Air",true,21],[3,7,"Shell",true,19],[2,6,"Shell",true,20],[1,6,"Air",true,20],[8,4,"Air",true,12],[9,4,"Shell",true,12]],
+ "duties":[[11,1,"Water","Day"],[12,2,"Power","Night"],[13,2,"Radio","Night"],[14,5,"Clinic","Night"]],
+ "cells":[[5,9,true,false],[6,7,true,true],[9,9,true,false],[10,6,false,false],[11,2,true,false]],
+ "loops":[[6,"Rock",true,19,false],[7,"Sun",true,10,false],[8,"Air",true,18,false],[9,"Dust",false,18,false],[10,"Zen",true,9,false]],
+ "yields":[[11,6,1,15,15],[12,6,2,12,20],[13,6,3,14,13],[14,7,1,8,12],[15,7,2,9,12],[16,7,3,6,14],[17,8,1,6,16],[18,8,2,6,13],[19,8,3,6,12],[20,9,1,12,12],[21,9,2,15,12],[22,9,3,17,13],[23,10,1,8,11],[24,10,2,10,12],[25,10,3,9,16]]
+ }
+}

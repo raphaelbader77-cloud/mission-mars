@@ -1,3 +1,4 @@
+import {chapterLessons} from "../src/js/surface-course.js";
 import {missions as transit,lessons} from "../src/js/transit-course.js";
 import { solution } from "./engineering-solutions.js";
 import { expect, test } from "@playwright/test";
@@ -17,7 +18,7 @@ async function jump(page, chapter, mission) {
   await picker(page);
   await page.locator(`[data-act="dev-chapter"][data-chapter="${chapter}"]`).click();
   await page.locator(`[data-act="dev-jump"][data-chapter="${chapter}"][data-mission="${mission}"]`).click();
-  const definition = (chapter === 1 ? crew : chapter===3?transit:yard.missions)[mission - 1];
+  const definition = (chapter === 1 ? crew : chapter===3?transit:chapter>=4?chapterLessons(chapter):yard.missions)[mission - 1];
   await expect(page.getByRole("heading", { name: definition.title, exact: true })).toBeVisible();
   await expect(page.locator("#editor .cm-placeholder")).toBeVisible();
   await expect(button(page, "Run Query")).toBeEnabled();
@@ -63,7 +64,7 @@ test("every playable mission opens unfinished and can be solved from its own che
   page.on("pageerror", e => errors.push(e.message));
   await page.goto(process.env.MARS_LIVE_URL || review);
   await picker(page);
-  await expect(page.locator('[data-act="dev-jump"]:enabled')).toHaveCount(28);
+  await expect(page.locator('[data-act="dev-jump"]:enabled')).toHaveCount(37);
   await button(page, "Close dialog").click();
   for (const id of [9, 1, 7, 2, 6, 3, 8, 4, 5]) {
     await jump(page, 1, id);
@@ -113,6 +114,14 @@ test("every playable mission opens unfinished and can be solved from its own che
         await expect(page.locator("#instruction")).toHaveText(lessons[6].objective);
     }
     await expect(page.locator('[data-act="transit-next"]')).toBeVisible();
+  }
+  for (const chapter of [5, 4]) {
+    for (const [i,m] of chapterLessons(chapter).entries()) {
+      await jump(page, chapter, i+1);
+      await writeSQL(page, m.sql);
+      await button(page, "Run Query").click();
+      await expect(page.locator("#result .pass")).toContainText(m.success);
+    }
   }
   expect(errors).toEqual([]);
 });

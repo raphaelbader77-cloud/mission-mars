@@ -360,3 +360,41 @@
 @media (max-width: 780px) {
   .transit .lesson { order: -3; min-width: 0; }
 }
+
+.surface-station .mars-strip {
+  width: 100%;
+  height: clamp(72px, 10vw, 112px);
+  object-fit: cover;
+  object-position: 50% 58%;
+  image-rendering: pixelated;
+  display: block;
+}
+.surface-station .instrument { min-width: 0; }
+.surface-station summary { font-weight: 600; }
+.mars-facts, .mars-crew {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1.2rem auto;
+}
+.mars-facts span { display: grid; gap: .3rem; }
+.mars-facts b { color: var(--mint); }
+.mars-crew img { width: min(9vw, 58px); image-rendering: pixelated; }
+.cargo-scan {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 12px;
+  gap: 6px;
+  text-align: center;
+  font-size: .85rem;
+}
+.cargo-scan span {
+  background: #0a1620;
+  border: 1px solid #34485b;
+  padding: 5px;
+}
+.cargo-scan meter { display: block; width: 100%; accent-color: var(--mint); }
+.cargo-scan .selected { color: var(--mint); border-color: currentColor; }
+.surface-end .briefbody { text-align: center; }
+.surface-end .buttons { justify-content: center; }

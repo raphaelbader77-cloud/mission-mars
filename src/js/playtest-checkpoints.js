@@ -1,5 +1,6 @@
 // Checkpoints are ordinary, replayable save records. Only the playtest build
 // imports this module. The worker validates them through its normal import path.
+import {surfaceLessons, surfaceFrames} from "./surface-course.js";
 import course from "../../content/transit.json" with {type:"json"};
 import {reportId} from "./transit-session.js";
 import flight from "../../content/missions.json" with { type: "json" };
@@ -62,6 +63,7 @@ function transitCheckpoint(save, target) {
     const scene = { 2: "departure", 5: "crossing", 6: "approach" }[mission];
     if (scene) events.push(["scene", scene, 0, 0, true]);
   }
+  if(target===8)events.push(["scene","ending",1,1,true]);
   const engineering = engineeringCheckpoint(12);
   engineering.push(
     run(yard.missions[11].queries[0]),
@@ -73,8 +75,26 @@ function transitCheckpoint(save, target) {
   );
   return { ...save, version: 5, engineering, transit: { version: "transit-v1", events } };
 }
+function surfaceCheckpoint(save,chapter,mission){
+  const events=[];
+  const skip=id=>{
+    const last=surfaceFrames[id].length-1;
+    events.push(["scene",id,last,last,true]);
+  };
+  for (const [i,m] of surfaceLessons.entries()) {
+    if(i===0||i===5){
+      events.push(["enter",m.chapter]);
+      skip(i===0?"valley":"storm");
+    }
+    if(i===(chapter===4?0:5)+mission-1)break;
+    events.push(["pass",m.id,m.sql],["next",m.id]);
+    const gate={1:"landing",4:"sheltered",7:"sprout"}[i];
+    if(gate)skip(gate);
+  }
+  return {...transitCheckpoint(save,8),version:6,surface:{version:"surface-v1",events}};
+}
 export function missionCheckpoint(previous, { chapter, mission }) {
-  const total = chapter === 1 ? flight.length : chapter === 2 ? yard.missions.length : chapter===3 ? 7 : 0;
+  const total = chapter === 1 ? flight.length : chapter === 2 ? yard.missions.length : chapter===3 ? 7 : chapter===4 ? 5 : chapter===5 ? 4 : 0;
   if (!Number.isInteger(mission) || mission < 1 || mission > total)
     throw new Error("Choose a playable chapter and mission.");
   const inYard = chapter >= 2;
@@ -85,6 +105,7 @@ export function missionCheckpoint(previous, { chapter, mission }) {
   };
   delete state.final_reports;
   const save = { format: previous.format, roster: previous.roster, version: 3, state };
+  if(chapter>=4)return surfaceCheckpoint(save,chapter,mission);
   if(chapter===3)return transitCheckpoint(save,mission);
   return inYard ? { ...save, version: 4, engineering: engineeringCheckpoint(mission) } : save;
 }

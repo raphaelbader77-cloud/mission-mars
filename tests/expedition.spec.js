@@ -1,3 +1,5 @@
+import {surfaceLessons, surfaceFrames} from "../src/js/surface-course.js";
+import surfaceText from "../content/locales/surface.json" with {type:"json"};
 import {lessons} from "../src/js/transit-course.js";
 import copy from "../content/locales/transit.json" with {type:"json"};
 import alternatives from "./fixtures/transit-alternatives.json" with {type:"json"};
@@ -9,7 +11,7 @@ import engineering from "../content/engineering.json" with {type:"json"};
 import { solution } from "./engineering-solutions.js";
 
 for (const locale of ["en","de"]) {
-  test("new regular crew flies all three chapters in "+locale, async ({page},info)=>{
+  test("new regular crew completes all five chapters in "+locale, async ({page},info)=>{
     test.setTimeout(300000);
     await page.setViewportSize({width:1440,height:900});
     const errors=[];
@@ -175,6 +177,51 @@ for (const locale of ["en","de"]) {
     await page.reload();
     await button("continue").click();
     await expect(page.locator(".finale")).toContainText("2 · 16 dB");
+    const lang=locale==="de"?1:0;
+    async function surfaceFilm(gate) {
+      for (const [index,f] of surfaceFrames[gate].entries()){
+        const frame=page.locator('[data-frame="'+gate+'-'+index+'"]');
+        await expect(frame).toBeVisible();
+        await expect(frame.locator("img")).toHaveAttribute("src",new RegExp(f.art+"$"));
+        await expect.poll(()=>frame.locator("img").evaluate(img=>img.naturalWidth)).toBeGreaterThan(0);
+        if(lang){await button("transit-skip").click();break;}
+        await button("transit-forward").click();
+      }
+    }
+    for(const [i,m] of surfaceLessons.entries()){
+      if(i===0||i===5){
+        await button("surface-enter").click();
+        await surfaceFilm(i===0?"valley":"storm");
+        await page.locator(".nova-tour [value=skip]").click();
+      }
+      await expect(page.locator(".transit-head h2")).toHaveText(surfaceText[m.id][lang]);
+      await expect(page.locator("#instruction")).toHaveText(surfaceText[m.id+".goal"][lang].replaceAll("`",""));
+      await button("tables").click();
+      await expect(page.locator(".table-entry")).toHaveCount([2,2,4,4,4,2,3,4,5][i]);
+      await expect(page.locator(".archive-entry")).toHaveCount(i>=5?15:11);
+      await button("close").click();
+      await button("guide").click();
+      await expect(page.locator(".guide-entry").first()).toContainText(surfaceText[m.id][lang]);
+      await button("close").click();
+      for(let j=0;j<3;j++)await button("hint").click();
+      await page.locator("#worked-example summary").click();
+      await expect(page.locator("#worked-example pre")).toHaveText(m.sql);
+      await page.locator("#worked-example summary").click();
+      if(i===0||i===7||i===8)await page.screenshot({path:info.outputPath("mars-"+locale+i+".png"),fullPage:true});
+      await page.locator(".cm-content").fill(m.sql.replaceAll("\n"," "));
+      await button("transit-run").click();
+      await expect(page.locator("#result .pass")).toContainText(surfaceText[m.id+".ok"][lang]);
+      await button("deck").click();
+      await expect(page.locator("#instruments details[open] table")).toBeVisible();
+      await button("transit-next").click();
+      const gate={1:"landing",4:"sheltered",7:"sprout",8:"home"}[i];
+      if(gate)await surfaceFilm(gate);
+    }
+    await expect(page.locator(".finale")).toContainText(surfaceText.complete[lang]);
+    await page.reload();
+    await button("continue").click();
+    await expect(page.locator(".finale")).toContainText("Tide");
+    await page.screenshot({path:info.outputPath("colony-"+locale+".png"),fullPage:true});
     expect(errors).toEqual([]);
   });
 }
