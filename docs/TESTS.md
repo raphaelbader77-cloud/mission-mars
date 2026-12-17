@@ -2,7 +2,7 @@
 
 ## Zweisprachige Abschlussmissionen
 
-Der automatisierte Katalogvergleich prüft die Texte auf vorhandene deutsche Fassungen, Schweizer Orthografie und übereinstimmende Platzhalter. Darunter sind die Aufgaben, Dialoge und Hinweise aller 37 Missionen, die SQL-Handbucheinträge, die Filmtexte, die alte Endabnahme und die Meldungen für Oberfläche, Tutorial, Rückmeldungen und Wortschatz. SQL-Beispiele, Datenbankwerte und Eigennamen werden in beiden Sprachen gemeinsam verwendet.
+Der automatisierte Katalogvergleich prüft die Texte auf vorhandene deutsche Fassungen, Schweizer Orthografie und übereinstimmende Platzhalter. Darunter sind die Aufgaben, Dialoge und Hinweise aller 44 Missionen, die SQL-Handbucheinträge, die Filmtexte, die alte Endabnahme und die Meldungen für Oberfläche, Tutorial, Rückmeldungen und Wortschatz. SQL-Beispiele, Datenbankwerte und Eigennamen werden in beiden Sprachen gemeinsam verwendet.
 
 Der Chromium-Test in `tests/bilingual.spec.js` startet mit `de-CH`, wechselt im Menü, in den Einstellungen, im Film, im Rundgang, in den Abschlussmissionen und im Rezeptbuch die Sprache. Er reicht die Crewberichte in umgekehrter Reihenfolge ein, lädt den Spielstand nach dem ersten Bericht und später mit einer halbfertigen Schleusendichtung neu und prüft die Übergabe an die Startleitung. Die Bildschirmaufnahmen im README stammen aus diesem Durchlauf. Der Pages-Workflow wiederholt den Test am öffentlichen Einstiegspunkt. Die regulären Browserdurchläufe testen zusätzlich beide Kapitel auf Englisch, die gesperrte Release-Konfiguration und den Export/Import älterer Spielstände.
 
@@ -39,7 +39,7 @@ Ein zusätzlicher Kompatibilitätstest importierte einen echten Export aus der v
 
 ## Entwicklermodus
 
-Der Playtest-Build läuft beim Browsertest auf einem zweiten lokalen Port. Alle 37 Missionen werden in wechselnder Reihenfolge direkt geöffnet und jeweils über den SQL-Editor abgeschlossen. Im letzten Bauauftrag sind die drei Systeme eingebaut. Die neu geprüfte Ersatzdichtung hat Qualität 15. Nickel liegt im Materiallager, Sarahs zwei Dichtungskits sind noch nicht erfasst. Der Test prüft auch die verbrauchten Rohstoffe.
+Der Playtest-Build läuft beim Browsertest auf einem zweiten lokalen Port. Alle 44 Missionen werden in wechselnder Reihenfolge direkt geöffnet und jeweils über den SQL-Editor abgeschlossen. Im letzten Bauauftrag sind die drei Systeme eingebaut. Die neu geprüfte Ersatzdichtung hat Qualität 15. Nickel liegt im Materiallager, Sarahs zwei Dichtungskits sind noch nicht erfasst. Der Test prüft auch die verbrauchten Rohstoffe.
 
 Ein zweiter Durchlauf verwendet einen gespeicherten regulären Werftauftrag mit einer Einheit Kupfer auf der Werkbank. Zwei Tabs auf demselben Ursprung verwenden parallel ihre eigenen Datenbanken. Beide Intros, Neustart, Wechsel zwischen Kapiteln, Export, Import, Neuladen und Zurücksetzen erhalten die Trennung. Nach dem Ausschalten des Entwicklermodus entspricht der reguläre Export dem ursprünglichen Spielstand.
 
@@ -76,4 +76,6 @@ Die Playwright-Prüfungen laufen lokal und in GitHub Actions. Die Prüfung der �
 
 ### Landung und Kolonie
 
-`surface.test.mjs` prüft die neun Aufträge mit PGlite und Pyodide, einschliesslich leerer Ergebnisse, abgewiesener Schreibversuche und isolierter Wiederholungen. `expedition.spec.js` spielt auf Deutsch und Englisch vom ersten Crewauftrag bis zur Ernte und prüft Bilder, Hinweise, Musterlösungen, Tabellen und erneutes Laden. `transit.spec.js` prüft zusätzlich Importfehler, Neustart, Sprachwechsel und schmale Bildschirme.
+`surface.test.mjs` prüft die 16 Marsaufträge mit PGlite und Pyodide, einschliesslich leerer Ergebnisse, abgewiesener Schreibversuche, isolierter Wiederholungen, Chargenfertigung und der Migration laufender und abgeschlossener Spielstände. `expedition.spec.js` spielt auf Deutsch und Englisch vom ersten Crewauftrag bis zur Ernte und prüft Bilder, Hinweise, Musterlösungen, Tabellen und erneutes Laden. `transit.spec.js` prüft zusätzlich Importfehler, Neustart, Sprachwechsel und schmale Bildschirme.
+
+Der Werkstatttest in `transit.spec.js` lädt eine teilweise gefüllte Ablage neu, testet eine gesperrte Änderung am Lager, leert die Ablage, importiert sie erneut und vervollständigt das Rezept. Nach erneutem Laden müssen drei Solarzellen und ein Ladegerät übrig sein.

@@ -4,11 +4,16 @@
  "scans":[0,"scan_id INTEGER PRIMARY KEY, site_id INTEGER UNIQUE NOT NULL REFERENCES sites, slope_deg INTEGER NOT NULL, ice_m INTEGER NOT NULL"],
  "habitats":[2,"hab_id INTEGER PRIMARY KEY, habitat TEXT UNIQUE NOT NULL, beds INTEGER NOT NULL"],
  "crates":[2,"crate_id INTEGER PRIMARY KEY, hab_id INTEGER NOT NULL REFERENCES habitats, part TEXT NOT NULL, intact BOOLEAN NOT NULL, mass_kg INTEGER NOT NULL, UNIQUE(hab_id,part)"],
- "pioneers":[5,"person_id INTEGER PRIMARY KEY, name TEXT NOT NULL"],
- "duties":[5,"duty_id INTEGER PRIMARY KEY, person_id INTEGER NOT NULL REFERENCES pioneers, station TEXT NOT NULL, shift TEXT NOT NULL"],
- "cells":[6,"cell_id INTEGER PRIMARY KEY, energy_kwh INTEGER NOT NULL, charged BOOLEAN NOT NULL, damaged BOOLEAN NOT NULL"],
- "loops":[7,"loop_id INTEGER PRIMARY KEY, loop TEXT UNIQUE NOT NULL, sealed BOOLEAN NOT NULL, energy_kwh INTEGER NOT NULL, active BOOLEAN NOT NULL"],
- "yields":[8,"test_id INTEGER PRIMARY KEY, loop_id INTEGER NOT NULL REFERENCES loops, day INTEGER NOT NULL, meals INTEGER NOT NULL, water_l INTEGER NOT NULL, UNIQUE(loop_id,day)"]
+ "pioneers":[8,"person_id INTEGER PRIMARY KEY, name TEXT NOT NULL"],
+ "duties":[8,"duty_id INTEGER PRIMARY KEY, person_id INTEGER NOT NULL REFERENCES pioneers, station TEXT NOT NULL, shift TEXT NOT NULL"],
+ "cells":[9,"cell_id INTEGER PRIMARY KEY, energy_kwh INTEGER NOT NULL, charged BOOLEAN NOT NULL, damaged BOOLEAN NOT NULL"],
+ "loops":[11,"loop_id INTEGER PRIMARY KEY, loop TEXT UNIQUE NOT NULL, sealed BOOLEAN NOT NULL, energy_kwh INTEGER NOT NULL, active BOOLEAN NOT NULL"],
+ "yields":[15,"test_id INTEGER PRIMARY KEY, loop_id INTEGER NOT NULL REFERENCES loops, day INTEGER NOT NULL, meals INTEGER NOT NULL, water_l INTEGER NOT NULL, UNIQUE(loop_id,day)"],
+ "salvage":[4,"box_id INTEGER PRIMARY KEY, material TEXT NOT NULL, quantity INTEGER NOT NULL, quality INTEGER NOT NULL"],
+ "routes":[6,"route_id INTEGER PRIMARY KEY, route TEXT UNIQUE NOT NULL, minutes INTEGER NOT NULL, clear BOOLEAN NOT NULL, max_kg INTEGER NOT NULL"],
+ "sunlight":[12,"reading_id INTEGER PRIMARY KEY, bed TEXT NOT NULL, day INTEGER NOT NULL, hours INTEGER NOT NULL, UNIQUE(bed,day)"],
+ "ships":[14,"ship_id INTEGER PRIMARY KEY, ship TEXT UNIQUE NOT NULL, seats INTEGER NOT NULL, ready BOOLEAN NOT NULL"],
+ "holds":[14,"hold_id INTEGER PRIMARY KEY, ship_id INTEGER NOT NULL REFERENCES ships, free_kg INTEGER NOT NULL"]
  },
  "live":{
  "sites":[[1,"Dune"],[2,"Copper"],[3,"Echo"],[4,"Delta"],[5,"Spire"],[6,"Beacon"]],
@@ -18,7 +23,12 @@
  "duties":[[1,3,"Water","Night"],[2,0,"Radio","Night"],[3,1,"Power","Night"],[4,2,"Power","Day"],[5,4,"Clinic","Day"],[6,5,"Radio","Day"],[7,4,"Clinic","Night"],[8,3,"Seeds","Day"]],
  "cells":[[1,6,true,false],[2,13,true,true],[3,5,false,false],[4,4,true,false],[5,8,true,false]],
  "loops":[[1,"Brook",true,15,false],[2,"Tide",true,18,false],[3,"Lake",false,10,false],[4,"Rain",true,21,false],[5,"Spring",true,14,false],[6,"Mist",true,17,false]],
- "yields":[[1,1,1,11,15],[2,1,2,5,14],[3,1,3,11,14],[4,2,1,8,12],[5,2,2,8,14],[6,2,3,9,13],[7,3,1,12,16],[8,3,2,12,16],[9,3,3,12,16],[10,4,1,10,17],[11,4,2,10,17],[12,4,3,10,17],[13,5,1,7,16],[14,5,2,6,14],[15,5,3,8,16],[16,6,1,10,16],[17,6,2,9,11],[18,6,3,11,17]]
+ "yields":[[1,1,1,11,15],[2,1,2,5,14],[3,1,3,11,14],[4,2,1,8,12],[5,2,2,8,14],[6,2,3,9,13],[7,3,1,12,16],[8,3,2,12,16],[9,3,3,12,16],[10,4,1,10,17],[11,4,2,10,17],[12,4,3,10,17],[13,5,1,7,16],[14,5,2,6,14],[15,5,3,8,16],[16,6,1,10,16],[17,6,2,9,11],[18,6,3,11,17]],
+ "salvage":[[1,"Solar Cell",2,87],[2,"Copper",1,70],[3,"Nickel",2,84],[4,"Solar Cell",4,41],[5,"Glass",1,75],[6,"Solar Cell",3,92],[7,"Seal Kit",2,97],[8,"Metal Frame",1,95],[9,"Glass",3,69]],
+ "routes":[[1,"Ridge",8,false,90],[2,"Ford",12,true,49],[3,"Basin",21,true,70],[4,"Pass",17,true,50],[5,"West",17,true,65]],
+ "sunlight":[[1,"East",1,8],[2,"East",2,9],[3,"East",3,7],[4,"West",1,9],[5,"West",2,10],[6,"West",3,9],[7,"South",1,6],[8,"South",2,7],[9,"South",3,8],[10,"North",1,8],[11,"North",2,8],[12,"North",3,8]],
+ "ships":[[1,"Aurora",6,true],[2,"Horizon",4,true],[3,"Vega",6,false],[4,"Atlas",6,true],[5,"Dawn",6,true]],
+ "holds":[[1,4,380],[2,1,410],[3,2,900],[4,1,290],[5,3,820],[6,4,320],[7,5,610]]
  },
  "probe":{
  "sites":[[42,"Oak"],[43,"Rain"],[44,"Blue"],[45,"Dawn"]],
@@ -28,6 +38,16 @@
  "duties":[[11,1,"Water","Day"],[12,2,"Power","Night"],[13,2,"Radio","Night"],[14,5,"Clinic","Night"]],
  "cells":[[5,9,true,false],[6,7,true,true],[9,9,true,false],[10,6,false,false],[11,2,true,false]],
  "loops":[[6,"Rock",true,19,false],[7,"Sun",true,10,false],[8,"Air",true,18,false],[9,"Dust",false,18,false],[10,"Zen",true,9,false]],
- "yields":[[11,6,1,15,15],[12,6,2,12,20],[13,6,3,14,13],[14,7,1,8,12],[15,7,2,9,12],[16,7,3,6,14],[17,8,1,6,16],[18,8,2,6,13],[19,8,3,6,12],[20,9,1,12,12],[21,9,2,15,12],[22,9,3,17,13],[23,10,1,8,11],[24,10,2,10,12],[25,10,3,9,16]]
+ "yields":[[11,6,1,15,15],[12,6,2,12,20],[13,6,3,14,13],[14,7,1,8,12],[15,7,2,9,12],[16,7,3,6,14],[17,8,1,6,16],[18,8,2,6,13],[19,8,3,6,12],[20,9,1,12,12],[21,9,2,15,12],[22,9,3,17,13],[23,10,1,8,11],[24,10,2,10,12],[25,10,3,9,16]],
+ "salvage":[[1,"Glass",2,70],[2,"Iron",1,69],[3,"Glass",3,90],[4,"Nickel",5,36],[5,"Copper",6,72]],
+ "routes":[[1,"A",10,true,48],[2,"B",3,false,80],[3,"D",11,true,55],[4,"C",14,true,50]],
+ "sunlight":[[1,"A",1,8],[2,"A",2,7],[3,"A",3,9],[4,"B",1,6],[5,"B",2,7],[6,"B",3,7],[7,"C",1,8],[8,"C",2,8],[9,"C",3,9]],
+ "ships":[[1,"B",6,true],[2,"A",7,true],[3,"C",8,false],[4,"D",5,true]],
+ "holds":[[1,3,1200],[2,2,390],[3,1,420],[4,4,850],[5,1,150],[6,2,170]]
+ },
+ "recipes":{
+ "Solar Charger":{"Solar Cell":2,"Copper":1},
+ "Pipe Seal":{"Seal Kit":1,"Nickel":1},
+ "Solar Panel":{"Solar Cell":3,"Metal Frame":1,"Glass":1}
  }
 }

@@ -64,7 +64,7 @@ test("every playable mission opens unfinished and can be solved from its own che
   page.on("pageerror", e => errors.push(e.message));
   await page.goto(process.env.MARS_LIVE_URL || review);
   await picker(page);
-  await expect(page.locator('[data-act="dev-jump"]:enabled')).toHaveCount(37);
+  await expect(page.locator('[data-act="dev-jump"]:enabled')).toHaveCount(44);
   await button(page, "Close dialog").click();
   for (const id of [9, 1, 7, 2, 6, 3, 8, 4, 5]) {
     await jump(page, 1, id);

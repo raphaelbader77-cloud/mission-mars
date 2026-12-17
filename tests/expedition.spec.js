@@ -189,16 +189,21 @@ for (const locale of ["en","de"]) {
       }
     }
     for(const [i,m] of surfaceLessons.entries()){
-      if(i===0||i===5){
+      if(i===0||i===8){
         await button("surface-enter").click();
         await surfaceFilm(i===0?"valley":"storm");
         await page.locator(".nova-tour [value=skip]").click();
       }
       await expect(page.locator(".transit-head h2")).toHaveText(surfaceText[m.id][lang]);
       await expect(page.locator("#instruction")).toHaveText(surfaceText[m.id+".goal"][lang].replaceAll("`",""));
+      if(m.product) {
+        await button("eng-book").click();
+        await expect(page.locator(".recipes")).toContainText(m.product);
+        await button("close").click();
+      }
       await button("tables").click();
-      await expect(page.locator(".table-entry")).toHaveCount([2,2,4,4,4,2,3,4,5][i]);
-      await expect(page.locator(".archive-entry")).toHaveCount(i>=5?15:11);
+      await expect(page.locator(".table-entry")).toHaveCount([2,2,4,4,5,8,6,6,2,3,6,4,5,8,7,8][i]);
+      await expect(page.locator(".archive-entry")).toHaveCount(i>=8?17:11);
       await button("close").click();
       await button("guide").click();
       await expect(page.locator(".guide-entry").first()).toContainText(surfaceText[m.id][lang]);
@@ -207,14 +212,14 @@ for (const locale of ["en","de"]) {
       await page.locator("#worked-example summary").click();
       await expect(page.locator("#worked-example pre")).toHaveText(m.sql);
       await page.locator("#worked-example summary").click();
-      if(i===0||i===7||i===8)await page.screenshot({path:info.outputPath("mars-"+locale+i+".png"),fullPage:true});
+      if([0,5,7,10,13,15].includes(i))await page.screenshot({path:info.outputPath("mars-"+locale+i+".png"),fullPage:true});
       await page.locator(".cm-content").fill(m.sql.replaceAll("\n"," "));
       await button("transit-run").click();
       await expect(page.locator("#result .pass")).toContainText(surfaceText[m.id+".ok"][lang]);
       await button("deck").click();
       await expect(page.locator("#instruments details[open] table")).toBeVisible();
       await button("transit-next").click();
-      const gate={1:"landing",4:"sheltered",7:"sprout",8:"home"}[i];
+      const gate={1:"landing",5:"workshop",7:"sheltered",11:"sprout",15:"home"}[i];
       if(gate)await surfaceFilm(gate);
     }
     await expect(page.locator(".finale")).toContainText(surfaceText.complete[lang]);

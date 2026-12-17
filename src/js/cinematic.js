@@ -18,7 +18,7 @@ export function cinematic(state, frame, milestone, replaying) {
 
 // One quiet, looping four-chord progression. Closing the context stops every voice.
 let audio, master;
-export function score(playing, volume) {
+export function score(playing, volume, finale = false) {
   if (!playing || !volume || !window.AudioContext) {
     audio?.close().catch(() => {});
     audio = master = null;
@@ -31,6 +31,8 @@ export function score(playing, volume) {
       master.gain.value = 0;
       master.connect(audio.destination);
       const chords = [[98, 87.31, 110, 98], [146.83, 130.81, 164.81, 146.83], [246.94, 220, 261.63, 196]];
+      // A rising upper line and sustained bass over the original theme for the last transmission.
+      if (finale) chords.push([49,43.655,55,49],[293.66,349.23,440,392],[392,440,523.25,587.33]);
       // Build one seamless 32-second control signal shared in length by all voices.
       for (const notes of chords) {
         const osc = audio.createOscillator();
@@ -43,7 +45,12 @@ export function score(playing, volume) {
         control.playbackRate.value = 0.0125;
         osc.frequency.value = 0;
         control.connect(osc.frequency);
-        osc.connect(master);
+        if (finale) {
+          const swell = audio.createGain();
+          swell.gain.value = 0.16;
+          swell.gain.linearRampToValueAtTime(0.72, audio.currentTime + 12);
+          osc.connect(swell).connect(master);
+        } else osc.connect(master);
         osc.start();
         control.start();
       }

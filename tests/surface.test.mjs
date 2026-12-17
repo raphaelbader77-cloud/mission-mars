@@ -11,6 +11,7 @@ import ready from "./fixtures/crew-ready.json" with { type: "json" };
 test("surface story replays verified commands, rolls back rejected writes and keeps practice isolated", async () => {
   const pg = await PGlite.create(),
     py = await loadPyodide();
+  py.runPython(readFileSync("src/python/engineering.py", "utf8"));
   py.runPython(readFileSync("src/python/surface.py", "utf8"));
   const rules = py.globals.get("surface_decision");
   const session = (practice) =>
@@ -33,7 +34,7 @@ test("surface story replays verified commands, rolls back rejected writes and ke
   for (const [i, m] of lessons.entries()) {
     const record = missionCheckpoint(ready, {
       chapter: m.chapter,
-      mission: i < 5 ? i + 1 : i - 4,
+      mission: (i % 8) + 1,
     }).surface;
     await pg.transaction((tx) => game.restore(tx, trip, record));
     assert.equal(game.state.slot, i);
@@ -62,7 +63,7 @@ test("surface story replays verified commands, rolls back rejected writes and ke
         (await run(m.sql.replace(" AND r.ice_m <= 4", ""))).accepted,
         false,
       );
-    if (i === 8)
+    if (i === 15)
       assert.equal(
         (await run(m.sql.replace("MIN(y.meals) >= 6 AND ", ""))).accepted,
         false,
@@ -72,7 +73,7 @@ test("surface story replays verified commands, rolls back rejected writes and ke
         (await run(m.sql.replace("COUNT(c.crate_id)", "COUNT(*)"))).accepted,
         false,
       );
-    if (i === 7) {
+    if (i === 11) {
       for (const sql of [
         "UPDATE loops SET active=true WHERE sealed",
         "UPDATE loops SET active=true WHERE loop_id IN (1,2,5,6)",
@@ -86,7 +87,7 @@ test("surface story replays verified commands, rolls back rejected writes and ke
         );
       }
     }
-    if (i === 8)
+    if (i === 15)
       assert.equal(
         (
           await run(
@@ -95,6 +96,38 @@ test("surface story replays verified commands, rolls back rejected writes and ke
         ).accepted,
         false,
       );
+    if (m.product) {
+      const before = structuredClone(game.pack());
+      for (const sql of [
+        "DELETE FROM inventory WHERE material='Glass'",
+        "INSERT INTO crafting VALUES ('Solar Cell', 99)",
+        "INSERT INTO crafting VALUES ('Glass',0)",
+        "UPDATE recipes SET quantity=1 WHERE product='Solar Panel'",
+        "INSERT INTO crafting VALUES ('Copper',1); DELETE FROM crafting",
+        "INSERT INTO mars.crafting VALUES ('Copper',1)",
+      ]) {
+        assert.equal((await run(sql)).reason, "craftError");
+        assert.deepEqual(game.pack(), before);
+      }
+      assert.equal((await run("SELECT * FROM recipes")).reason, "inspectStock");
+      if (i === 10) {
+        assert.ok(
+          (await run("INSERT INTO crafting VALUES ('Nickel',1),('Seal Kit',1)"))
+            .partial,
+        );
+        const staged = structuredClone(game.pack());
+        await pg.transaction((tx) => game.restore(tx, trip, staged));
+        assert.equal(game.state.rows.crafting.length, 2);
+        assert.equal(
+          game.state.rows.inventory.find((row) => row.material === "Nickel")
+            .quantity,
+          2,
+        );
+        assert.deepEqual(game.checkpoint(5, 3), before);
+        assert.equal((await run("DELETE FROM crafting")).reason, "cleared");
+        assert.deepEqual(game.pack(), before);
+      }
+    }
     const result = await run(m.sql);
     assert.ok(result.accepted, m.id + JSON.stringify(result));
     game.next(m.id);
@@ -104,10 +137,58 @@ test("surface story replays verified commands, rolls back rejected writes and ke
   game.scene("skip");
   assert.equal(game.state.done, true);
   assert.deepEqual(game.state.harvest, ["Tide", "8", "12"]);
+  assert.deepEqual(
+    game.state.rows.inventory
+      .filter((r) => r.quantity)
+      .map((r) => [r.material, r.quantity]),
+    [
+      ["Solar Charger", 1],
+      ["Pipe Seal", 2],
+      ["Solar Panel", 1],
+    ],
+  );
+  assert.equal(game.state.rows.crafting.length, 0);
+  const legacy = {
+    version: "surface-v1",
+    events: game.events
+      .filter(
+        ([, id]) =>
+          ![
+            "recover",
+            "charger",
+            "route",
+            "workshop",
+            "seals",
+            "light",
+            "panel",
+            "convoy",
+          ].includes(id),
+      )
+      .map((e) => (e[1] === "home" ? ["scene", "home", 1, 1, true] : e)),
+  };
+  const migrated = session(true);
+  await pg.transaction((tx) => migrated.restore(tx, trip, legacy));
+  assert.deepEqual(migrated.state, game.state);
+  for (const [name, i] of [
+    ["shelter", 4],
+    ["prime", 10],
+    ["harvest", 12],
+  ]) {
+    const progress = {
+      ...legacy,
+      events: legacy.events.slice(
+        0,
+        legacy.events.findIndex(([, id]) => id === name),
+      ),
+    };
+    await pg.transaction((tx) => migrated.restore(tx, trip, progress));
+    assert.equal(migrated.state.slot, i);
+    assert.equal(migrated.state.passed, false);
+  }
   const replay = session(true);
   await pg.transaction((tx) => replay.restore(tx, trip, game.pack()));
   assert.deepEqual(replay.state, game.state);
-  await pg.transaction((tx) => replay.restore(tx, trip, game.checkpoint(5, 3)));
+  await pg.transaction((tx) => replay.restore(tx, trip, game.checkpoint(5, 4)));
   assert.equal(
     (await pg.query("SELECT * FROM practice_mars.loops WHERE active")).rows
       .length,

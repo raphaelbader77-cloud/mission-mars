@@ -90,13 +90,15 @@ export function station(s, expanded) {
   const artName = four
     ? n < 2
       ? "valley"
-      : n < 5
+      : n < 6
         ? "steps"
-        : "night"
-    : n < 8
+        : n < 8
+          ? "workshop"
+          : "night"
+    : n < 12
       ? "night"
       : s.done
-        ? "dawn"
+        ? "city"
         : "seed";
   const flags = four
     ? [
@@ -105,7 +107,7 @@ export function station(s, expanded) {
         ["base", s.base?.[0]],
       ]
     : [
-        ["crew", s.reports[5]?.rows.length],
+        ["crew", s.reports[8]?.rows.length],
         ["power", s.budget && s.budget + " kWh"],
         ["trial", s.trials?.length],
       ];
@@ -128,7 +130,7 @@ export function station(s, expanded) {
   return `<section id="deck" class="panel surface-station">
   <img class="mars-strip" width="512" height="288" src="${asset(artName)}" alt="">
   <div class="systems">${flags.map(([label, v]) => `<div class="${v ? "online" : ""}"><b>${text(label)}</b><small><code>${esc(v ?? "—")}</code></small></div>`).join("")}</div>
-  ${cargo}<div class="deck-head"><strong><span>${text("phase")}</span> · ${n - (four ? 0 : 5)} / ${four ? 5 : 4}</strong>${btn("deck", text("station"), "secondary", `id="deck-control" aria-expanded="${expanded}" aria-controls="instruments"`)}</div>
+  ${cargo}<div class="deck-head"><strong><span>${text("phase")}</span> · ${n - (four ? 0 : 8)} / 8</strong>${btn("deck", text("station"), "secondary", `id="deck-control" aria-expanded="${expanded}" aria-controls="instruments"`)}</div>
   <div id="instruments" ${expanded ? "" : "hidden"}>${reports || `<p>${text("choose")}</p>`}</div></section>`;
 }
 export function finish(s) {
@@ -145,7 +147,7 @@ export function finish(s) {
         ]
       : []),
   ];
-  return `<section class="framed finale transit-end surface-end"><img class="end-art" width="512" height="288" src="${asset(end ? "dawn" : "night")}" alt="${esc(surfaceFrames[end ? "home" : "sheltered"][0].alt)}">
+  return `<section class="framed finale transit-end surface-end"><img class="end-art" width="512" height="288" src="${asset(end ? "city" : "night")}" alt="${esc(surfaceFrames[end ? "home" : "sheltered"].at(-1).alt)}">
    <div class="briefbody"><span class="eyebrow">${text("chapter" + s.chapter)}</span><h2>${text(end ? "complete" : "safe")}</h2>
    <div class="mars-facts">${facts.map(([k, v]) => `<span><small>${text(k)}</small><b><code>${esc(v)}</code></b></span>`).join("")}</div>
    ${end ? `<div class="mars-crew">${s.crew.map((p) => `<img src="${art(p.key + "-sprite")}" alt="${esc(p.name)}" title="${esc(p.name)}">`).join("")}</div><p>${text("outro")}</p>` : `<h3>${chapters[4][0]}</h3><p>${chapters[4][2]}</p>`}

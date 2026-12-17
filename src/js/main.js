@@ -66,6 +66,7 @@ function crewReport() {
 const drafts = new Map();
 const activeLesson = () => (state.transit.chapter ? surfaceLessons : lessons)[state.transit.slot];
 const mission = () => missions[state.current - 1];
+const finale = () => screen==="transit-film" && (replay ?? state.transit)?.scene==="home";
 const inFilm = () => ["brief", "film", "replay"].includes(screen);
 let ready;
 function toolbar() {
@@ -106,7 +107,7 @@ function paint() {
     foot() +
     "</main>";
   toolbar();
-  score(inFilm() || screen==="transit-film" || screen === "engineering-film" || (dev && screen === "engineering-replay"), state.volume);
+  score(inFilm() || screen==="transit-film" || screen === "engineering-film" || (dev && screen === "engineering-replay"), state.volume, finale());
   window.scrollTo(0, 0);
   document.querySelector("#frame-title")?.focus({ preventScroll:true });
   if (screen === "mission" || screen === "engineering" || screen==="transit") {
@@ -172,7 +173,7 @@ function renderResult() {
 function renderHints() {
   if(screen==="transit"){
     const m=activeLesson();
-    showHints(m.hints,hints,m.sql,m.focus);
+    showHints(m.hints,hints,m.product && state.transit.rows.crafting.length ? ["DELETE FROM crafting;",m.sql] : m.sql,m.focus);
     return;
   }
   if (screen === "engineering") {
@@ -406,7 +407,13 @@ async function handler(action, el) {
       const value = editor.state.doc.toString();
       const answer = await send(action, value);
       output = { ...answer, slot };
-      tone(answer.accepted ? "ok" : "bad", state.sound);
+      if (!answer.partial && answer.reason!=="inspectStock") tone(answer.accepted ? "ok" : "bad", state.sound);
+      if (state.transit.rows && !$("inventory-button"))
+        document.querySelector(".breadcrumb").insertAdjacentHTML("beforeend",trip.inventoryButton());
+      if ($("station") && activeLesson().product) {
+        $("station").outerHTML=trip.workshop(state.transit);
+        renderHints();
+      }
       if (answer.accepted) {
         const open = !$("instruments").hidden;
         $("deck").outerHTML = trip.deck(state.transit, open);
@@ -414,7 +421,7 @@ async function handler(action, el) {
         document.querySelector('[data-act="transit-run"]').disabled = state.transit.passed;
         if (state.transit.passed) {
           document.querySelector(".transit-head .active").className = "done";
-          if (state.transit.mission === 6)
+          if (!state.transit.chapter && state.transit.mission === 6)
             document.querySelector(".briefing-panel").outerHTML = trip.briefing(state);
         } else {
           hints = 0;
@@ -529,7 +536,7 @@ async function handler(action, el) {
         await send("eng-consult",section);
         if(state.engineering.passed) refreshWorkbench();
       }
-      modal("Inventory",inventorySection(state.engineering.rows,section));
+      modal("Inventory",inventorySection(screen==="transit" && state.transit.rows ? state.transit.rows : state.engineering.rows,section));
       if(action==="inventory-section") document.querySelector('.inventory-nav [aria-pressed="true"]').focus();
       break;
     }
@@ -643,6 +650,10 @@ async function handler(action, el) {
         const yard = visible.map(table=>({table,columns:engineeringFields[table],rows:rows[table]}));
         if (screen === "transit") {
           const tables=await send("transit-inspect");
+          if(activeLesson().product) {
+            for(const table of ["inventory","crafting","recipes"])
+              tables.push({table,columns:engineeringFields[table],rows:state.transit.rows[table]});
+          }
           const orbit=state.transit.chapter ? await send("orbit-archive") : [];
           tablesOverview(tables.filter(t=>!t.archived),[...flight,...yard,...orbit,...tables.filter(t=>t.archived)]);
         }
@@ -792,7 +803,7 @@ document.addEventListener("click", (e) => {
   dispatch(el.dataset.act, el);
 });
 document.addEventListener("input", e => {
-  if (e.target.matches(".score-volume") && (inFilm() || screen==="transit-film" || screen==="engineering-film")) score(true, Number(e.target.value));
+  if (e.target.matches(".score-volume") && (inFilm() || screen==="transit-film" || screen==="engineering-film")) score(true, Number(e.target.value), finale());
 });
 document.addEventListener("change", async (e) => {
   try {

@@ -458,9 +458,7 @@ def nova():
 
 
 if __name__ == "__main__":
-    orbit()
-    launchpad()
-    control()
+    # Keep the authored ARES scenes (orbit, launchpad, control) intact.
     colony()
     for person, colors in PEOPLE.items():
         portrait(person, colors)
