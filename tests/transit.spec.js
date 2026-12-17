@@ -237,6 +237,9 @@ test("surface saves, practice, language changes and mobile recovery", async ({
   );
   await p.goto("./");
   await click(p, "chapters");
+  await expect(
+    p.getByRole("dialog", { name: "Chapter Selection" }),
+  ).toBeVisible({ timeout: 45000 });
   await expect(p.locator('[data-act="surface-enter"]:disabled')).toHaveCount(2);
   await click(p, "close");
   await upload(p, launch);
@@ -249,12 +252,19 @@ test("surface saves, practice, language changes and mobile recovery", async ({
   await run(p, surfaceLessons[7].sql);
   await expect(p.locator("#result .pass")).toBeVisible();
   await click(p, "transit-next");
+  await expect(p.locator(".transit-film")).toHaveAttribute(
+    "data-frame",
+    "sprout-0",
+  );
   await reload(p);
   await expect(p.locator(".transit-film")).toHaveAttribute(
     "data-frame",
     "sprout-0",
   );
   await click(p, "transit-skip");
+  await expect(p.locator(".transit-head")).toContainText(
+    "A place for the next crew",
+  );
   const original = await save(p);
   const tampered = structuredClone(original);
   tampered.surface.events.find((e) => e[0] === "pass" && e[1] === "prime")[2] =
@@ -267,6 +277,7 @@ test("surface saves, practice, language changes and mobile recovery", async ({
       '[data-act="surface-practice"][data-chapter="5"][data-mission="3"]',
     )
     .click();
+  await expect(p.locator(".transit-head")).toContainText("Water in the pipes");
   await run(p, surfaceLessons[7].sql);
   await expect(p.locator("#result .pass")).toBeVisible();
   await click(p, "practice-end");

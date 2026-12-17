@@ -127,7 +127,7 @@ export function station(s, expanded) {
     .join("");
   return `<section id="deck" class="panel surface-station">
   <img class="mars-strip" width="512" height="288" src="${asset(artName)}" alt="">
-  <div class="systems">${flags.map(([label, v]) => `<div class="${v ? "online" : ""}"><b>${text(label)}</b><small>${esc(v ?? "—")}</small></div>`).join("")}</div>
+  <div class="systems">${flags.map(([label, v]) => `<div class="${v ? "online" : ""}"><b>${text(label)}</b><small><code>${esc(v ?? "—")}</code></small></div>`).join("")}</div>
   ${cargo}<div class="deck-head"><strong><span>${text("phase")}</span> · ${n - (four ? 0 : 5)} / ${four ? 5 : 4}</strong>${btn("deck", text("station"), "secondary", `id="deck-control" aria-expanded="${expanded}" aria-controls="instruments"`)}</div>
   <div id="instruments" ${expanded ? "" : "hidden"}>${reports || `<p>${text("choose")}</p>`}</div></section>`;
 }
@@ -147,7 +147,7 @@ export function finish(s) {
   ];
   return `<section class="framed finale transit-end surface-end"><img class="end-art" width="512" height="288" src="${asset(end ? "dawn" : "night")}" alt="${esc(surfaceFrames[end ? "home" : "sheltered"][0].alt)}">
    <div class="briefbody"><span class="eyebrow">${text("chapter" + s.chapter)}</span><h2>${text(end ? "complete" : "safe")}</h2>
-   <div class="mars-facts">${facts.map(([k, v]) => `<span><small>${text(k)}</small><b>${esc(v)}</b></span>`).join("")}</div>
+   <div class="mars-facts">${facts.map(([k, v]) => `<span><small>${text(k)}</small><b><code>${esc(v)}</code></b></span>`).join("")}</div>
    ${end ? `<div class="mars-crew">${s.crew.map((p) => `<img src="${art(p.key + "-sprite")}" alt="${esc(p.name)}" title="${esc(p.name)}">`).join("")}</div><p>${text("outro")}</p>` : `<h3>${chapters[4][0]}</h3><p>${chapters[4][2]}</p>`}
    <div class="buttons">${end ? btn("chapters", "Replay missions", "primary") : btn("surface-enter", text("enter5"), "primary", 'data-chapter="5"')}
    ${btn("home", "Main menu", "secondary")}${btn("transit-replay", text(end ? "home" : "sheltered"), "linkbutton", 'data-gate="' + (end ? "home" : "sheltered") + '"')}

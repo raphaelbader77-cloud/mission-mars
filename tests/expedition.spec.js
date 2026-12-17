@@ -218,6 +218,7 @@ for (const locale of ["en","de"]) {
       if(gate)await surfaceFilm(gate);
     }
     await expect(page.locator(".finale")).toContainText(surfaceText.complete[lang]);
+    await expect(page.locator(".mars-facts code").first()).toHaveText("Copper");
     await page.reload();
     await button("continue").click();
     await expect(page.locator(".finale")).toContainText("Tide");
