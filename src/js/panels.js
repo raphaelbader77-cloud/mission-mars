@@ -2,7 +2,7 @@ import {chapterCard,replayControls,logInfo} from "./transit-view.js";
 import {itemGrid} from "./inventory-view.js";
 import {selector,translated,glossary} from "./i18n.js";
 import { milestones } from "./cinematic.js";
-import { lessonBody, learningText } from "./learning.js";
+import { help, lessonBody, learningText } from "./learning.js";
 import { $, esc, icon, btn, num, table } from "./ui-kit.js";
 import { guide, missions, chapters } from "./screens.js";
 const dialog = () => $("dialog");
@@ -65,18 +65,22 @@ export function settings(s) {
  <div class="buttons">${btn("export", "Export Save", "secondary", s.started ? "" : "disabled")}${btn("import", "Import Save", "secondary")}<input hidden type="file" id="file" accept=".json,application/json"></div><hr>${btn("reset", "Reset Progress", "danger", s.started ? "" : "disabled")}`,
   );
 }
-export function tablesOverview(tables) {
-  modal("Tables Overview", tables.map(t => {
+export function tablesOverview(tables, archive = []) {
+  function entry(t, archived = false) {
     const labels=t.columns.map(c=>c.name);
     const rows=t.rows.map(row=>Array.isArray(row) ? row : labels.map(name=>row[name]));
     const places={applicants:"Applications",crew:"Crew",inventory:"Material storage",warehouse:"Equipment warehouse",crafting:"Crafting Station",recipes:"Recipe Book",spacecraft:"Spacecraft"};
     const log=places[t.table]?null:logInfo(t.table,t.columns,rows);
     const legend = t.table === "warehouse" ? '<p class="quality-legend">0–29 · Unusable / 30–84 · Needs repair / 85–95 · Check again / 96–100 · Ready to use</p>' :
       t.table === "applicants" ? '<p>Experience is in years. Medical results: cleared = fit to fly, pending = waiting, rejected = unfit to fly.</p>' : "";
-    return `<details class="guide-entry table-entry"><summary><span><span>${esc(log?.place??places[t.table])}</span> · <code>${esc(t.table)}</code></span><small>${rows.length} rows</small></summary>
+    return `<details class="guide-entry ${archived ? "archive-entry" : "table-entry"}"><summary><span><span>${esc(log?.place??places[t.table])}</span> · <code>${esc(t.table)}</code></span><small>${rows.length} rows</small></summary>
       ${log?.legend??legend}${table(labels,rows)}${["inventory","warehouse"].includes(t.table) ? itemGrid(t.rows) : ""}<details class="field-reference"><summary>Column information</summary>${log?.descriptions??""}
       ${table(["Column","Type","Key"],t.columns.map(c=>[c.name,c.type,c.foreign?"References "+c.foreign:c.primary?"Primary key":"—"])).replace("<table>",'<table class="schema-labels">')}</details></details>`;
-  }).join(""));
+  }
+  const history = archive.length ? `<details class="guide-entry table-archive">
+    <summary>${help("archive")}</summary><p>${help("archiveNote")}</p>
+    ${archive.map(t => entry(t, true)).join("")}</details>` : "";
+  modal("Tables Overview", tables.map(t => entry(t)).join("") + history);
 }
 export function credits() {
   modal(

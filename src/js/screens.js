@@ -1,5 +1,5 @@
 import {selector} from "./i18n.js";
-import { assistance, feedbackClasses, learningText, lessonBody } from "./learning.js";
+import { stepProgress, assistance, feedbackClasses, learningText, lessonBody } from "./learning.js";
 import { art, esc, icon, btn, num, table } from "./ui-kit.js";
 import guide from "../../content/guide.json";
 import missions from "../../content/missions.json";
@@ -36,11 +36,12 @@ function speech(key, name, role, text) {
   return `<div class="speech"><img src="${art(key)}" alt=""><div><strong>${esc(name)}</strong> <small>${esc(role)}</small><p>${learningText(text)}</p></div></div>`;
 }
 export function missionScreen(s, m, report) {
+  const filed = m.reports?.filter((_, i) => s.final_reports & (1 << i)).length;
   const g = guide[m.guide - 1],
     p = s.characters[m.speaker];
   return `<div class="breadcrumb">${btn("chapters", "Mission directory", "linkbutton")} <span>/</span> CHAPTER 01 · THE CHOSEN FEW ${btn("tour","Interface tour","linkbutton")}</div>
  <section class="mission-head framed"><div class="scene" style="background-image:url('${art(m.scene)}')"></div><div class="mission-heading"><span class="eyebrow">ACT ${["I · THE CANDIDATES","II · FINDING THE RIGHT PEOPLE","III · THE FINAL SELECTION"][Math.floor((m.id-1)/3)]} &nbsp; / &nbsp; OPERATION ${num(m.id)} OF ${num(s.total)}</span><h2>${esc(m.title)}</h2><div class="segments" aria-label="${s.completed} missions completed">${missions.map((x) => '<i class="' + (x.id <= s.completed ? "done" : x.id === m.id ? "active" : "") + '"></i>').join("")}</div></div></section>
- <div class="crew-capacity">Crew · ${s.crew.length} / 6</div><div class="workarea"><section class="left-pane"><div class="panel briefing-panel">${speech(m.speaker,p.name,p.role,m.dialogue)}<div class="objective">${report ? `<span class="eyebrow">Final Challenge · ${m.reports.filter((_,i)=>s.final_reports & (1<<i)).length} / 3</span><nav class="challenge-list">${m.reports.map((r,i)=>btn("crew-report", (s.final_reports & (1<<i) ? "✓ " : "")+esc(r.label),"linkbutton",`data-report="${r.id}" aria-current="${r.id===report.id}" ${i===2 || (s.final_reports & (1<<i)) ? "disabled" : ""}`)).join("")}</nav><p>${learningText(report.dialogue)}</p>` : '<span class="eyebrow">MISSION OBJECTIVE</span>'}<h3>${learningText(report?.task ?? m.task)}</h3>${report ? btn("restart-reports","Restart reports","linkbutton") : ""}</div></div>
+ <div class="crew-capacity">Crew · ${s.crew.length} / 6</div><div class="workarea"><section class="left-pane"><div class="panel briefing-panel">${speech(m.speaker,p.name,p.role,m.dialogue)}<div class="objective">${report ? `<span class="eyebrow">Final Challenge</span>${stepProgress(filed, m.reports.length, filed === m.reports.length)}<nav class="challenge-list">${m.reports.map((r,i)=>btn("crew-report", (s.final_reports & (1<<i) ? "✓ " : "")+esc(r.label),"linkbutton",`data-report="${r.id}" aria-current="${r.id===report.id}" ${i===2 || (s.final_reports & (1<<i)) ? "disabled" : ""}`)).join("")}</nav><p>${learningText(report.dialogue)}</p>` : '<span class="eyebrow">MISSION OBJECTIVE</span>'}<h3 tabindex="-1">${learningText(report?.task ?? m.task)}</h3>${report ? btn("restart-reports","Restart reports","linkbutton") : ""}</div></div>
  <details class="panel lesson" ${g.focus.length ? "open" : ""}><summary>${icon("book", 16)} Learning · ${esc(g.name)}</summary><div class="focus-label">${g.focus.length ? "NEW SYNTAX · "+esc(g.focus.join("  ")) : "REVIEW · Combine your filters"}</div>${lessonBody(g)}
  <a target="_blank" rel="noopener" href="${g.url}">Read on W3Schools ↗</a></details>
  ${assistance()}</section>

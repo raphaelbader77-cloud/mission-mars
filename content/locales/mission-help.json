@@ -1,0 +1,110 @@
+{
+  "step": [
+    "Step {n} / {total}",
+    "Schritt {n} / {total}"
+  ],
+  "completed": [
+    "Step {n} complete",
+    "Schritt {n} erledigt"
+  ],
+  "current": [
+    "Your next task",
+    "Deine nächste Aufgabe"
+  ],
+  "stepsDone": [
+    "All steps complete",
+    "Alle Schritte erledigt"
+  ],
+  "oneAtATime": [
+    "Run these statements one at a time, in order. The list updates after each one.",
+    "Führe diese Anweisungen der Reihe nach einzeln aus. Die Liste passt sich nach jeder Abfrage an."
+  ],
+  "clearTray": [
+    "First clear the workbench. This keeps all materials in storage.",
+    "Leere zuerst die Werkbank. Alle Materialien bleiben im Lager."
+  ],
+  "stockReset": [
+    "You have too little material left. Restore the mission checkpoint to get the starting stock back.",
+    "Dir fehlt Material. Stelle den Missionsstand wieder her, um den Anfangsbestand zurückzuholen."
+  ],
+  "archive": [
+    "Earlier chapters",
+    "Frühere Kapitel"
+  ],
+  "archiveNote": [
+    "You can look up these records here. Use the current chapter’s tables in your SQL.",
+    "Hier kannst du frühere Daten nachschlagen. Verwende für deine SQL-Abfragen die Tabellen des aktuellen Kapitels."
+  ],
+  "lessonTour": [
+    "Open the lesson under the objective to see how the new SQL works. The SQL guide at the top keeps earlier examples.",
+    "Unter dem Missionsziel findest du die Lernhilfe mit einem Beispiel. Im SQL-Handbuch oben kannst du frühere Beispiele nachschlagen."
+  ],
+  "moreHelp": [
+    "After three hints you can open a worked solution. Write and run the query yourself.",
+    "Nach drei Hinweisen kannst du eine Musterlösung öffnen. Schreibe die Abfrage selbst und führe sie aus."
+  ],
+  "newTable": [
+    "New table",
+    "Neue Tabelle"
+  ],
+  "newReadings": [
+    "New readings",
+    "Neue Messungen"
+  ],
+  "incoming": [
+    "The table `link_samples` now includes live readings ('Approach'). The practice readings are still there.",
+    "In `link_samples` stehen jetzt auch die aktuellen Messungen ('Approach'). Die Daten der Probe bleiben erhalten."
+  ],
+  "partTwo": [
+    "Your first query is still in the editor. Adapt it for step 2.",
+    "Deine erste Abfrage steht noch im Editor. Passe sie für Schritt 2 an."
+  ],
+  "finalReview": [
+    "Review · Choosing a signal",
+    "Wiederholung · Ein Signal auswählen"
+  ],
+  "finalHelp": [
+    "First select the readings you need. Then group them by window. Test each group before sorting the results.",
+    "Wähle zuerst die passenden Messungen aus. Fasse sie nach Zeitfenster zusammen. Prüfe jede Gruppe, bevor du die Ergebnisse sortierst."
+  ],
+  "finalExample": [
+    "For example, show the highest average score among teams with at least four games.",
+    "Zeige zum Beispiel die höchste durchschnittliche Punktzahl aller Teams mit mindestens vier Spielen."
+  ],
+  "finalResult": [
+    "The result shows one team and its average score.",
+    "Das Ergebnis zeigt ein Team und seine durchschnittliche Punktzahl."
+  ],
+  "routeTour": [
+    "The orange ship shows where you are. Green means the crew has confirmed a system. Your reports check the radio link, battery reserve and receiver.",
+    "Das orange Schiff zeigt, wo du bist. Deine Berichte prüfen Funkverbindung, Energievorrat und Empfänger. Grün bedeutet, dass die Crew das System geprüft hat."
+  ],
+  "deckTour": [
+    "Open the Flight Deck for details on your current task. You can find earlier results under Previous reports.",
+    "Öffne das Flugdeck für Details zur aktuellen Aufgabe. Unter «Frühere Berichte» findest du deine bisherigen Ergebnisse."
+  ],
+  "radioTour": [
+    "Start with the radio schedule in relay_passes. Open a table to see its rows and columns. Earlier chapters remain available below.",
+    "Beginne mit dem Funkplan in relay_passes. Öffne eine Tabelle, um ihre Zeilen und Spalten zu sehen. Weiter unten findest du die früheren Kapitel."
+  ],
+  "missionHelp": [
+    "Mission help",
+    "Hilfe zur Mission"
+  ],
+  "flightStatus": [
+    "Route and ship systems",
+    "Flugroute und Bordsysteme"
+  ],
+  "minimumCount": [
+    "At least 3 readings in the window.",
+    "Mindestens 3 Messungen im Zeitfenster."
+  ],
+  "minimumSignal": [
+    "Every reading must be at least 8 dB.",
+    "Jede Messung muss mindestens 8 dB erreichen."
+  ],
+  "meanSignal": [
+    "The average must be at least 12 dB.",
+    "Der Durchschnitt muss mindestens 12 dB betragen."
+  ]
+}

@@ -18,7 +18,7 @@
     [
       null,
       "Alex Chen blickt aus dem Kontrollraum auf das Schiff.",
-      "Willkommen in der Montagehalle! Ich bin Alex Chen, einer der Ingenieure unserer Crew. Der Rumpf unseres Raumschiffs steht bereits, aber drei wichtige Systeme fehlen noch: die Stromversorgung, die Lebenserhaltung und die Navigation. Da viele Fabriken ihren Betrieb eingestellt haben, müssen wir diese Systeme aus den Materialien und Bauteilen herstellen, die uns noch zur Verfügung stehen. Gemeinsam machen wir unser Raumschiff startbereit."
+      "Willkommen! Ich bin Alex Chen, dein Ingenieur. Unserem Schiff fehlen noch Strom, Luftversorgung und Navigation. In inventory findest du Material, in warehouse die Ausrüstung und in spacecraft die Systeme an Bord. Crew und Bewerbungen bleiben in der Tabellenübersicht."
     ]
   ],
   "delivery": [

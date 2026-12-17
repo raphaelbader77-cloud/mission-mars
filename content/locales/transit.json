@@ -48,40 +48,40 @@
     "Frühere Berichte"
   ],
   "coverage": [
-    "Coverage",
-    "Messabdeckung"
+    "Reading count",
+    "Anzahl Messungen"
   ],
   "shortlist": [
-    "Rehearsal shortlist",
-    "Auswahl für die Probe"
+    "Windows for practice",
+    "Zeitfenster für die Probe"
   ],
   "awaiting": [
     "Awaiting report",
-    "Bericht ausstehend"
+    "Warte auf deine Abfrage"
   ],
   "confirmed": [
     "Confirmed",
     "Bestätigt"
   ],
   "wait": [
-    "Waiting for your report",
-    "Bericht ausstehend"
+    "Waiting for your query",
+    "Warte auf deine Abfrage"
   ],
   "schedule": [
     "Relay schedule",
     "Funkplan"
   ],
   "contacts": [
-    "Reserved contacts",
-    "Reservierte Funkfenster"
+    "Reserved radio times",
+    "Reservierte Funkzeiten"
   ],
   "backup": [
     "Backup link",
     "Ersatzverbindung"
   ],
   "power": [
-    "Receiver power",
-    "Empfängerenergie"
+    "Receiver energy",
+    "Energie für den Empfänger"
   ],
   "temperature": [
     "Receiver temperature",
@@ -268,8 +268,8 @@
     "Ich sehe die Küste. Ich dachte, von hier oben würde die Erde klein aussehen. Das tut sie nicht."
   ],
   "L3nova": [
-    "We're in Earth orbit. Before we go, let's put our last contact windows on the flight deck.",
-    "Wir sind in der Erdumlaufbahn. Holen wir vor dem Abflug unsere letzten Funkfenster aufs Flugdeck."
+    "We're in Earth orbit. The Flight Deck shows our route and the ship’s systems. Open Tables Overview for our radio schedule. Your crew and ship records are still there.",
+    "Wir kreisen um die Erde. Auf dem Flugdeck siehst du unsere Route und die Systeme an Bord. In der Tabellenübersicht findest du den neuen Funkplan und weiterhin die Daten zu Crew und Schiff."
   ],
   "alt3": [
     "Earth's blue coast curves below ARES.",
@@ -296,8 +296,8 @@
     "Vor dem Fenster der Kabine erscheint ein orangefarbener Punkt."
   ],
   "L6pilot": [
-    "Come to the window. We're the first people to see the Sun rise over Mars from this close. When you're ready, I need one dependable beacon window for our position check.",
-    "Kommt ans Fenster. Wir sind die ersten Menschen, die die Sonne aus dieser Nähe über dem Mars aufgehen sehen. Sobald ihr bereit seid, brauche ich ein verlässliches Funkfenster für die Positionsprüfung."
+    "Come to the window. No one has ever seen the sun rise over Mars from this close. Help me find a steady radio signal so I can check our position.",
+    "Kommt ans Fenster. Wir sind die ersten Menschen, die den Sonnenaufgang über dem Mars aus dieser Nähe sehen. Ich brauche ein stabiles Funksignal, um unsere Position zu prüfen."
   ],
   "alt6": [
     "First light reaches the rim of Mars as ARES approaches.",
@@ -324,16 +324,16 @@
     "Ein Blick auf die Erde"
   ],
   "r0.NOVA": [
-    "The pilot is planning backward from departure. Put the latest contacts at the top, including the ones on hold, so we know what we can count on before we go.",
-    "Im Cockpit planen sie vom Abflug aus rückwärts. Zeig die spätesten Funkfenster zuerst, auch die gesperrten. Dann wissen wir, auf welche Fenster wir zählen können."
+    "Before we leave Earth, we have time for two last calls home. When is our last chance to reach Earth?",
+    "Vor dem Abflug möchten wir noch zweimal mit der Erde sprechen. Wann haben wir die letzte Gelegenheit dazu?"
   ],
   "r0.objective": [
-    "Send every relay pass. Show its pass number, start minute and status. Put the latest passes first. If two start together, put the smaller pass number first.",
-    "Sende alle Funkfenster. Zeige Nummer, Startminute und Status. Zeige die spätesten Fenster zuerst. Beginnen zwei gleichzeitig, steht die kleinere Nummer zuerst."
+    "List all radio times, including those on hold. Show the ID, start minute and status. Put the latest time first. If two start together, put the smaller ID first.",
+    "Zeige alle Funkzeiten, auch die gesperrten. Gib Nummer, Startminute und Status an. Beginne mit der spätesten Zeit. Bei gleicher Startminute kommt die kleinere Nummer zuerst."
   ],
   "r0.intro": [
-    "Each row in `relay_passes` is a planned radio pass. The start minute is counted from the start of this schedule.",
-    "Jede Zeile in `relay_passes` ist ein geplantes Funkfenster. Die Startminute zählt ab dem Beginn dieses Plans."
+    "Each row in `relay_passes` is a time when we could call Earth. The status tells us if we can use it.",
+    "In `relay_passes` steht für jede geplante Funkzeit, wann sie beginnt und ob wir sie nutzen können."
   ],
   "r0.explanation": [
     "`ORDER BY` sorts your results. `ASC` puts small numbers first and is the default. `DESC` puts large numbers first. A second field only decides ties in the first one.",
@@ -344,12 +344,12 @@
     "Zeige die höchsten Pflanzen zuerst. Sind zwei gleich hoch, steht die kleinere Topfnummer zuerst."
   ],
   "r0.1": [
-    "Start with what belongs on the screen: every pass and its full record.",
-    "Beginne mit dem, was auf den Bildschirm gehört: alle Funkfenster mit sämtlichen Angaben."
+    "Look at `relay_passes`. You need all three columns and every row.",
+    "Schau dir `relay_passes` an. Du brauchst alle drei Spalten und jede Zeile."
   ],
   "r0.2": [
-    "Which field tells you when a pass starts? When it ties, compare the pass numbers.",
-    "Welches Feld zeigt, wann ein Funkfenster beginnt? Vergleiche bei Gleichstand die Nummern."
+    "Sort by `start_minute` first. If two times match, compare `pass_id`.",
+    "Sortiere zuerst nach `start_minute`. Bei gleicher Zeit entscheidet `pass_id`."
   ],
   "r0.3": [
     "Add `ORDER BY` after the table name. Sort the start minute down and the pass number up.",
@@ -360,12 +360,12 @@
     "Der späteste Start gehört nach vorne. Bei Gleichstand zählt die kleinere Nummer."
   ],
   "r0.error1": [
-    "This is the full schedule. Include passes on hold as well.",
-    "Das ist der vollständige Plan. Zeige auch die gesperrten Funkfenster."
+    "Include every time, even those on hold.",
+    "Zeige auch die gesperrten Funkzeiten."
   ],
   "r0.success": [
-    "Schedule on the flight deck. The pilot can see both the open and closed passes. Let's pick our two contacts.",
-    "Der Funkplan ist auf dem Flugdeck. Der Pilot sieht die verfügbaren und die gesperrten Fenster. Wählen wir unsere beiden Kontakte."
+    "The full schedule is on the Flight Deck. Now we can pick two times to call home.",
+    "Der ganze Funkplan steht auf dem Flugdeck. Jetzt können wir zwei Zeiten für unsere Anrufe auswählen."
   ],
   "r0.result": [
     "The list starts with the tallest plant. Pot numbers settle height ties.",
@@ -376,12 +376,12 @@
     "Zwei Funksprüche nach Hause"
   ],
   "r1.NOVA": [
-    "Earth control is waiting for our launch report. We'll send it through the first ready relay and listen for their reply through the next one. A pass on hold can't carry either message.",
-    "Die Leitstelle wartet auf unseren Startbericht. Wir senden ihn über die erste freie Relaisstation und hören beim nächsten Fenster auf die Antwort. Über ein gesperrtes Fenster geht keine Nachricht."
+    "Earth is waiting for our launch report. We need one time to send it and another to hear the reply.",
+    "Die Erde wartet auf unseren Startbericht. Wir brauchen eine Funkzeit für den Bericht und eine zweite für die Antwort."
   ],
   "r1.objective": [
-    "Send the pass numbers and start minutes for the two earliest ready passes ('Ready'), earliest first. At the same minute, choose lower pass numbers first.",
-    "Sende Nummer und Startminute der beiden frühesten verfügbaren Funkfenster ('Ready'), das früheste zuerst. Bei gleicher Startminute haben kleinere Nummern Vorrang."
+    "Find the first two available times ('Ready'). Show the ID and start minute, earliest first. If times match, put the smaller ID first.",
+    "Finde die zwei frühesten freien Funkzeiten ('Ready'). Zeige Nummer und Startminute, die früheste Zeit zuerst. Bei gleicher Zeit kommt die kleinere Nummer zuerst."
   ],
   "r1.explanation": [
     "`LIMIT` keeps at most that many rows. Sort before you limit so the first rows are the ones you want. Use a second sort field if the first can tie.",
@@ -392,24 +392,24 @@
     "Wähle die zwei günstigsten Bücher. Bei gleichem Preis hat die kleinere Buchnummer Vorrang."
   ],
   "r1.1": [
-    "A pass must be ready before its start time can matter.",
-    "Das Funkfenster muss verfügbar sein. Erst dann spielt die Startzeit eine Rolle."
+    "Start with the times marked 'Ready'.",
+    "Berücksichtige nur Zeiten mit dem Status 'Ready'."
   ],
   "r1.2": [
-    "Look at the minute first and the pass number second. Three passes can start together.",
-    "Vergleiche zuerst die Startminute und dann die Fensternummer. Drei Fenster können gleichzeitig beginnen."
+    "Several calls can start at the same minute. Sort by time, then by ID.",
+    "Mehrere Anrufe können gleichzeitig beginnen. Sortiere zuerst nach Zeit, dann nach Nummer."
   ],
   "r1.3": [
     "After the two sorting fields, keep just two rows with `LIMIT 2`.",
     "Behalte nach den beiden Sortierfeldern mit `LIMIT 2` nur zwei Zeilen."
   ],
   "r1.error0": [
-    "Passes on hold can't carry our calls. Check the status and take the two earliest ready passes.",
-    "Gesperrte Fenster können unsere Funksprüche nicht übertragen. Prüfe den Status und wähle die zwei frühesten verfügbaren Fenster."
+    "Check the status. We can only use the first two times marked 'Ready'.",
+    "Prüfe den Status. Wir brauchen die ersten zwei Zeiten mit 'Ready'."
   ],
   "r1.error1": [
-    "Take exactly two passes. At the same minute, the smaller pass number comes first.",
-    "Wähle genau zwei Fenster. Bei gleicher Minute steht die kleinere Nummer zuerst."
+    "Keep just two times. If they start together, the smaller ID goes first.",
+    "Zeige genau zwei Zeiten. Bei gleicher Startminute kommt die kleinere Nummer zuerst."
   ],
   "r1.success": [
     "Earth received our launch report and the crew's farewell. Their reply is in. We can leave orbit.",
@@ -424,20 +424,20 @@
     "Hören wir den Mars?"
   ],
   "r2.Alex": [
-    "We can't send a technician out from Earth anymore. Sarah and I tried the backup path on the long-range receiver. We need to know whether it worked more than once.",
-    "Von der Erde kann niemand mehr für eine Reparatur zu uns kommen. Sarah und ich haben den Ersatzweg am Langstreckenempfänger getestet. Wir müssen wissen, ob er mehr als einmal funktioniert hat."
+    "We’re on our own now. Sarah and I tested the receiver’s backup radio link. Did it work more than once?",
+    "Jetzt sind wir auf uns allein gestellt. Sarah und ich haben die Ersatzverbindung getestet. Hat sie mehr als einmal funktioniert?"
   ],
   "r2.NOVA": [
-    "Two good link checks are enough to confirm the backup path. Temperature checks have their own report.",
-    "Zwei erfolgreiche Funkprüfungen reichen, um die Ersatzverbindung zu bestätigen. Für die Temperaturprüfungen gibt es einen eigenen Bericht."
+    "Two successful radio tests are enough. We’ll check the temperature later.",
+    "Zwei erfolgreiche Funktests reichen aus. Die Temperatur prüfen wir später."
   ],
   "r2.objective": [
-    "Report how many link checks ('Link') passed. Send one number.",
-    "Melde, wie viele Funkprüfungen ('Link') erfolgreich waren. Sende eine Zahl."
+    "How many radio tests ('Link') passed? Return one number.",
+    "Wie viele Funktests ('Link') waren erfolgreich? Gib eine einzige Zahl aus."
   ],
   "r2.intro": [
-    "`receiver_checks` records link and temperature tests. `passed` shows whether the check passed. `temp_c` is measured in degrees Celsius.",
-    "`receiver_checks` enthält Funk- und Temperaturprüfungen. `passed` zeigt, ob die Prüfung erfolgreich war. `temp_c` ist die Temperatur in Grad Celsius."
+    "`receiver_checks` lists the receiver’s radio and temperature tests.",
+    "In `receiver_checks` stehen die Funk- und Temperaturtests des Empfängers."
   ],
   "r2.explanation": [
     "`COUNT(*)` counts the rows left after `WHERE`. It gives one number, even when no rows match.",
@@ -480,16 +480,16 @@
     "Energie fürs Empfangsfenster"
   ],
   "r3.Alex": [
-    "The receiver needs 16 kWh for the long listen. The cabin banks keep the crew supplied with air and heat. I want a full contact window using only the banks set aside for the receiver.",
-    "Der Empfänger braucht 16 kWh für das lange Empfangsfenster. Die Batterien der Kabine halten die Luftversorgung und die Heizung am Laufen. Ich will ein ganzes Empfangsfenster mit den Batterien abdecken, die für den Empfänger vorgesehen sind."
+    "The receiver needs 16 kWh. We can’t use the batteries that keep the cabin warm and supply our air.",
+    "Der Empfänger braucht 16 kWh. Die Batterien für Heizung und Luftversorgung müssen wir für die Crew aufheben."
   ],
   "r3.objective": [
-    "Send the total energy in kWh from ready banks ('Ready') assigned to the receiver ('Receiver').",
-    "Sende die gesamte Energie in kWh aus verfügbaren Batterien ('Ready'), die dem Empfänger zugeteilt sind ('Receiver')."
+    "How much energy can the receiver use? Add up the kWh in batteries marked 'Receiver' and 'Ready'.",
+    "Wie viel Energie hat der Empfänger zur Verfügung? Addiere die kWh aller Batterien für den Empfänger ('Receiver'), die bereit sind ('Ready')."
   ],
   "r3.intro": [
-    "`power_reserve` shows each bank, what it powers, its status and the energy it holds.",
-    "`power_reserve` zeigt jede Batterie, ihren Zweck, ihren Status und ihren Energieinhalt."
+    "`power_reserve` shows what each battery powers and how much energy it holds.",
+    "In `power_reserve` siehst du, wofür jede Batterie vorgesehen ist und wie viel Energie sie hat."
   ],
   "r3.explanation": [
     "`SUM(column)` adds values across the matching rows. It returns one total for the column.",
@@ -532,12 +532,12 @@
     "Stabile Temperatur"
   ],
   "r4.Alex": [
-    "The first call from Mars could last a while. We ran the receiver for a full shift to see if it could stay on. It works between 15 and 25 °C, including those limits. Show me where the temperature settled and how far it moved.",
-    "Der erste Kontakt beim Mars könnte eine Weile dauern. Wir liessen den Empfänger eine ganze Schicht laufen, um zu sehen, ob er durchhält. Er arbeitet zwischen 15 und 25 °C, einschliesslich der Grenzwerte. Zeig mir, wo die Temperatur im Mittel lag und wie stark sie schwankte."
+    "Our receiver works from 15 to 25 °C. We left it on for a whole shift. Did the temperature stay in that range?",
+    "Unser Empfänger funktioniert bei 15 bis 25 °C. Wir haben ihn eine ganze Schicht lang getestet. Blieb er in diesem Bereich?"
   ],
   "r4.objective": [
-    "For the temperature checks ('Thermal'), report the average, lowest and highest temperature, in that order. Include every temperature reading from those checks.",
-    "Melde für die Temperaturprüfungen ('Thermal') die durchschnittliche, tiefste und höchste Temperatur, in dieser Reihenfolge. Berücksichtige alle Messwerte dieser Prüfungen."
+    "Use all temperature tests ('Thermal'). Show the average, lowest and highest temperature in that order.",
+    "Nutze alle Temperaturtests ('Thermal'). Zeige zuerst die Durchschnittstemperatur, dann den tiefsten und zuletzt den höchsten Wert."
   ],
   "r4.explanation": [
     "`AVG` finds the mean, `MIN` the lowest value and `MAX` the highest. Each can read the same column and give its own result.",
@@ -580,16 +580,16 @@
     "Wie gut sind unsere Daten?"
   ],
   "r5.Maya": [
-    "No crew has flown this approach before. These recordings came from the relay. Before we trust the archive, tell me how often it recorded each window.",
-    "Noch keine Crew ist diesen Anflug geflogen. Die Aufnahmen stammen von der Relaisstation. Bevor wir uns auf das Archiv verlassen, sag mir, wie viele Messungen es für jedes Fenster gibt."
+    "A satellite near Mars recorded the signal at different times. Each time period is called a window. Let’s practise with those recordings before we arrive.",
+    "Ein Satellit beim Mars hat das Signal zu verschiedenen Zeiten gemessen. Jeder Zeitraum heisst Zeitfenster. Wir üben mit diesen Daten, bevor wir ankommen."
   ],
   "r5.objective": [
-    "In the rehearsal recordings ('Rehearsal'), show every window number and its reading count. Include windows with only one or two readings.",
-    "Zeige aus den Probeaufnahmen ('Rehearsal') jede Fensternummer und die Anzahl Messungen. Zeige auch Fenster mit nur einer oder zwei Messungen."
+    "Count the practice readings ('Rehearsal') for each window. Show the window number and count, even if there’s only one reading.",
+    "Zähle für jedes Zeitfenster die Messungen aus der Probe ('Rehearsal'). Zeige die Fensternummer und die Anzahl, auch bei nur einer Messung."
   ],
   "r5.intro": [
-    "`link_samples` contains one beacon reading per row. `window_id` groups readings from the same window. `phase` identifies the scan. `margin_db` says how far the signal is above the receiver's minimum.",
-    "`link_samples` enthält pro Zeile eine Signalmessung. `window_id` fasst Messungen aus demselben Fenster zusammen. `phase` bezeichnet die Messreihe. `margin_db` zeigt, wie weit das Signal über dem Empfangsminimum liegt."
+    "Each row in `link_samples` is one reading. Readings with the same `window_id` belong to the same window.",
+    "Jede Zeile in `link_samples` ist eine Messung. Messungen mit derselben `window_id` gehören zum gleichen Zeitfenster."
   ],
   "r5.explanation": [
     "GROUP BY collects rows that share a value. COUNT(*) counts the rows in each group.",
@@ -616,20 +616,20 @@
     "Zeige eine Anzahl pro Fenster und behalte auch Fenster mit sehr wenigen Messungen."
   ],
   "r5.success": [
-    "Coverage mapped. We can see which windows have very little evidence.",
-    "Die Messabdeckung steht fest. Jetzt sehen wir, zu welchen Fenstern es nur wenige Messungen gibt."
+    "You counted the readings in each window. In step 2, keep only windows with enough readings.",
+    "Du hast die Messungen pro Zeitfenster gezählt. Wähle in Schritt 2 die Zeitfenster mit genügend Messungen aus."
   ],
   "r5.result": [
     "Every bed with spring readings appears once with its count.",
     "Jedes Beet mit Frühlingsmessungen erscheint einmal mit seiner Anzahl."
   ],
   "r6.NOVA": [
-    "Your coverage map shows where we've only heard a moment of the signal. For the pilot's rehearsal, keep windows with at least three readings.",
-    "Deine Übersicht zeigt, wo wir das Signal nur kurz gehört haben. Behalte für die Probe im Cockpit die Fenster mit mindestens drei Messungen."
+    "One or two readings could be a coincidence. The pilot needs at least three to judge the signal.",
+    "Ein oder zwei gute Messwerte können Zufall sein. Der Pilot braucht mindestens drei Messungen pro Zeitfenster."
   ],
   "r6.objective": [
-    "From the rehearsal recordings ('Rehearsal'), send every window with at least three readings. Show each window number and how many readings it has.",
-    "Sende aus den Probeaufnahmen ('Rehearsal') jedes Fenster mit mindestens drei Messungen. Zeige die Fensternummer und die Anzahl Messungen."
+    "Keep only windows with at least three practice readings ('Rehearsal'). Show each window number and its count.",
+    "Behalte nur Zeitfenster mit mindestens drei Messungen aus der Probe ('Rehearsal'). Zeige wieder die Fensternummer und die Anzahl."
   ],
   "r6.explanation": [
     "`WHERE` filters individual rows. `GROUP BY` puts matching rows into groups. `COUNT(*)` can then count each group. `HAVING` keeps groups whose totals meet your rule.",
@@ -672,16 +672,16 @@
     "Ein klares Signal"
   ],
   "r7.NOVA": [
-    "There's the relay. Some windows look strong for a moment and then fade. If we try the wrong one, the pilot may lose the beacon during the position check.",
-    "Da ist die Relaisstation. In manchen Fenstern ist das Signal kurz stark und fällt dann ab. Wählen wir das falsche Fenster, könnte der Pilot das Signal während der Positionsprüfung verlieren."
+    "There’s the satellite. The pilot needs a steady signal to check our position.",
+    "Da ist der Satellit. Der Pilot braucht ein stabiles Signal, um unsere Position zu prüfen."
   ],
   "r7.Alex": [
-    "Give the pilot one window that holds up across several readings. The approach scan is live. The old recordings are still open for comparison.",
-    "Gib dem Piloten ein Fenster, in dem das Signal über mehrere Messungen stabil genug war. Die aktuelle Messreihe ist da. Die alten Aufnahmen bleiben zum Vergleich verfügbar."
+    "The higher the reading in dB, the stronger the signal. One weak reading can interrupt the call.",
+    "Je höher der Wert in dB, desto stärker das Signal. Ein einziger schwacher Wert kann die Verbindung unterbrechen."
   ],
   "r7.objective": [
-    "Send one window from the current scan ('Approach'). It needs at least 3 readings, a weakest reading of at least 8 dB and an average of at least 12 dB. Choose the highest average. If averages tie, take the smaller window number. Send the window number and its average in dB.",
-    "Sende ein Fenster aus der aktuellen Messreihe ('Approach'). Es braucht mindestens 3 Messungen, einen tiefsten Messwert von mindestens 8 dB und einen Mittelwert von mindestens 12 dB. Wähle den höchsten Mittelwert. Bei Gleichstand gewinnt die kleinere Fensternummer. Sende die Nummer und den Mittelwert in dB."
+    "Choose one window from the approach ('Approach'). Show its number and average signal in dB.",
+    "Wähle ein Zeitfenster aus dem Marsanflug ('Approach'). Zeige seine Nummer und den durchschnittlichen Signalwert in dB."
   ],
   "r7.explanation": [
     "Reopen the earlier guide pages for groups, averages and ranking. The pilot needs one window number and its average.",
@@ -720,8 +720,8 @@
     "Leitstelle"
   ],
   "rule": [
-    "Current scan → Check each window → Rank the windows that qualify",
-    "Aktuelle Messreihe → Jedes Fenster prüfen → Geeignete Fenster sortieren"
+    "Use the highest average. If two averages match, choose the smaller window number.",
+    "Wähle den höchsten Durchschnitt. Bei Gleichstand gewinnt die kleinere Fensternummer."
   ],
   "rules": [
     "Pilot’s checklist",
@@ -784,8 +784,8 @@
     "Dieser Flugbericht ist unvollständig oder ungültig. Dein Spielstand bleibt unverändert."
   ],
   "pass_id": [
-    "Pass number",
-    "Fensternummer"
+    "Radio time ID",
+    "Nummer der Funkzeit"
   ],
   "start_minute": [
     "Start minute from the beginning of the schedule",

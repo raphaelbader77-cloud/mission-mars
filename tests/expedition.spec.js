@@ -88,17 +88,44 @@ for (const locale of ["en","de"]) {
       await film(2);
       await film(3);
     }
-    await skipTour();
+    if (locale === "en") {
+      for (const topic of ["Route and ship systems", "Flight Deck", "Tables Overview", "Mission help", "NOVA"]) {
+        await expect(page.locator("#tour-title")).toHaveText(topic);
+        await page.locator('.nova-tour [value="next"]').click();
+      }
+      await expect(page.locator(".nova-tour")).toHaveCount(0);
+    } else await skipTour();
     const times = [];
     for (const [slot, m] of lessons.entries()) {
       await expect(page.locator("#instruction")).toHaveText(
         locale === "de" ? copy["r" + slot + ".objective"][1] : m.objective,
       );
+      await expect(page.locator(".briefing-panel + .lesson summary")).toContainText(locale === "de" ? "Lernhilfe" : "Learning");
+      await expect(page.locator('[data-act="guide"]')).toHaveCount(1);
+      await expect(page.locator("#worked-example")).toBeEmpty();
+      if (slot === 6) {
+        await expect(page.locator(".step-progress")).toContainText(locale === "de" ? "Schritt 2 / 2" : "Step 2 / 2");
+        await expect(page.locator(".lesson summary")).toContainText("HAVING");
+        await expect(page.locator(".carry-query")).toBeVisible();
+      }
       await button("hint").click();
       await expect(page.locator("#hint-log p")).toHaveText(
-        locale === "de" ? copy["r" + slot + ".1"][1] : m.hints[0].replaceAll("`", ""),
+        (locale === "de" ? copy["r" + slot + ".1"][1] : m.hints[0]).replaceAll("`", ""),
       );
+      await button("hint").click();
+      await expect(page.locator("#worked-example")).toBeEmpty();
+      await button("hint").click();
+      await page.locator("#worked-example summary").click();
+      await expect(page.locator("#worked-example pre")).toHaveText(m.sql);
+      await page.locator("#worked-example summary").click();
       await button("tables").click();
+      if (slot === 0) {
+        await page.locator(".table-archive > summary").click();
+        await expect(page.locator(".archive-entry")).toHaveCount(7);
+        await expect(page.locator(".archive-entry").nth(1).locator("tbody").first().locator("tr")).toHaveCount(6);
+        await page.locator(".archive-entry").last().locator("summary").first().click();
+        await expect(page.locator(".archive-entry").last()).toContainText("Power Module");
+      }
       await expect(page.locator(".table-entry")).toHaveCount([1, 1, 2, 3, 3, 4, 4, 4][slot]);
       if (slot >= 5)
         await expect(
@@ -108,6 +135,7 @@ for (const locale of ["en","de"]) {
       await button("guide").click();
       await expect(page.locator("#guide-" + Math.min(slot, 6))).toBeVisible();
       await button("close").click();
+      if ([0,6,7].includes(slot)) await page.screenshot({path:info.outputPath("lesson-"+locale+"-"+slot+".png"), fullPage:true});
       const editor = page.locator(".cm-content");
       if (slot === 6) await expect(editor).toContainText("COUNT");
       await editor.fill((locale === "en" ? m.sql : alternatives[slot]).replaceAll("\n", " "));

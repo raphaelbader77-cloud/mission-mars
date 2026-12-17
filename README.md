@@ -48,9 +48,9 @@ Nach der bestätigten Startfreigabe wählst du **Kapitel 3 starten**. Du ordnest
 | SQL ausführen | **Run Query** oder **Ctrl+Enter** bzw. **⌘+Enter** |
 | Leeren oder neu beginnen | **Clear** leert den Editor. **Reset Query** setzt zusätzlich Hinweise und Rückmeldung der Aufgabe zurück. |
 | Filmszenen | **Next** und **Back** blättern durch die Einleitung. **Settings** bietet Wiederholungen der Einleitung, der Tour und bereits gesehener Übertragungen. Die Musiklautstärke ist separat regelbar. |
-| Hinweise | NOVA gibt drei freiwillige Hinweise zum aktuellen Auftragsschritt. In den Lernmissionen von Kapitel 1 lässt sich danach eine Musterlösung öffnen. Abschlussmissionen bieten nur Hinweise. |
-| Tabelle untersuchen | **Tables Overview** öffnet in allen drei Kapiteln die freigeschalteten Tabellen. Eine Tabelle aufklappen für die Datensätze, **Column information** für Feldtypen und Schlüssel. |
-| Themen nachschlagen | **SQL Guide** durchsucht Erklärungen, Beispiele und typische Fehler |
+| Hinweise | NOVA gibt drei freiwillige Hinweise zum aktuellen Auftragsschritt. Nach dem dritten Hinweis kannst du auch in den Abschlussmissionen eine Musterlösung aufklappen. Die Abfrage schreibst und startest du selbst. Bei Bauaufträgen passt sich die Lösung an die vorhandenen Teile an. |
+| Tabelle untersuchen | **Tables Overview** öffnet in allen drei Kapiteln die freigeschalteten Tabellen. Unter **Earlier chapters** bleiben die Daten früherer Kapitel zum Nachschlagen erhalten. Eine Tabelle aufklappen für die Datensätze, **Column information** für Feldtypen und Schlüssel. |
+| Themen nachschlagen | Die aufklappbare Lernhilfe unter dem Ziel erklärt die aktuelle Aufgabe an einem anderen Beispiel. **SQL Guide** oben öffnet das ganze Handbuch. |
 | Aufgabe wiederholen | **Chapter Selection** bzw. **Mission directory**, danach eine abgeschlossene Aufgabe auswählen |
 | Besatzung | Nach Mission 9 sind alle vier Rollen besetzt. Die Tabelle crew enthält jetzt die fünf gewählten Personen und den Spieler. |
 | Sicherung | **Settings → Export Save** speichert JSON. **Import Save** prüft die Datei vor Übernahme. |

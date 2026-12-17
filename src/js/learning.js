@@ -1,3 +1,4 @@
+import messages from "../../content/locales/mission-help.json" with { type: "json" };
 import {richCopy} from "./i18n.js";
 import { btn, esc } from "./ui-kit.js";
 
@@ -35,6 +36,20 @@ export function lessonBody(lesson) {
   return `<p>${learningText(lesson.explanation)}</p><div class="cap">GENERAL SYNTAX</div><pre>${teachingCode(lesson.syntax, lesson.focus)}</pre>
   <div class="cap">EXAMPLE</div>${lesson.caption ? "<p>"+learningText(lesson.caption)+"</p>" : ""}<pre>${teachingCode(lesson.example, lesson.focus)}</pre><p class="example-result">${learningText(lesson.result)}</p>`;
 }
+// The presentation layer keeps the original English strings for live locale changes.
+export const help = key => messages[key][0];
+
+export function stepProgress(done, total, passed) {
+  if (total < 2) return "";
+  const current = help("step").replace("{n}", done + 1).replace("{total}", total);
+  const previous = help("completed").replace("{n}", done);
+  return `<div class="step-progress" role="status" aria-atomic="true">
+    ${passed ? `<strong>✓ <span>${help("stepsDone")}</span></strong>` :
+      `${done ? `<strong>✓ <span>${previous}</span></strong><span>${help("current")}</span>` : ""}
+       <b class="eyebrow">${current}</b>`}
+  </div>`;
+}
+
 export function assistance() {
   return (
     '<section class="panel hintbox"><strong class="eyebrow">NOVA ASSISTANCE</strong><div id="hint-log" aria-live="polite"></div>' +
@@ -55,10 +70,19 @@ export function showHints(lines, count, solution, focus) {
   button.textContent =
     count === 3 ? "All hints revealed" : "Reveal hint " + (count + 1) + " of 3";
   button.disabled = count === 3;
-  document.getElementById("worked-example").innerHTML =
-    count === 3 && solution
-      ? `<details><summary>Show worked solution</summary><pre>${teachingCode(solution, focus)}</pre></details>`
-      : "";
+  const target = document.getElementById("worked-example");
+  const open = target.querySelector("details")?.open;
+  target.replaceChildren();
+  if (count !== 3 || solution === undefined) return;
+  const queries = Array.isArray(solution) ? solution : solution ? [solution] : [];
+  if (!queries.length) {
+    target.innerHTML = `<p>${help("stockReset")}</p>`;
+    return;
+  }
+  target.innerHTML = `<details ${open ? "open" : ""}><summary>Show worked solution</summary>
+    ${queries.length > 1 ? `<p>${help("oneAtATime")}</p>` : ""}
+    ${queries[0] === "DELETE FROM crafting;" ? `<p>${help("clearTray")}</p>` : ""}
+    ${queries.map(sql => `<pre>${teachingCode(sql, focus)}</pre>`).join("")}</details>`;
 }
 export function feedbackClasses(correct) {
   return correct == null ? "" : " feedback " + (correct ? "pass" : "retry");

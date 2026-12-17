@@ -232,7 +232,7 @@
     display: contents;
   }
   .transit .briefing-panel {
-    order: -3;
+    order: -4;
   }
   .transit .editorpanel {
     order: -2;
@@ -339,4 +339,24 @@
 .route-strip span {
   display: block;
   padding-inline: 1px;
+}
+
+.log-intro,
+.carry-query {
+  color: var(--muted);
+  font-size: .96rem;
+  margin-top: .75rem;
+}
+.log-intro strong {
+  display: inline-block;
+  color: var(--mint);
+  margin-right: .45rem;
+}
+.signal-rules {
+  padding-left: 1.25rem;
+  margin-block: .65rem;
+}
+.signal-rules li::marker { color: var(--mint); }
+@media (max-width: 780px) {
+  .transit .lesson { order: -3; min-width: 0; }
 }

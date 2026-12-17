@@ -1,3 +1,4 @@
+import { engineeringSolution } from "../src/js/engineering-help.js";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
@@ -232,6 +233,43 @@ test("Engineering work orders on real Pyodide and PostgreSQL", async (t) => {
       await pg.transaction(tx=>session.restore(tx,finished));
       assert.equal(session.state.done,true);
       assert.equal(qty("Seal Kit"),4);
+    });
+    await t.test("worked solutions complete every order from current stock, including a partial tray", async () => {
+      session = new EngineeringSession(decide);
+      await command("start");
+      for (let mission = 1; mission <= 12; mission++) {
+        if (session.state.scene) await skip();
+        assert.equal(session.state.mission, mission);
+        if (mission === 10) await run(stage(["Iron", 1]));
+        if (mission === 11) await run(produce("Metal Frame"));
+        let turns = 0;
+        while (!session.state.passed) {
+          const before = structuredClone(session.view());
+          const queries = engineeringSolution(session.view());
+          assert.deepEqual(session.view(), before);
+          assert.ok(queries?.length && ++turns < 20);
+          if (mission === 10 && turns === 1) assert.equal(queries[0], "DELETE FROM crafting;");
+          if (mission === 11) assert.ok(!queries.some(q => q.includes("'Iron'")));
+          await run(queries[0]);
+        }
+        await next();
+      }
+      await skip();
+      assert.equal(session.state.done, true);
+      assert.equal(session.state.pressurePassed, true);
+    });
+    await t.test("worked solutions also finish both historical inspections", async () => {
+      const cut = session.events.findIndex(([action, target]) => action === "next" && target === "airlock");
+      const ship = session.events.slice(0, cut);
+      for (const ending of [null, "inspection"]) {
+        await pg.transaction(tx => session.restore(tx, [...ship, ["next", ending]]));
+        let turns = 0;
+        while (!session.state.passed) {
+          assert.ok(++turns <= 9);
+          await run(engineeringSolution(session.view())[0]);
+        }
+        assert.equal(turns, ending ? 9 : 5);
+      }
     });
   } finally {
     fn.destroy();

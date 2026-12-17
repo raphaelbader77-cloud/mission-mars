@@ -1,5 +1,8 @@
 import { art, btn, esc, icon, num, table } from "./ui-kit.js";
 import {
+  help,
+  stepProgress,
+  teachingCode,
   learningText,
   lessonBody,
   assistance,
@@ -47,9 +50,11 @@ const names = {
   control: "Earth Control",
 };
 export const introSteps = [
-  ["#deck-control", "Flight Deck", label("nudge")],
-  ["[data-act=tables]", "Tables Overview", label("tourTables")],
-  ["[data-act=guide]", "SQL Guide", label("tourGuide")],
+  ["#deck .route-strip", help("flightStatus"), help("routeTour")],
+  ["#deck-control", "Flight Deck", help("deckTour")],
+  ["[data-act=tables]", "Tables Overview", help("radioTour")],
+  [".transit .lesson summary", help("missionHelp"), help("lessonTour")],
+  ["#hint-btn", "NOVA", help("moreHelp")],
 ];
 
 export function chapterCard(state) {
@@ -197,12 +202,26 @@ export function receipt(state, out) {
     ${out?.preview ? table(out.preview.columns, out.preview.rows) : ""}
     ${s.passed ? (state.practice ? btn("practice-end", copy("back"), "primary") : btn("transit-next", "Continue", "primary")) : ""}</div>`;
 }
+export function lesson(s) {
+  const m = lessons[s.slot];
+  const review = s.slot === 7;
+  const example = "SELECT team, AVG(points) FROM games\nGROUP BY team HAVING COUNT(*) >= 4\nORDER BY AVG(points) DESC, team ASC LIMIT 1;";
+  return `<details class="panel lesson" ${review ? "" : "open"}>
+    <summary>${icon("book", 16)} Learning · ${esc(review ? help("finalReview") : topic[s.slot])}</summary>
+    ${review ? `<p>${help("finalHelp")}</p><div class="cap">EXAMPLE</div>
+      <p>${help("finalExample")}</p><pre>${teachingCode(example)}</pre><p>${help("finalResult")}</p>`
+      : lessonBody(m)}
+  </details>`;
+}
 export function briefing(state) {
   const s = state.transit,
     m = lessons[s.slot];
   return `<div class="panel briefing-panel">${m.say.map(([key, text]) => `<div class="speech"><img src="${art(key)}" alt=""><div><strong>${esc(state.characters[key].name)}</strong><p>${learningText(text)}</p></div></div>`).join("")}
-  <div class="objective"><span class="eyebrow">${s.mission === 6 ? copy(instruments[s.slot]) : "MISSION OBJECTIVE"}</span><h3 id="instruction" tabindex="-1">${learningText(m.objective)}</h3>
-  ${s.slot === 7 ? `<details><summary>${copy("rules")}</summary><p>${copy("rule")}</p></details>` : ""}</div></div>`;
+  ${m.intro || s.slot === 7 ? `<div class="log-intro"><strong>${help(m.intro ? "newTable" : "newReadings")}</strong> ${learningText(m.intro ?? help("incoming"))}</div>` : ""}
+  <div class="objective">${s.mission === 6 ? stepProgress(s.slot - 5, 2, s.passed) : ""}
+  <span class="eyebrow">${s.mission === 6 ? copy(instruments[s.slot]) : "MISSION OBJECTIVE"}</span><h3 id="instruction" tabindex="-1">${learningText(m.objective)}</h3>
+  ${s.slot === 6 && !s.passed ? `<p class="carry-query">${help("partTwo")}</p>` : ""}
+  ${s.slot === 7 ? `<ul class="signal-rules">${["minimumCount", "minimumSignal", "meanSignal"].map(key => `<li>${help(key)}</li>`).join("")}</ul><p>${copy("rule")}</p>` : ""}</div></div>`;
 }
 export function workbench(state, out) {
   const s = state.transit,
@@ -210,9 +229,9 @@ export function workbench(state, out) {
   return `<nav class="breadcrumb">${state.practice ? btn("practice-end", copy("dismiss"), "secondary") : btn("chapters", "Mission directory", "linkbutton")} <span>${copy("directory")}</span> · <span>Liftoff</span> ${btn("transit-tour", "Interface tour", "linkbutton")}</nav>
   <section class="transit-head framed"><div><span class="eyebrow">ARES · ${num(s.mission)} / 07</span><h2>${esc(m.title)}</h2></div>
   <div class="segments">${missions.map((_, i) => `<i class="${i + 1 < s.mission || (i + 1 === s.mission && s.passed) ? "done" : i + 1 === s.mission ? "active" : ""}"></i>`).join("")}</div></section>
-  <div class="workarea transit"><section class="left-pane">${briefing(state)}${deck(s)}</section>
+  <div class="workarea transit"><section class="left-pane">${briefing(state)}${lesson(s)}${deck(s)}</section>
   <section class="right-pane"><section class="panel editorpanel"><div class="paneltitle"><span>${icon("terminal", 17)} SQL console</span><span class="micro">POSTGRESQL</span></div>
-  <div id="editor"></div><div class="editorbar">${btn("transit-run", icon("play", 13) + "Run Query", "primary", s.passed ? "disabled" : "")}${btn("clear", "Clear", "linkbutton")}${btn("tables", "Tables Overview", "linkbutton")}${btn("guide", "SQL Guide", "linkbutton")}<span class="micro key">CTRL / ⌘ ↵</span></div></section>
+  <div id="editor"></div><div class="editorbar">${btn("transit-run", icon("play", 13) + "Run Query", "primary", s.passed ? "disabled" : "")}${btn("clear", "Clear", "linkbutton")}${btn("tables", "Tables Overview", "linkbutton")}<span class="micro key">CTRL / ⌘ ↵</span></div></section>
   <div id="result" aria-live="polite">${receipt(state, out)}</div>${assistance()}</section></div>
   <div class="eng-recovery">${btn("transit-restore-prompt", copy("restore"), "linkbutton")}${state.practice ? "" : btn("transit-restart-prompt", copy("restart"), "linkbutton")}</div>`;
 }

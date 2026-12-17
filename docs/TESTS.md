@@ -2,7 +2,7 @@
 
 ## Zweisprachige Abschlussmissionen
 
-Der automatisierte Katalogvergleich prüft die Texte auf vorhandene deutsche Fassungen, Schweizer Orthografie und übereinstimmende Platzhalter. Darunter sind die Aufgaben, Dialoge und Hinweise aller 21 Missionen, die zehn SQL-Handbucheinträge, die Filmtexte, die alte Endabnahme und 462 Meldungen für Oberfläche, Tutorial, Rückmeldungen und Wortschatz. SQL-Beispiele, Datenbankwerte und Eigennamen werden in beiden Sprachen gemeinsam verwendet.
+Der automatisierte Katalogvergleich prüft die Texte auf vorhandene deutsche Fassungen, Schweizer Orthografie und übereinstimmende Platzhalter. Darunter sind die Aufgaben, Dialoge und Hinweise aller 28 Missionen, die SQL-Handbucheinträge, die Filmtexte, die alte Endabnahme und die Meldungen für Oberfläche, Tutorial, Rückmeldungen und Wortschatz. SQL-Beispiele, Datenbankwerte und Eigennamen werden in beiden Sprachen gemeinsam verwendet.
 
 Der Chromium-Test in `tests/bilingual.spec.js` startet mit `de-CH`, wechselt im Menü, in den Einstellungen, im Film, im Rundgang, in den Abschlussmissionen und im Rezeptbuch die Sprache. Er reicht die Crewberichte in umgekehrter Reihenfolge ein, lädt den Spielstand nach dem ersten Bericht und später mit einer halbfertigen Schleusendichtung neu und prüft die Übergabe an die Startleitung. Die Bildschirmaufnahmen im README stammen aus diesem Durchlauf. Der Pages-Workflow wiederholt den Test am öffentlichen Einstiegspunkt. Die regulären Browserdurchläufe testen zusätzlich beide Kapitel auf Englisch, die gesperrte Release-Konfiguration und den Export/Import älterer Spielstände.
 
@@ -52,6 +52,12 @@ Beim Produktionsbuild prüft Playwright die ausgegebenen JavaScript-Dateien und 
 `tests/expedition.spec.js` spielt alle drei Kapitel im regulären Build auf Englisch und Deutsch bis zur gespeicherten Umlaufbahn. Die englische Route zeigt die acht Tafeln, die deutsche überspringt die Filme von Kapitel 3. Die Messung pro Bericht beginnt vor dem Tastenkürzel und endet mit dem sichtbaren Beleg. `tests/transit.spec.js` prüft unter anderem den Wechsel zwischen den beiden Probeberichten, Übungskopien, doppelte Eingaben, manipulierte Importe, einen neuen Browserkontext und das Zurückblättern nach Ankunft. Aufnahmen entstehen unter `test-results/` mit 360, 390 und 720 CSS-Pixeln sowie bei 200 % CSS-Zoom. Das sind simulierte Ansichten.
 
 Für einen zusätzlichen Durchlauf in Firefox nach dem Build `npx playwright install firefox` und `npx playwright test tests/expedition.spec.js --browser=firefox` ausführen. Die reguläre Vorschau nutzt Port 4290, da Firefox Port 4190 blockiert. Der Entwicklermodus nutzt weiter Port 4191.
+
+## Lernhilfe und Teilaufgaben
+
+Der zweisprachige Durchlauf prüft die Tour des Flugdecks, die Lernhilfe unter dem Ziel, die sieben früheren Tabellen und die Musterlösungen für alle acht Berichte. Bei Mission 6 bleibt die erste Abfrage im Editor. Hinweise und Beispiel wechseln zu Schritt 2. Die Tests zur Crew und zur Montage prüfen die Fortschrittsanzeige auch bei umgekehrter Reihenfolge der Crewberichte und nach dem Neuladen.
+
+In `tests/engineering.test.mjs` führt eine frische Crew für jeden Auftrag jeweils die nächste vorgeschlagene SQL-Anweisung in PGlite aus. Der Test beginnt zwei Aufträge mit einer teilweise belegten Werkbank bzw. einem bereits gefertigten Teil. Er kontrolliert, dass das Anzeigen der Lösung den Spielstand unverändert lässt und die Vorschläge bis zum erfolgreichen Drucktest führen.
 
 ## Wiederholen
 
