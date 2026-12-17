@@ -1,0 +1,66 @@
+{
+  "lessons": [
+    {
+      "id":"chart", "speaker":"brown","topic":"INNER JOIN · ON", "focus":["INNER","JOIN","ON"],
+      "syntax":"SELECT places.name, readings.value\nFROM places INNER JOIN readings\nON places.id = readings.place_id;",
+      "example":"SELECT books.title, authors.name\nFROM books INNER JOIN authors\nON books.author_id = authors.id;",
+      "sql":"SELECT sites.site, scans.slope_deg, scans.ice_m\nFROM sites INNER JOIN scans ON sites.site_id = scans.site_id;"
+    },
+    {
+      "id":"touchdown","speaker":"reyes","topic":"AS · WHERE · ORDER BY", "focus":["AS"],
+      "syntax":"SELECT a.name, b.depth\nFROM places AS a JOIN samples AS b\nON a.id = b.place_id\nWHERE b.safe ORDER BY b.depth LIMIT 1;",
+      "example":"SELECT b.title, a.name AS writer\nFROM books AS b JOIN authors AS a\nON b.author_id = a.id\nWHERE b.pages < 100 ORDER BY b.pages, b.title LIMIT 1;",
+      "sql":"SELECT s.site, r.ice_m\nFROM sites AS s JOIN scans AS r ON s.site_id = r.site_id\nWHERE r.slope_deg <= 5 AND r.ice_m <= 4\nORDER BY r.ice_m, s.site LIMIT 1;"
+    },
+    {
+      "id":"silence","speaker":"chen","topic":"LEFT JOIN · IS NULL","focus":["LEFT","JOIN","IS","NULL"],
+      "syntax":"SELECT a.name FROM places a\nLEFT JOIN samples b ON a.id = b.place_id\nWHERE b.id IS NULL;",
+      "example":"SELECT b.title FROM books b\nLEFT JOIN loans l ON b.id = l.book_id\nWHERE l.loan_id IS NULL;",
+      "sql":"SELECT h.habitat FROM habitats h\nLEFT JOIN crates c ON h.hab_id = c.hab_id\nWHERE c.crate_id IS NULL;"
+    },
+    {
+      "id":"unload","speaker":"miller","topic":"LEFT JOIN · COUNT · GROUP BY","focus":["COUNT"],
+      "syntax":"SELECT a.name, COUNT(b.id) FROM places a\nLEFT JOIN samples b ON a.id = b.place_id\nGROUP BY a.name;",
+      "example":"SELECT b.title, COUNT(l.loan_id)\nFROM books b LEFT JOIN loans l ON b.id = l.book_id\nGROUP BY b.title;",
+      "sql":"SELECT h.habitat, COUNT(c.crate_id)\nFROM habitats h LEFT JOIN crates c ON h.hab_id = c.hab_id\nGROUP BY h.habitat;"
+    },
+    {
+      "id":"shelter","speaker":"kim","topic":"JOIN · HAVING · LIMIT","focus":[],
+      "syntax":"SELECT a.name, SUM(b.cost) FROM places a\nJOIN jobs b ON a.id = b.place_id\nWHERE b.ready GROUP BY a.name HAVING COUNT(*) >= 2\nORDER BY SUM(b.cost), a.name LIMIT 1;",
+      "example":"SELECT t.team, SUM(r.seconds) FROM teams t\nJOIN runs r ON t.id = r.team_id\nWHERE r.valid GROUP BY t.team HAVING COUNT(*) = 3\nORDER BY SUM(r.seconds), t.team LIMIT 1;",
+      "sql":"SELECT h.habitat, SUM(c.mass_kg)\nFROM habitats h JOIN crates c ON h.hab_id = c.hab_id\nWHERE h.beds >= 6 AND c.intact\nGROUP BY h.habitat HAVING COUNT(*) = 2\nORDER BY SUM(c.mass_kg), h.habitat LIMIT 1;"
+    },
+    {
+      "id":"watch","speaker":"miller","topic":"JOIN · WHERE","focus":[],
+      "syntax":"SELECT a.name, b.task FROM people a\nJOIN jobs b ON a.id = b.person_id WHERE b.urgent;",
+      "example":"SELECT a.name, b.title FROM authors a\nJOIN books b ON a.id = b.author_id WHERE b.published;",
+      "sql":"SELECT p.name, d.station FROM pioneers p\nJOIN duties d ON p.person_id = d.person_id\nWHERE d.shift = 'Night';"
+    },
+    {
+      "id":"battery","speaker":"chen","topic":"SUM · WHERE","focus":[],
+      "syntax":"SELECT SUM(amount) FROM supplies WHERE ready;",
+      "example":"SELECT SUM(pages) FROM books WHERE published AND pages > 0;",
+      "sql":"SELECT SUM(energy_kwh) FROM cells\nWHERE charged AND NOT damaged;"
+    },
+    {
+      "id":"prime","speaker":"reyes","topic":"UPDATE · SET · WHERE","focus":[],
+      "syntax":"UPDATE machines SET active = TRUE\nWHERE ready AND cost <= 10;",
+      "example":"UPDATE books SET on_display = TRUE\nWHERE published AND pages <= 80;",
+      "sql":"UPDATE loops SET active = TRUE\nWHERE sealed AND energy_kwh <= 18;"
+    },
+    {
+      "id":"harvest","speaker":"reyes","topic":"JOIN · MIN · HAVING","focus":[],
+      "syntax":"SELECT a.name, MIN(b.value) FROM places a\nJOIN samples b ON a.id = b.place_id\nWHERE a.ready GROUP BY a.name HAVING MIN(b.value) >= 5\nORDER BY MIN(b.value) DESC, a.name LIMIT 1;",
+      "example":"SELECT t.team, MIN(r.points) FROM teams t\nJOIN rounds r ON t.id = r.team_id WHERE t.present\nGROUP BY t.team HAVING MIN(r.points) >= 4\nORDER BY MIN(r.points) DESC, t.team LIMIT 1;",
+      "sql":"SELECT l.loop, MIN(y.meals), MIN(y.water_l)\nFROM loops l JOIN yields y ON l.loop_id = y.loop_id\nWHERE l.active GROUP BY l.loop\nHAVING MIN(y.meals) >= 6 AND MIN(y.water_l) >= 12\nORDER BY MIN(y.meals) DESC, l.loop LIMIT 1;"
+    }
+  ],
+  "frames": {
+    "valley":[["valley","brown","reyes"]],
+    "landing":[["descent","brown"],["steps","chen","miller"]],
+    "sheltered":[["night","kim","nova"]],
+    "storm":[["night","reyes","chen"]],
+    "sprout":[["seed","reyes"]],
+    "home":[["dawn","chen","morgan"],["earth","nova","player"]]
+  }
+}

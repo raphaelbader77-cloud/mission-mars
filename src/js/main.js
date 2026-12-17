@@ -1,3 +1,5 @@
+import {surfaceLessons, surfaceFrames, surfaceText} from "./surface-course.js";
+import {tour as surfaceTour} from "./surface-view.js";
 import { engineeringSolution } from "./engineering-help.js";
 import * as trip from "./transit-view.js";
 import {lessons,gates} from "./transit-course.js";
@@ -62,6 +64,7 @@ function crewReport() {
     ?? reports[mask & 1 ? 1 : 0];
 }
 const drafts = new Map();
+const activeLesson = () => (state.transit.chapter ? surfaceLessons : lessons)[state.transit.slot];
 const mission = () => missions[state.current - 1];
 const inFilm = () => ["brief", "film", "replay"].includes(screen);
 let ready;
@@ -168,7 +171,7 @@ function renderResult() {
 }
 function renderHints() {
   if(screen==="transit"){
-    const m=lessons[state.transit.slot];
+    const m=activeLesson();
     showHints(m.hints,hints,m.sql,m.focus);
     return;
   }
@@ -247,14 +250,14 @@ function refreshWorkbench() {
   }
   document.querySelector('[data-act="eng-run"]').disabled=state.engineering.passed;
 }
-const transitKey = () => (state.practice ? "practice-" : "transit-") + state.transit.mission;
+const transitKey = () => (state.practice ? "practice-" : "transit-") + (state.transit.chapter??3)+"-"+state.transit.mission;
 function clearTrip() {
   for (const key of drafts.keys()) if (/^(practice|transit)-/.test(key)) drafts.delete(key);
   hints = 0;
   hintMission = null;
 }
 function flightTour() {
-  startTour({ steps: trip.introSteps, nova: true });
+  startTour({ steps: state.transit.chapter ? surfaceTour : trip.introSteps, nova: true });
 }
 function resume() {
   if(state.transit){
@@ -306,7 +309,7 @@ async function handler(action, el) {
       const current = state.transit??state.engineering;
       const target = action === "dev-jump"
         ? { chapter: Number(el.dataset.chapter), mission: Number(el.dataset.mission) }
-        : { chapter: state.transit?3:current ? 2 : 1, mission: current?.mission ?? state.current };
+        : { chapter: state.transit?(state.transit.chapter??3):current ? 2 : 1, mission: current?.mission ?? state.current };
       await send("dev-jump", target);
       drafts.clear();
       hintMission = null;
@@ -317,8 +320,8 @@ async function handler(action, el) {
       const origin = replay?.origin ?? screen;
       closeModal();
       replay = { origin, frame: 0, milestone: 0 };
-      if(el.dataset.chapter==="3"){
-        replay.scene="opening";screen="transit-film";paint();return;
+      if(Number(el.dataset.chapter)>=3){
+        replay.scene=({3:"opening",4:"valley",5:"storm"})[el.dataset.chapter];screen="transit-film";paint();return;
       }
       screen = el.dataset.chapter === "1" ? "replay" : "engineering-replay";
       paint();
@@ -346,6 +349,13 @@ async function handler(action, el) {
     }
   }
   switch (action) {
+    case "surface-enter":
+      await ensure();
+      if (state.practice) await send("practice-end");
+      if (state.surface?.chapter !== Number(el.dataset.chapter))
+        await send(action, Number(el.dataset.chapter));
+      resume();
+      break;
     case "transit-start":
       await ensure();
       if (state.practice) await send("practice-end");
@@ -356,7 +366,7 @@ async function handler(action, el) {
       flightTour();
       break;
     case "transit-replay":
-      if (!state.transit?.seen.includes(el.dataset.gate)) break;
+      if (![state.orbit,state.surface].some(s=>s?.seen.includes(el.dataset.gate))) break;
       closeModal();
       replay = { scene: el.dataset.gate, origin: replay?.origin ?? screen, frame: 0 };
       screen = "transit-film";
@@ -370,7 +380,7 @@ async function handler(action, el) {
       ];
       if (replay) {
         if (move === "back") replay.frame--;
-        else if (move === "skip" || ++replay.frame === gates[replay.scene].length) {
+        else if (move === "skip" || ++replay.frame === (surfaceFrames[replay.scene]??gates[replay.scene]).length) {
           screen = replay.origin;
           replay = null;
         }
@@ -379,14 +389,14 @@ async function handler(action, el) {
         const scene = state.transit.scene;
         await send("transit-scene", move);
         resume();
-        if (screen === "transit" && scene === "opening") flightTour();
+        if (screen === "transit" && ["opening","valley","storm"].includes(scene)) flightTour();
         if (screen === "transit" && ["departure", "approach"].includes(scene))
           $("deck").classList.add("pulse");
       }
       break;
     }
     case "transit-next": {
-      await send("transit-next", lessons[state.transit.slot].id);
+      await send("transit-next", activeLesson().id);
       resume();
       break;
     }
@@ -430,6 +440,11 @@ async function handler(action, el) {
       );
       break;
     case "transit-restart-prompt":
+      if (state.transit.chapter) {
+        const restart = surfaceText("restart"+state.transit.chapter);
+        confirmPanel(restart, surfaceText("resetMars"), "transit-restart", restart);
+        break;
+      }
       confirmPanel(
         trip.label("restartTitle"),
         trip.label("confirm"),
@@ -445,6 +460,7 @@ async function handler(action, el) {
       hints = 0;
       resume();
       break;
+    case "surface-practice":
     case "transit-practice":
       if (state.practice) await send("practice-end");
       practiceOrigin = {
@@ -454,7 +470,7 @@ async function handler(action, el) {
         output,
         open: $("instruments")?.hidden === false,
       };
-      await send(action, Number(el.dataset.mission));
+      await send(action, action==="surface-practice" ? {chapter:Number(el.dataset.chapter),mission:Number(el.dataset.mission)} : Number(el.dataset.mission));
       drafts.delete(transitKey());
       hints = 0;
       resume();
@@ -625,8 +641,11 @@ async function handler(action, el) {
         visible.push("spacecraft");
         const flight = await send("inspect");
         const yard = visible.map(table=>({table,columns:engineeringFields[table],rows:rows[table]}));
-        if (screen === "transit")
-          tablesOverview(await send("transit-inspect"), [...flight, ...yard]);
+        if (screen === "transit") {
+          const tables=await send("transit-inspect");
+          const orbit=state.transit.chapter ? await send("orbit-archive") : [];
+          tablesOverview(tables.filter(t=>!t.archived),[...flight,...yard,...orbit,...tables.filter(t=>t.archived)]);
+        }
         else
           tablesOverview(yard, flight);
       } else {

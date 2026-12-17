@@ -26,3 +26,7 @@ Die kurzen Klangeffekte entstehen im Browser mit einfachen Wellenformen. Der vol
 
 Quellen und weitere Lizenzinformationen: [Pyodide](https://github.com/pyodide/pyodide), [CPython](https://github.com/python/cpython), [PGlite](https://github.com/electric-sql/pglite), [PostgreSQL](https://www.postgresql.org/about/licence/), [CodeMirror](https://codemirror.net/), [pgsql-ast-parser](https://github.com/oguimbal/pgsql-ast-parser), [Fontsource](https://fontsource.org/) und [W3Schools SQL](https://www.w3schools.com/sql/).
 
+
+## Marsoberfläche
+
+Die sechs neuen Pixel-Art-Bilder unter `public/art/surface/` wurden für Mission Mars mit OpenAI-Bildgenerierung als zusammengehörige Szenen erstellt und einzeln als WebP mit 512 × 288 Pixeln exportiert. Sie zeigen das Tal aus dem Orbit, den Abstieg, die ersten Schritte, die Basis bei Nacht, einen Keimling und die Kolonie. Der letzte Funkspruch wechselt zurück zum ARES-Zentrum aus dem ersten Kapitel (`film-hq.png`). Musik und Effekte laufen über das bestehende lokale Audiosystem.

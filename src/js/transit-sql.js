@@ -126,6 +126,20 @@ const only = (obj, keys) =>
 const safeName = (name) =>
   check(typeof name === "string" && /^[a-zA-Z_][a-zA-Z_0-9]{0,62}$/.test(name));
 export function analyseTransit(input, mission) {
+  const tables = Object.fromEntries(
+    openLogs(mission).map((k) => [k, logs[k][1].split(" ")]),
+  );
+  return analyseReport(input, tables);
+}
+
+// Share the expression whitelist. Additional sources and the single permitted
+// write are opt-in, so an older flight log never gains new SQL privileges.
+export function analyseReport(
+  input,
+  tables,
+  linked = false,
+  allowUpdate = false,
+) {
   check(typeof input === "string" && input.length <= 3500);
   let list;
   try {
@@ -134,28 +148,66 @@ export function analyseTransit(input, mission) {
     throw new Error("syntax");
   }
   const s = list[0];
-  check(list.length === 1 && s.type === "select" && s.from?.length === 1);
+  check(list.length === 1);
+  if (allowUpdate && s.type === "update") {
+    only(s, "type table sets where");
+    only(s.table, "name alias");
+    check(s.table.name === "loops" && s.sets.length === 1 && s.where);
+    const set = s.sets[0];
+    only(set, "column value");
+    only(set.column, "name");
+    check(
+      set.column.name === "active" &&
+        set.value.type === "boolean" &&
+        set.value.value,
+    );
+    if (s.table.alias) safeName(s.table.alias);
+    // Validate the WHERE tree under the same rules as a one-table report.
+    analyseReport(
+      toSql.statement({
+        type: "select",
+        columns: [{ expr: { type: "ref", name: "active" } }],
+        from: [{ type: "table", name: s.table }],
+        where: s.where,
+      }),
+      { loops: tables.loops },
+    );
+    return { sql: toSql.statement(s), write: true };
+  }
+  check(
+    s.type === "select" &&
+      s.from?.length >= 1 &&
+      s.from.length <= (linked ? 2 : 1),
+  );
   only(s, "type from columns distinct where groupBy having orderBy limit");
   check([undefined, "all", "distinct"].includes(s.distinct));
-  const source = s.from[0];
-  only(source, "type name");
-  check(source.type === "table");
-  only(source.name, "name alias");
-  const { name, alias } = source.name;
-  check(openLogs(mission).includes(name));
-  if (alias) safeName(alias);
-  const fields = logs[name][1].split(" ");
+  const aliases = new Map();
+  for (const [i, source] of s.from.entries()) {
+    only(source, i ? "type name join" : "type name");
+    check(source.type === "table");
+    only(source.name, "name alias");
+    const { name, alias } = source.name;
+    check(Object.hasOwn(tables, name));
+    if (alias) safeName(alias);
+    aliases.set(alias ?? name, tables[name]);
+  }
+  const name = s.from[0].name.name;
+  const fields = [...aliases.values()].flat();
   function ref(e, star = false, output = false) {
     only(e, "type name table");
     check(e.type === "ref");
     if (e.table) {
       only(e.table, "name");
-      check(e.table.name === (alias ?? name), "fields");
+      check(aliases.has(e.table.name), "fields");
     }
     if (e.name === "*") check(star);
     else {
       safeName(e.name);
-      check(fields.includes(e.name) || (output && !e.table), "fields");
+      check(
+        (e.table ? aliases.get(e.table.name) : fields).includes(e.name) ||
+          (output && !e.table),
+        "fields",
+      );
     }
     return e.name;
   }
@@ -201,6 +253,17 @@ export function analyseTransit(input, mission) {
     );
     args.forEach((a) => predicate(a, group, depth + 1));
   }
+  if (s.from.length === 2) {
+    const j = s.from[1].join;
+    only(j, "type on using");
+    check(["INNER JOIN", "LEFT JOIN", "RIGHT JOIN"].includes(j.type));
+    if (j.on) predicate(j.on, false);
+    else {
+      check(j.using?.length === 1);
+      only(j.using[0], "name");
+      safeName(j.using[0].name);
+    }
+  }
   if (s.where) predicate(s.where, false);
   if (s.having) predicate(s.having, true);
   const labels = new Map();
@@ -241,7 +304,7 @@ export function analyseTransit(input, mission) {
   };
 }
 const numeric = [20, 21, 23, 1700];
-const options = {
+export const options = {
   rowMode: "array",
   parsers: Object.fromEntries(numeric.map((oid) => [oid, String])),
 };

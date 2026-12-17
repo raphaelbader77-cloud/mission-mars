@@ -1,6 +1,6 @@
 # Mission Mars
 
-Mission Mars ist ein SQL-Adventure auf Englisch und Deutsch für den Informatikunterricht und ein Projekt von zwei Schülern eines Schweizer Gymnasiums. Im Jahr 2187 sind grosse Teile der Erde durch Umweltverschmutzung unbewohnbar geworden. Als Mission Systems Officer wählst du mit NOVA fünf weitere Personen aus 25 Bewerbungen für die erste dauerhafte Marskolonie von Project ARES aus. Kapitel 1 enthält eine interaktive Einführung und neun Aufgaben mit echten PostgreSQL-Abfragen. In Kapitel 2 baust du mit Alex Chen in zwölf weiteren Missionen das Raumschiff. In Kapitel 3 bringst du ARES in sieben Missionen bis in die Marsumlaufbahn.
+Mission Mars ist ein SQL-Adventure auf Englisch und Deutsch für den Informatikunterricht und ein Projekt von zwei Schülern eines Schweizer Gymnasiums. Im Jahr 2187 sind grosse Teile der Erde durch Umweltverschmutzung unbewohnbar geworden. Als Mission Systems Officer wählst du mit NOVA fünf weitere Personen aus 25 Bewerbungen für die erste dauerhafte Marskolonie von Project ARES aus. Kapitel 1 enthält eine interaktive Einführung und neun Aufgaben mit echten PostgreSQL-Abfragen. In Kapitel 2 baust du mit Alex Chen in zwölf weiteren Missionen das Raumschiff. In Kapitel 3 bringst du ARES in sieben Missionen bis in die Marsumlaufbahn. In den letzten neun Missionen landest du auf dem Mars und sicherst die Versorgung der Kolonie.
 
 ## Sofort spielen
 
@@ -39,7 +39,13 @@ Nach der bestätigten Startfreigabe wählst du **Kapitel 3 starten**. Du ordnest
 - **Flugdeck** zeigt den aktuellen Bericht, die Flugroute und die bestätigten Bordsysteme. Frühere Berichte lassen sich aufklappen.
 - **Tabellenübersicht** erklärt Felder, Einheiten und englische Datenbankwerte. Das **SQL-Handbuch** zeigt separate Beispiele für Sortierung, Zeilenbegrenzung, Aggregatfunktionen und Gruppenfilter.
 - **Überspringen** schliesst die aktuelle Filmsequenz ab. Freie Missionssprünge gibt es ausschliesslich im Entwicklermodus. In der regulären Missionsauswahl kannst du abgeschlossene Flugaufträge separat üben.
-- **Missionsstand wiederherstellen** führt zum ersten Bericht der aktiven Mission zurück. Ein Neustart von Kapitel 3 bewahrt Crew und Schiff. Die Ankunft schaltet die Landung noch nicht frei.
+- **Missionsstand wiederherstellen** führt zum ersten Bericht der aktiven Mission zurück. Ein Neustart von Kapitel 3 bewahrt Crew und Schiff. Die Ankunft schaltet die Landung frei.
+
+## Der rote Planet und Ein neuer Anfang
+
+In Kapitel 4 verknüpfst du die Karte mit Messungen der Sonde, wählst einen Landeplatz und findest eine Unterkunft für alle sechs Crewmitglieder. Fünf Missionen führen von Primär- und Fremdschlüsseln über `INNER JOIN`, `ON` und `AS` zu `LEFT JOIN`, `IS NULL` und gruppierten Frachtberichten. Die Bodenstation zeigt deine bisherigen Ergebnisse an.
+
+Kapitel 5 verbindet vier Aufgaben. Du verteilst die Nachtwache, prüfst die Batteriereserve und gibst geeignete Wasserkreisläufe für Tests frei. Die letzte Entscheidung berücksichtigt den Ertrag selbst am schlechtesten Tag. Du brauchst dafür keine neue Syntax. Die Kapitel enden mit einer Rückmeldung an die Erde.
 
 ## Bedienung
 
@@ -49,7 +55,7 @@ Nach der bestätigten Startfreigabe wählst du **Kapitel 3 starten**. Du ordnest
 | Leeren oder neu beginnen | **Clear** leert den Editor. **Reset Query** setzt zusätzlich Hinweise und Rückmeldung der Aufgabe zurück. |
 | Filmszenen | **Next** und **Back** blättern durch die Einleitung. **Settings** bietet Wiederholungen der Einleitung, der Tour und bereits gesehener Übertragungen. Die Musiklautstärke ist separat regelbar. |
 | Hinweise | NOVA gibt drei freiwillige Hinweise zum aktuellen Auftragsschritt. Nach dem dritten Hinweis kannst du auch in den Abschlussmissionen eine Musterlösung aufklappen. Die Abfrage schreibst und startest du selbst. Bei Bauaufträgen passt sich die Lösung an die vorhandenen Teile an. |
-| Tabelle untersuchen | **Tables Overview** öffnet in allen drei Kapiteln die freigeschalteten Tabellen. Unter **Earlier chapters** bleiben die Daten früherer Kapitel zum Nachschlagen erhalten. Eine Tabelle aufklappen für die Datensätze, **Column information** für Feldtypen und Schlüssel. |
+| Tabelle untersuchen | **Tables Overview** öffnet in allen fünf Kapiteln die freigeschalteten Tabellen. Unter **Earlier chapters** bleiben die Daten früherer Kapitel zum Nachschlagen erhalten. Eine Tabelle aufklappen für die Datensätze, **Column information** für Feldtypen und Schlüssel. |
 | Themen nachschlagen | Die aufklappbare Lernhilfe unter dem Ziel erklärt die aktuelle Aufgabe an einem anderen Beispiel. **SQL Guide** oben öffnet das ganze Handbuch. |
 | Aufgabe wiederholen | **Chapter Selection** bzw. **Mission directory**, danach eine abgeschlossene Aufgabe auswählen |
 | Besatzung | Nach Mission 9 sind alle vier Rollen besetzt. Die Tabelle crew enthält jetzt die fünf gewählten Personen und den Spieler. |
@@ -81,7 +87,7 @@ Auf Linux lassen sich fehlende Systembibliotheken mit `npx playwright install --
 
 ## Entwicklermodus zum Spieltesten
 
-Mit `npm run dev:playtest` öffnet sich die Entwicklungsfassung. **DEV MODE** oben im Spiel öffnet die Auswahl für drei Kapitel und alle 28 Missionen. Ein Missionsname lädt den Anfang dieses Auftrags. **Restart current mission** verwirft den aktuellen Versuch. Die drei **Replay chapter … introduction**-Schaltflächen spielen das jeweilige Intro ab und kehren anschliessend zum vorherigen Bildschirm zurück. [Missionsauswahl auf dem Smartphone](docs/screenshots/developer-mission-picker.webp)
+Mit `npm run dev:playtest` öffnet sich die Entwicklungsfassung. **DEV MODE** oben im Spiel öffnet die Auswahl für fünf Kapitel und alle 37 Missionen. Ein Missionsname lädt den Anfang dieses Auftrags. **Restart current mission** verwirft den aktuellen Versuch. Die fünf **Replay chapter … introduction**-Schaltflächen spielen das jeweilige Intro ab und kehren anschliessend zum vorherigen Bildschirm zurück. [Missionsauswahl auf dem Smartphone](docs/screenshots/developer-mission-picker.webp)
 
 **Exit Developer Mode** wechselt zum regulären Spielstand. Die normale Spieladresse öffnet bei jedem Aufruf den Entwicklermodus. Testfortschritt, Datenbanksperre und Exporte sind getrennt. **Reset playtest save** leert nur den Testspielstand.
 
@@ -132,15 +138,15 @@ Ein Beispiel aus Mission 6 zeigt den Unterschied zwischen einer passenden Person
 
 Vite bündelt JavaScript, CSS und CodeMirror. Im Browser-Worker führt Pyodide die Python-Spielregeln aus. PGlite führt PostgreSQL-Abfragen aus und speichert den Fortschritt in IndexedDB. Der Hoster liefert ausschliesslich statische Dateien aus. Bilder, Schriften und beide WebAssembly-Laufzeiten kommen von derselben Website. Links zu W3Schools sind freiwillige Vertiefungen.
 
-Spielstände sind pro Browserprofil, Website und Installationspfad getrennt. Der Export enthält Fortschritt, bestätigte Crew-IDs und Einstellungen sowie die Version des unveränderlichen Kapitel-1-Datensatzes. Die restliche Crew und der Lernverlauf sind daraus eindeutig rekonstruierbar. Mit dem Start von Kapitel 3 enthält Version 5 zusätzlich das Flugprotokoll. Gespeicherte Berichte werden beim Import erneut geprüft. Nicht gesendete SQL-Entwürfe bleiben innerhalb der geöffneten Seite erhalten.
+Spielstände sind pro Browserprofil, Website und Installationspfad getrennt. Der Export enthält Fortschritt, bestätigte Crew-IDs und Einstellungen sowie die Version des unveränderlichen Kapitel-1-Datensatzes. Die restliche Crew und der Lernverlauf sind daraus eindeutig rekonstruierbar. Mit dem Start von Kapitel 3 enthält Version 5 zusätzlich das Flugprotokoll. Ab der Landung enthält Version 6 zusätzlich die Berichte, Filmschritte und die Freigabe der Wasserkreisläufe. Beim Import werden die Befehle erneut ausgeführt und geprüft. Nicht gesendete SQL-Entwürfe bleiben innerhalb der geöffneten Seite erhalten.
 
 ## Veröffentlichung und Zusammenarbeit
 
 Entwickelt auf einem Branch und öffnet einen Pull Request gegen `main`. Der Workflow **Mission Mars on GitHub Pages** prüft Pull Requests mit Python, Node.js und Chromium. Bei einem Push auf `main` veröffentlicht er während der Entwicklungsphase `dist-playtest/` nach erfolgreichen Prüfungen. Unter **Settings → Pages → Build and deployment → Source** muss dafür **GitHub Actions** ausgewählt sein. [Team und Veröffentlichung](docs/TEAM-UND-PAGES.md)
 
-## Grenzen und nächster Meilenstein
+## Grenzen
 
-Kapitel 4 und 5 sind geplant. Kapitel 1 unterstützt eine einzelne lesende SELECT-Abfrage mit Spalten, Vergleichen und Filtern. Komplexere PostgreSQL-Ausdrücke können ausserhalb dieser Lernsprache liegen. Zwei Testdatenmengen erkennen viele zufällige Treffer, sind aber kein mathematischer Beweis für beliebige SQL-Abfragen. Pro Spielstand kann ein Tab gleichzeitig schreiben. Löschen der Browserdaten entfernt die lokale Datenbank.
+Kapitel 1 unterstützt eine einzelne lesende SELECT-Abfrage mit Spalten, Vergleichen und Filtern. Komplexere PostgreSQL-Ausdrücke können ausserhalb dieser Lernsprache liegen. Zwei Testdatenmengen erkennen viele zufällige Treffer, sind aber kein mathematischer Beweis für beliebige SQL-Abfragen. Pro Spielstand kann ein Tab gleichzeitig schreiben. Löschen der Browserdaten entfernt die lokale Datenbank.
 
 Die beiden WASM-Laufzeiten benötigen auf schwächeren Geräten Zeit und Speicher. [Tests](docs/TESTS.md) · [Prototyp und Messwerte](prototype/README.md)
 

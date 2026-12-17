@@ -8,16 +8,14 @@ const button = (p, a) => p.locator(`[data-act="${a}"]:visible`).last();
 const click = (p, a) => button(p, a).click({ timeout: 30000 });
 async function upload(p, data, valid = true) {
   await click(p, "settings");
-  await p
-    .locator("#file")
-    .setInputFiles(
-      {
-        name: "flight.json",
-        mimeType: "application/json",
-        buffer: Buffer.from(JSON.stringify(data)),
-      },
-      { timeout: 30000 },
-    );
+  await p.locator("#file").setInputFiles(
+    {
+      name: "flight.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(JSON.stringify(data)),
+    },
+    { timeout: 30000 },
+  );
   await click(p, "confirm-import");
   if (valid)
     await expect(p.locator("#dialog")).not.toBeVisible({ timeout: 30000 });
@@ -143,7 +141,10 @@ test("v5 recovery, isolated practice, mobile deck, reset and tamper rejection", 
   ).toHaveCount(31);
   await click(p, "close");
   for (let n = 0; n < 3; n++) await click(p, "hint");
-  await expect(p.locator("#worked-example details")).not.toHaveAttribute("open", "");
+  await expect(p.locator("#worked-example details")).not.toHaveAttribute(
+    "open",
+    "",
+  );
   await p.locator("#worked-example summary").click();
   await expect(p.locator("#worked-example pre")).toHaveText(lessons[7].sql);
   await expect(p.locator(".signal-rules li")).toHaveCount(3);
@@ -220,5 +221,94 @@ test("v5 recovery, isolated practice, mobile deck, reset and tamper rejection", 
   expect(reset.engineering).toEqual(initial.engineering);
   expect(reset.state.crew_ids).toEqual([1, 2, 4, 6, 11]);
   expect(reset.transit.events).toHaveLength(2);
+  expect(errors).toEqual([]);
+});
+
+test("surface saves, practice, language changes and mobile recovery", async ({
+  page: p,
+}, info) => {
+  test.setTimeout(150000);
+  const errors = [];
+  p.on("pageerror", (e) => errors.push(e.message));
+  const { surfaceLessons } = await import("../src/js/surface-course.js");
+  const launch = missionCheckpoint(
+    { ...ready, roster: "ares-25-v2" },
+    { chapter: 5, mission: 3 },
+  );
+  await p.goto("./");
+  await click(p, "chapters");
+  await expect(
+    p.getByRole("dialog", { name: "Chapter Selection" }),
+  ).toBeVisible({ timeout: 45000 });
+  await expect(p.locator('[data-act="surface-enter"]:disabled')).toHaveCount(2);
+  await click(p, "close");
+  await upload(p, launch);
+  await click(p, "continue");
+  const initial = await save(p);
+  expect(initial.version).toBe(6);
+  await run(p, "UPDATE loops SET active=TRUE WHERE sealed");
+  await expect(p.locator("#result .retry")).toBeVisible();
+  expect(await save(p)).toEqual(initial);
+  await run(p, surfaceLessons[7].sql);
+  await expect(p.locator("#result .pass")).toBeVisible();
+  await click(p, "transit-next");
+  await expect(p.locator(".transit-film")).toHaveAttribute(
+    "data-frame",
+    "sprout-0",
+  );
+  await reload(p);
+  await expect(p.locator(".transit-film")).toHaveAttribute(
+    "data-frame",
+    "sprout-0",
+  );
+  await click(p, "transit-skip");
+  await expect(p.locator(".transit-head")).toContainText(
+    "A place for the next crew",
+  );
+  const original = await save(p);
+  const tampered = structuredClone(original);
+  tampered.surface.events.find((e) => e[0] === "pass" && e[1] === "prime")[2] =
+    "UPDATE loops SET active=TRUE WHERE sealed";
+  await upload(p, tampered, false);
+  expect(await save(p)).toEqual(original);
+  await click(p, "chapters");
+  await p
+    .locator(
+      '[data-act="surface-practice"][data-chapter="5"][data-mission="3"]',
+    )
+    .click();
+  await expect(p.locator(".transit-head")).toContainText("Water in the pipes");
+  await run(p, surfaceLessons[7].sql);
+  await expect(p.locator("#result .pass")).toBeVisible();
+  await click(p, "practice-end");
+  await expect(p.locator(".transit-head")).toContainText(
+    "A place for the next crew",
+  );
+  expect(await save(p)).toEqual(original);
+  await p.locator(".cm-content").fill("SELECT loop");
+  await p.locator("header select").selectOption("de");
+  await expect(p.locator(".cm-content")).toHaveText("SELECT loop");
+  await expect(p.locator(".lesson summary")).toContainText("Lernhilfe");
+  await expect(p.locator(".lesson summary")).toContainText("Sichere Ernte");
+  await click(p, "deck");
+  for (const width of [360, 390, 768]) {
+    await p.setViewportSize({ width, height: 840 });
+    expect(
+      await p.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+  }
+  await p.screenshot({
+    path: info.outputPath("mobile-colony.png"),
+    fullPage: true,
+  });
+  await click(p, "transit-restart-prompt");
+  await click(p, "transit-restart");
+  await expect(p.locator(".transit-film")).toHaveAttribute(
+    "data-frame",
+    "storm-0",
+  );
+  await upload(p, original);
+  await click(p, "continue");
+  await expect(p.locator("#instruction")).toContainText("Kreislauf");
   expect(errors).toEqual([]);
 });

@@ -12,13 +12,17 @@ import transitSource from "../python/transit.py?raw";
 import { TransitSession } from "./transit-session.js";
 import { grade, seedTransit } from "./transit-sql.js";
 
+import surfaceSource from "../python/surface.py?raw";
+import { SurfaceSession } from "./surface-session.js";
+
+let surface;
 let transit,
   practice,
   crewPractice,
   reviewed = false;
 let engine, database, engineering, playtest, hasBackup;
 const flightSave = (save) =>
-  [4, 5].includes(save?.version)
+  [4, 5, 6].includes(save?.version)
     ? {
         format: save.format,
         roster: save.roster,
@@ -26,10 +30,14 @@ const flightSave = (save) =>
         state: save.state,
       }
     : save;
-function combined(flight, session, trip = transit) {
+function combined(flight, session, trip = transit, ground = surface) {
   if (!session.state) return flight;
   const save = { ...flight, version: 4, engineering: session.events };
-  return trip?.state ? { ...save, version: 5, transit: trip.pack() } : save;
+  if (!trip?.state) return save;
+  const orbit = { ...save, version: 5, transit: trip.pack() };
+  return ground?.state
+    ? { ...orbit, version: 6, surface: ground.pack() }
+    : orbit;
 }
 async function prepareReview() {
   if (!reviewed) {
@@ -125,9 +133,17 @@ async function boot({ base, slot, playtest: requested }) {
     }
     return JSON.parse(decide(JSON.stringify(args)));
   });
+  let surfaceRules;
+  surface = new SurfaceSession((...args) => {
+    if (!surfaceRules) {
+      py.runPython(surfaceSource);
+      surfaceRules = py.globals.get("surface_decision");
+    }
+    return JSON.parse(surfaceRules(JSON.stringify(args)));
+  });
   const flight = await call("status");
-  if ([4, 5].includes(saved?.version)) {
-    const checked = saved.version === 5 ? await review(saved.transit) : null;
+  if ([4, 5, 6].includes(saved?.version)) {
+    const checked = saved.version >= 5 ? await review(saved.transit) : null;
     requireCrew(flight);
     await database.commit(async (tx) => {
       await engineering.restore(tx, saved.engineering);
@@ -141,6 +157,8 @@ async function boot({ base, slot, playtest: requested }) {
           saved.transit,
           checked,
         );
+      if (saved.version === 6)
+        await surface.restore(tx, transit.state, saved.surface);
       await saveRestored(tx, saved, combined(flight.save, engineering));
     });
   } else if (
@@ -156,7 +174,11 @@ async function call(action, value) {
 }
 function present(flight) {
   flight.state.engineering = engineering.view();
-  flight.state.transit = (practice ?? transit).view();
+  flight.state.orbit = transit.view();
+  flight.state.surface = surface.view();
+  flight.state.transit = practice
+    ? practice.view()
+    : (surface.view() ?? transit.view());
   flight.state.practice = Boolean(practice || crewPractice);
   flight.state.hasBackup = hasBackup;
   return flight;
@@ -192,6 +214,74 @@ async function execute(action, value) {
   if (action === "practice-end") {
     practice = crewPractice = null;
     return present(prior);
+  }
+  if (action === "orbit-archive" && transit.state?.done)
+    return { answer: await transit.inspect(database, false) };
+  if (
+    action === "surface-enter" ||
+    action === "surface-practice" ||
+    (action.startsWith("transit-") &&
+      action !== "transit-practice" &&
+      (practice ? practice instanceof SurfaceSession : surface.state))
+  ) {
+    requireCrew(prior);
+    if (!transit.state?.done) throw new Error("invalid");
+    const current = practice ?? surface;
+    if (action === "transit-inspect")
+      return { answer: await current.inspect(database) };
+    const training = action === "surface-practice";
+    const next = training
+      ? new SurfaceSession(surface.decide, true)
+      : current.fork();
+    const answer = await database.commit(async (tx) => {
+      let result;
+      if (training) {
+        const { chapter, mission } = value;
+        if (
+          practice ||
+          ![4, 5].includes(chapter) ||
+          !Number.isInteger(mission) ||
+          mission < 1 ||
+          mission > (chapter === 4 ? 5 : 4) ||
+          chapter > surface.state.chapter ||
+          (chapter === surface.state.chapter &&
+            mission >= surface.state.mission &&
+            !surface.state.done)
+        )
+          throw new Error("invalid");
+        await next.restore(
+          tx,
+          transit.state,
+          surface.checkpoint(chapter, mission),
+        );
+      } else if (action === "surface-enter" && !practice) {
+        await next.enter(tx, transit.state, value);
+      } else if (action === "transit-run") {
+        result = await next.run(tx, value);
+        if (!result.accepted) return result;
+      } else if (action === "transit-next" && !practice) next.next(value);
+      else if (action === "transit-scene" && !practice) next.scene(value);
+      else if (
+        action === "transit-restore" ||
+        (action === "transit-restart" && !practice)
+      ) {
+        const { chapter, mission } = current.state;
+        const record = current.checkpoint(
+          chapter,
+          action === "transit-restore" ? mission : null,
+        );
+        await next.restore(tx, transit.state, record);
+      } else throw new Error("invalid");
+      if (!next.practice)
+        await database.save(
+          combined(prior.save, engineering, transit, next),
+          tx,
+        );
+      return result;
+    });
+    if (next.practice) practice = next;
+    else surface = next;
+    return present({ ...prior, answer });
   }
   if (action.startsWith("transit-")) {
     requireCrew(prior);
@@ -300,7 +390,11 @@ async function execute(action, value) {
   }
   const next = engineering.fork();
   try {
-    if (action === "import" && value?.version !== 5 && value?.transit)
+    if (
+      action === "import" &&
+      ((![5, 6].includes(value?.version) && value?.transit) ||
+        (value?.version !== 6 && value?.surface))
+    )
       throw new Error("transit.invalid");
     const result = await call(
       action,
@@ -308,12 +402,13 @@ async function execute(action, value) {
     );
     if (["import", "new", "reset"].includes(action)) {
       const trip = new TransitSession(transit.decide);
+      const ground = new SurfaceSession(surface.decide);
       const checked =
-        action === "import" && value?.version === 5
+        action === "import" && [5, 6].includes(value?.version)
           ? await review(value.transit)
           : null;
       await database.commit(async (tx) => {
-        if (action === "import" && [4, 5].includes(value?.version)) {
+        if (action === "import" && [4, 5, 6].includes(value?.version)) {
           requireCrew(result);
           if (!value.engineering?.length)
             throw new Error("Missing engineering record.");
@@ -321,6 +416,8 @@ async function execute(action, value) {
           await next.upgrade(tx);
           if (checked)
             await restoreTrip(tx, result, next, trip, value.transit, checked);
+          if (value.version === 6)
+            await ground.restore(tx, trip.state, value.surface);
         } else {
           if (__MARS_PLAYTEST__ && playtest && next.state) {
             // These two schemas belong to this isolated playtest database.
@@ -331,10 +428,11 @@ async function execute(action, value) {
         await saveRestored(
           tx,
           action === "import" ? value : null,
-          combined(result.save, next, trip),
+          combined(result.save, next, trip, ground),
         );
       });
       transit = trip;
+      surface = ground;
       practice = crewPractice = null;
       engineering = next;
       hasBackup = Boolean(await database.readSave(2));
@@ -345,7 +443,11 @@ async function execute(action, value) {
     return present(result);
   } catch (error) {
     await call("import", prior.save);
-    if (action === "import" && value?.version === 5 && !database.uncertain)
+    if (
+      action === "import" &&
+      [5, 6].includes(value?.version) &&
+      !database.uncertain
+    )
       throw new Error("transit.invalid");
     throw error;
   }
