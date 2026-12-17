@@ -82,19 +82,19 @@ function surfaceCheckpoint(save,chapter,mission){
     events.push(["scene",id,last,last,true]);
   };
   for (const [i,m] of surfaceLessons.entries()) {
-    if(i===0||i===5){
+    if(i===0||i===8){
       events.push(["enter",m.chapter]);
       skip(i===0?"valley":"storm");
     }
-    if(i===(chapter===4?0:5)+mission-1)break;
+    if(i===(chapter===4?0:8)+mission-1)break;
     events.push(["pass",m.id,m.sql],["next",m.id]);
-    const gate={1:"landing",4:"sheltered",7:"sprout"}[i];
+    const gate={1:"landing",5:"workshop",7:"sheltered",11:"sprout"}[i];
     if(gate)skip(gate);
   }
-  return {...transitCheckpoint(save,8),version:6,surface:{version:"surface-v1",events}};
+  return {...transitCheckpoint(save,8),version:6,surface:{version:"surface-v2",events}};
 }
 export function missionCheckpoint(previous, { chapter, mission }) {
-  const total = chapter === 1 ? flight.length : chapter === 2 ? yard.missions.length : chapter===3 ? 7 : chapter===4 ? 5 : chapter===5 ? 4 : 0;
+  const total = chapter === 1 ? flight.length : chapter === 2 ? yard.missions.length : chapter===3 ? 7 : [4,5].includes(chapter) ? 8 : 0;
   if (!Number.isInteger(mission) || mission < 1 || mission > total)
     throw new Error("Choose a playable chapter and mission.");
   const inYard = chapter >= 2;

@@ -82,7 +82,7 @@ export function engineeringEnd() {
 }
 const heading = (name, side = "") =>
   `<div class="paneltitle"><strong>${name}</strong><small>${side}</small></div>`;
-function station(s) {
+export function station(s) {
   const tray = s.rows.crafting;
   const stock = Object.fromEntries(
     s.rows.inventory.map((r) => [r.material, r.quantity]),

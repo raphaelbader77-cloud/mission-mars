@@ -1,3 +1,4 @@
+import { manufacture, openWorkshop, trayInsert } from "./surface-workshop.js";
 import data from "../../content/surface-data.json" with { type: "json" };
 import { surfaceLessons as lessons, surfaceFrames } from "./surface-course.js";
 import { analyseReport, matches, options, tuples } from "./transit-sql.js";
@@ -5,7 +6,40 @@ import { analyseReport, matches, options, tuples } from "./transit-sql.js";
 const ensure = (ok) => {
   if (!ok) throw new Error("invalid");
 };
-const version = "surface-v1";
+const version = "surface-v2";
+
+// Rebuild the extra prerequisites only for milestones already solved on v1.
+// A player still working on one of those milestones gets the new missions first.
+function migrate(record) {
+  ensure(
+    Array.isArray(record.events) &&
+      record.events.length <= 26 &&
+      Object.keys(record).length === 2,
+  );
+  const events = [];
+  const added = { shelter: [4, 5, 6], prime: [10], harvest: [12, 13, 14] };
+  for (const event of record.events) {
+    ensure(Array.isArray(event));
+    const [op, id] = event;
+    ensure(
+      op !== "stage" &&
+        id !== "workshop" &&
+        ![4, 5, 6, 10, 12, 13, 14].some((i) => lessons[i].id === id),
+    );
+    if (op === "pass" && Object.hasOwn(added, id)) {
+      for (const slot of added[id]) {
+        const lesson = lessons[slot];
+        events.push(["pass", lesson.id, lesson.sql], ["next", lesson.id]);
+        if (slot === 5) events.push(["scene", "workshop", 0, 0, true]);
+      }
+    }
+    if (op === "scene" && id === "home" && event[4] === true) {
+      ensure(event.length === 5 && event[2] === 1 && event[3] === 1);
+      events.push(["scene", "home", 4, 4, true]);
+    } else events.push(event);
+  }
+  return { version, events };
+}
 const visible = (slot) =>
   Object.keys(data.tables).filter((k) => data.tables[k][0] <= slot);
 const schemaNames = (practice) =>
@@ -74,14 +108,14 @@ const fields = Object.fromEntries(
 );
 
 // Both schemas and the save share one transaction. A failed probe also undoes
-// a live write. A trial is the only write, all other lessons are read-only.
+// a live write. Only the trial report can update the water circuits.
 export async function gradeSurface(tx, slot, input, practice = false) {
   const tables = Object.fromEntries(
     visible(slot)
-      .filter((k) => slot < 5 || data.tables[k][0] >= 5)
+      .filter((k) => slot < 8 || data.tables[k][0] >= 8)
       .map((name) => [name, fields[name]]),
   );
-  const analyse = (sql) => analyseReport(sql, tables, true, slot === 7);
+  const analyse = (sql) => analyseReport(sql, tables, true, slot === 11);
   await tx.exec("SAVEPOINT surface_attempt");
   let result;
   try {
@@ -89,7 +123,7 @@ export async function gradeSurface(tx, slot, input, practice = false) {
       expected = analyse(lessons[slot].sql);
     await tx.exec("SET LOCAL statement_timeout='1500ms'");
     for (const [i, schema] of schemaNames(practice).entries()) {
-      if (i === 2 && ![1, 4, 7, 8].includes(slot)) continue;
+      if (i === 2 && ![1, 7, 11, 15].includes(slot)) continue;
       await setSchema(tx, schema);
       let a, b;
       if (actual.write) {
@@ -175,7 +209,7 @@ export class SurfaceSession {
         table,
         columns: cols[table],
         rows,
-        archived: this.state.chapter === 5 && data.tables[table][0] < 5,
+        archived: this.state.chapter === 5 && data.tables[table][0] < 8,
       });
     }
     return output;
@@ -206,18 +240,41 @@ export class SurfaceSession {
   async run(tx, sql) {
     const s = this.state;
     ensure(!s.scene && !s.done && !s.passed);
-    const answer = await gradeSurface(tx, s.slot, sql, this.practice);
+    const lesson = lessons[s.slot];
+    const [schema] = schemaNames(this.practice);
+    let answer;
+    if (lesson.product) {
+      await setSchema(tx, schema);
+      answer = await manufacture(tx, lesson, sql, (rows) =>
+        this.decide(s, "match", rows),
+      );
+    } else {
+      answer = await gradeSurface(tx, s.slot, sql, this.practice);
+      if (lesson.id === "recover" && answer.accepted) {
+        await setSchema(tx, schema);
+        answer.rows = await openWorkshop(tx, answer.preview);
+      }
+    }
+    if (answer.rows) {
+      this.state = { ...s, rows: answer.rows };
+      delete answer.rows;
+    }
+    if (answer.partial) {
+      if (this.events.at(-1)?.[0] === "stage") this.events.pop();
+      const tray = this.state.rows.crafting;
+      if (tray.length) this.events.push(["stage", lesson.id, trayInsert(tray)]);
+    }
     if (answer.accepted) {
-      this.state = this.decide(s, "pass", answer.preview);
-      this.events.push(["pass", lessons[s.slot].id, sql]);
+      this.state = this.decide(this.state, "pass", answer.preview);
+      this.events.push(["pass", lesson.id, sql]);
     }
     return answer;
   }
   checkpoint(chapter, mission) {
     const i = this.events.findIndex(([op, id]) =>
       mission
-        ? op === "pass" &&
-          id === lessons[(chapter === 4 ? 0 : 5) + mission - 1]?.id
+        ? ["pass", "stage"].includes(op) &&
+          id === lessons[(chapter === 4 ? 0 : 8) + mission - 1]?.id
         : op === "enter" && id === chapter,
     );
     ensure(
@@ -232,12 +289,13 @@ export class SurfaceSession {
     };
   }
   async restore(tx, trip, record) {
+    if (record?.version === "surface-v1") record = migrate(record);
     ensure(
       record?.version === version &&
         Object.keys(record).length === 2 &&
         Array.isArray(record.events) &&
         record.events.length > 0 &&
-        record.events.length <= 26,
+        record.events.length <= 44,
     );
     this.state = null;
     this.events = [];
@@ -246,6 +304,7 @@ export class SurfaceSession {
       const [op, id, sql] = e;
       if (op === "enter") await this.enter(tx, trip, id);
       else if (op === "scene" && e.length === 5) this.frame(e);
+      else if (op === "stage") ensure((await this.run(tx, sql)).partial);
       else if (op === "pass") ensure((await this.run(tx, sql)).accepted);
       else if (op === "next") this.next(id);
       else throw new Error("invalid");

@@ -242,7 +242,7 @@ async function execute(action, value) {
           ![4, 5].includes(chapter) ||
           !Number.isInteger(mission) ||
           mission < 1 ||
-          mission > (chapter === 4 ? 5 : 4) ||
+          mission > 8 ||
           chapter > surface.state.chapter ||
           (chapter === surface.state.chapter &&
             mission >= surface.state.mission &&
@@ -258,7 +258,7 @@ async function execute(action, value) {
         await next.enter(tx, transit.state, value);
       } else if (action === "transit-run") {
         result = await next.run(tx, value);
-        if (!result.accepted) return result;
+        if (!result.accepted && !result.partial) return result;
       } else if (action === "transit-next" && !practice) next.next(value);
       else if (action === "transit-scene" && !practice) next.scene(value);
       else if (

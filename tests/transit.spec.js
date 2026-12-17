@@ -233,7 +233,7 @@ test("surface saves, practice, language changes and mobile recovery", async ({
   const { surfaceLessons } = await import("../src/js/surface-course.js");
   const launch = missionCheckpoint(
     { ...ready, roster: "ares-25-v2" },
-    { chapter: 5, mission: 3 },
+    { chapter: 5, mission: 4 },
   );
   await p.goto("./");
   await click(p, "chapters");
@@ -249,7 +249,7 @@ test("surface saves, practice, language changes and mobile recovery", async ({
   await run(p, "UPDATE loops SET active=TRUE WHERE sealed");
   await expect(p.locator("#result .retry")).toBeVisible();
   expect(await save(p)).toEqual(initial);
-  await run(p, surfaceLessons[7].sql);
+  await run(p, surfaceLessons[11].sql);
   await expect(p.locator("#result .pass")).toBeVisible();
   await click(p, "transit-next");
   await expect(p.locator(".transit-film")).toHaveAttribute(
@@ -263,7 +263,7 @@ test("surface saves, practice, language changes and mobile recovery", async ({
   );
   await click(p, "transit-skip");
   await expect(p.locator(".transit-head")).toContainText(
-    "A place for the next crew",
+    "In the shadow of the ridge",
   );
   const original = await save(p);
   const tampered = structuredClone(original);
@@ -274,22 +274,22 @@ test("surface saves, practice, language changes and mobile recovery", async ({
   await click(p, "chapters");
   await p
     .locator(
-      '[data-act="surface-practice"][data-chapter="5"][data-mission="3"]',
+      '[data-act="surface-practice"][data-chapter="5"][data-mission="4"]',
     )
     .click();
   await expect(p.locator(".transit-head")).toContainText("Water in the pipes");
-  await run(p, surfaceLessons[7].sql);
+  await run(p, surfaceLessons[11].sql);
   await expect(p.locator("#result .pass")).toBeVisible();
   await click(p, "practice-end");
   await expect(p.locator(".transit-head")).toContainText(
-    "A place for the next crew",
+    "In the shadow of the ridge",
   );
   expect(await save(p)).toEqual(original);
   await p.locator(".cm-content").fill("SELECT loop");
   await p.locator("header select").selectOption("de");
   await expect(p.locator(".cm-content")).toHaveText("SELECT loop");
   await expect(p.locator(".lesson summary")).toContainText("Lernhilfe");
-  await expect(p.locator(".lesson summary")).toContainText("Sichere Ernte");
+  await expect(p.locator(".lesson summary")).toContainText("HAVING");
   await click(p, "deck");
   for (const width of [360, 390, 768]) {
     await p.setViewportSize({ width, height: 840 });
@@ -309,6 +309,45 @@ test("surface saves, practice, language changes and mobile recovery", async ({
   );
   await upload(p, original);
   await click(p, "continue");
-  await expect(p.locator("#instruction")).toContainText("Kreislauf");
+  await expect(p.locator("#instruction")).toContainText("Beet");
   expect(errors).toEqual([]);
+});
+
+test("Mars workshop preserves a staged tray, clears it and spends stock only once", async ({
+  page: p,
+}) => {
+  test.setTimeout(120000);
+  await p.goto("./");
+  await upload(
+    p,
+    missionCheckpoint(
+      { ...ready, roster: "ares-25-v2" },
+      { chapter: 4, mission: 6 },
+    ),
+  );
+  await click(p, "continue");
+  await run(p, "INSERT INTO crafting VALUES ('Solar Cell',1)");
+  await expect(p.locator("#station")).toContainText("Solar Cell × 1");
+  const staged = await save(p);
+  await reload(p);
+  await expect(p.locator("#station")).toContainText("Solar Cell × 1");
+  await run(p, "UPDATE inventory SET quantity=10 WHERE material='Solar Cell'");
+  await expect(p.locator("#result .retry")).toBeVisible();
+  expect(await save(p)).toEqual(staged);
+  await run(p, "DELETE FROM crafting");
+  await expect(p.locator("#station")).toContainText("Tray empty");
+  await upload(p, staged);
+  await click(p, "continue");
+  await run(p, "UPDATE crafting SET quantity=2 WHERE material='Solar Cell'");
+  await expect(p.locator("#station")).toContainText("Solar Cell × 2");
+  await run(p, "INSERT INTO crafting VALUES ('Copper',1)");
+  await expect(p.locator("#result .pass")).toBeVisible();
+  await reload(p);
+  await click(p, "inventory");
+  await expect(
+    p.locator(".stock-tile").filter({ hasText: "Solar Cell" }).locator("b"),
+  ).toHaveText("3");
+  await expect(
+    p.locator(".stock-tile").filter({ hasText: "Solar Charger" }).locator("b"),
+  ).toHaveText("1");
 });

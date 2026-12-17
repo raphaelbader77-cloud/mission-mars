@@ -1,6 +1,6 @@
 # Grafiken, Ton und Bibliotheken
 
-Die Weltraumszene, das Space Center, der Kontrollraum, die Kolonievorschau, sieben Porträts und sechs Figuren-Sprites wurden eigens für Mission Mars erzeugt. Der Generator liegt in `tools/generate_art.py`. Zum Ausführen aus dem Projektordner Python, Pillow und NumPy installieren. Die fertigen PNGs liegen in `public/art`; zum Spielen werden die Zeichenbibliotheken nicht benötigt. Die drei vorgegebenen Bilder dienten als Stilreferenz und werden nicht mit dem Spiel ausgeliefert.
+Die Weltraumszene, das Space Center, der Kontrollraum, die Kolonievorschau, sieben Porträts und sechs Figuren-Sprites wurden eigens für Mission Mars erzeugt. `tools/generate_art.py` erzeugt die Kolonievorschau, Porträts und Figuren. Die handverlesenen ARES-Szenen bleiben dabei erhalten. Zum Ausführen aus dem Projektordner Python, Pillow und NumPy installieren. Die fertigen PNGs liegen in `public/art`; zum Spielen werden die Zeichenbibliotheken nicht benötigt. Die drei vorgegebenen Bilder dienten als Stilreferenz und werden nicht mit dem Spiel ausgeliefert.
 
 Die acht Pixel-Art-Illustrationen für die Handlung wurden mit Bildgenerierung eigens für dieses Kapitel erstellt. Die Spielgrafiken liegen mit 512 × 288 Pixeln als lokale PNG-Dateien in `public/art/film-*.png`. Sie zeigen die Erde, das Industriegebiet, die verlassene Stadt, Mars, die ARES-Zentrale, die Habitatplanung, die Notfallmeldung und den Hangar. Erzähltexte und Bildbeschreibungen liegen in `content/cinematics.json`. Der Renderer zeigt das vollständige Bild im Seitenverhältnis 16:9.
 
@@ -29,4 +29,6 @@ Quellen und weitere Lizenzinformationen: [Pyodide](https://github.com/pyodide/py
 
 ## Marsoberfläche
 
-Die sechs neuen Pixel-Art-Bilder unter `public/art/surface/` wurden für Mission Mars mit OpenAI-Bildgenerierung als zusammengehörige Szenen erstellt und einzeln als WebP mit 512 × 288 Pixeln exportiert. Sie zeigen das Tal aus dem Orbit, den Abstieg, die ersten Schritte, die Basis bei Nacht, einen Keimling und die Kolonie. Der letzte Funkspruch wechselt zurück zum ARES-Zentrum aus dem ersten Kapitel (`film-hq.png`). Musik und Effekte laufen über das bestehende lokale Audiosystem.
+Die zehn Bilder unter `public/art/surface/` wurden für Mission Mars mit OpenAI-Bildgenerierung erstellt und als WebP mit 512 × 288 Pixeln exportiert. Die Motive zeigen das Tal, den Abstieg, die ersten Schritte, die Werkstatt, die Basis bei Nacht, den Keimling, den Morgen, den Start der nächsten Schiffe, die Flotte und die Stadt.
+
+Das silberne ARES-Schiff aus der Montagehalle ist die gemeinsame Vorlage für die Ansicht im Menü, den Anflug, die Landung und die späteren Schiffe derselben Bauart. Die Szenen vor dem Bau zeigen den leeren Startplatz und die Planung. Die Grafiken wurden mit den eigenen Referenzen `engineering/power.webp`, `transit/liftoff.webp` und `transit/earth-departure.webp` vereinheitlicht. Der Schlussfilm führt über das ARES-Zentrum aus Kapitel 1 zurück ins Tal. Die lokale Musik greift das Thema des Intros mit zusätzlichen Stimmen auf.

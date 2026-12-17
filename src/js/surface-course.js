@@ -6,7 +6,7 @@ export const surfaceLessons = course.lessons.map((m, i) => {
   const get = (suffix) => surfaceText(m.id + "." + suffix);
   return {
     ...m,
-    chapter: i < 5 ? 4 : 5,
+    chapter: i < 8 ? 4 : 5,
     title: surfaceText(m.id),
     say: [[m.speaker, get("say")]],
     rules: strings[m.id + ".rules1"] ? [get("rules1"), get("rules2")] : [],
@@ -28,7 +28,11 @@ export const surfaceFrames = Object.fromEntries(
       say: speakers.map((speaker, j) => [
         speaker,
         surfaceText(
-          (gate === "home" && i ? "reply" : gate === "storm" ? "storm" : name) +
+          (gate === "home" && i === 1
+            ? "reply"
+            : gate === "storm"
+              ? "storm"
+              : name) +
             "." +
             (j + 1),
         ),

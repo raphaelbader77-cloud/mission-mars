@@ -1,13 +1,13 @@
 {
   "lessons": [
     {
-      "id":"chart", "speaker":"brown","topic":"INNER JOIN · ON", "focus":["INNER","JOIN","ON"],
+      "id":"chart","speaker":"brown","topic":"INNER JOIN · ON","focus":["INNER","JOIN","ON"],
       "syntax":"SELECT places.name, readings.value\nFROM places INNER JOIN readings\nON places.id = readings.place_id;",
       "example":"SELECT books.title, authors.name\nFROM books INNER JOIN authors\nON books.author_id = authors.id;",
       "sql":"SELECT sites.site, scans.slope_deg, scans.ice_m\nFROM sites INNER JOIN scans ON sites.site_id = scans.site_id;"
     },
     {
-      "id":"touchdown","speaker":"reyes","topic":"AS · WHERE · ORDER BY", "focus":["AS"],
+      "id":"touchdown","speaker":"reyes","topic":"AS · WHERE · ORDER BY","focus":["AS"],
       "syntax":"SELECT a.name, b.depth\nFROM places AS a JOIN samples AS b\nON a.id = b.place_id\nWHERE b.safe ORDER BY b.depth LIMIT 1;",
       "example":"SELECT b.title, a.name AS writer\nFROM books AS b JOIN authors AS a\nON b.author_id = a.id\nWHERE b.pages < 100 ORDER BY b.pages, b.title LIMIT 1;",
       "sql":"SELECT s.site, r.ice_m\nFROM sites AS s JOIN scans AS r ON s.site_id = r.site_id\nWHERE r.slope_deg <= 5 AND r.ice_m <= 4\nORDER BY r.ice_m, s.site LIMIT 1;"
@@ -23,6 +23,24 @@
       "syntax":"SELECT a.name, COUNT(b.id) FROM places a\nLEFT JOIN samples b ON a.id = b.place_id\nGROUP BY a.name;",
       "example":"SELECT b.title, COUNT(l.loan_id)\nFROM books b LEFT JOIN loans l ON b.id = l.book_id\nGROUP BY b.title;",
       "sql":"SELECT h.habitat, COUNT(c.crate_id)\nFROM habitats h LEFT JOIN crates c ON h.hab_id = c.hab_id\nGROUP BY h.habitat;"
+    },
+    {
+      "id":"recover","speaker":"chen","topic":"WHERE · GROUP BY · SUM","focus":[],
+      "syntax":"SELECT kind, SUM(amount) FROM goods\nWHERE grade >= 5 GROUP BY kind;",
+      "example":"SELECT author, SUM(pages) FROM books\nWHERE published GROUP BY author;",
+      "sql":"SELECT material, SUM(quantity) FROM salvage\nWHERE quality >= 70 GROUP BY material;"
+    },
+    {
+      "id":"charger","speaker":"miller","topic":"INSERT INTO · VALUES","focus":[],
+      "syntax":"INSERT INTO crafting (material, quantity)\nVALUES ('Part A', 2), ('Part B', 1);",
+      "example":"INSERT INTO crafting (material, quantity)\nVALUES ('Iron', 3), ('Aluminium', 2);",
+      "sql":"INSERT INTO crafting (material, quantity)\nVALUES ('Solar Cell', 2), ('Copper', 1);","product":"Solar Charger","amount":1
+    },
+    {
+      "id":"route","speaker":"brown","topic":"WHERE · ORDER BY · LIMIT","focus":[],
+      "syntax":"SELECT name, cost FROM lines\nWHERE open AND seats >= 2 ORDER BY cost, name LIMIT 1;",
+      "example":"SELECT title, pages FROM books\nWHERE published AND stars >= 4 ORDER BY pages, title LIMIT 1;",
+      "sql":"SELECT route, minutes FROM routes\nWHERE clear AND max_kg >= 50\nORDER BY minutes, route LIMIT 1;"
     },
     {
       "id":"shelter","speaker":"kim","topic":"JOIN · HAVING · LIMIT","focus":[],
@@ -43,10 +61,34 @@
       "sql":"SELECT SUM(energy_kwh) FROM cells\nWHERE charged AND NOT damaged;"
     },
     {
+      "id":"seals","speaker":"chen","topic":"INSERT INTO · VALUES","focus":[],
+      "syntax":"INSERT INTO crafting (material, quantity)\nVALUES ('Part A', 2), ('Part B', 1);",
+      "example":"INSERT INTO crafting (material, quantity)\nVALUES ('Lithium', 4), ('Copper', 2);",
+      "sql":"INSERT INTO crafting (material, quantity)\nVALUES ('Seal Kit', 2), ('Nickel', 2);","product":"Pipe Seal","amount":2
+    },
+    {
       "id":"prime","speaker":"reyes","topic":"UPDATE · SET · WHERE","focus":[],
       "syntax":"UPDATE machines SET active = TRUE\nWHERE ready AND cost <= 10;",
       "example":"UPDATE books SET on_display = TRUE\nWHERE published AND pages <= 80;",
       "sql":"UPDATE loops SET active = TRUE\nWHERE sealed AND energy_kwh <= 18;"
+    },
+    {
+      "id":"light","speaker":"reyes","topic":"GROUP BY · HAVING · MIN","focus":[],
+      "syntax":"SELECT name, MIN(value) FROM samples\nGROUP BY name HAVING MIN(value) < 5;",
+      "example":"SELECT team, MIN(points) FROM rounds\nGROUP BY team HAVING MIN(points) < 3;",
+      "sql":"SELECT bed, MIN(hours) FROM sunlight\nGROUP BY bed HAVING MIN(hours) < 8;"
+    },
+    {
+      "id":"panel","speaker":"kim","topic":"INSERT INTO · VALUES","focus":[],
+      "syntax":"INSERT INTO crafting (material, quantity)\nVALUES ('Part A', 2), ('Part B', 1), ('Part C', 1);",
+      "example":"INSERT INTO crafting (material, quantity)\nVALUES ('Battery', 1), ('Circuit Board', 1), ('Metal Frame', 1);",
+      "sql":"INSERT INTO crafting (material, quantity)\nVALUES ('Solar Cell', 3), ('Metal Frame', 1), ('Glass', 1);","product":"Solar Panel","amount":1
+    },
+    {
+      "id":"convoy","speaker":"morgan","topic":"JOIN · SUM · ORDER BY","focus":[],
+      "syntax":"SELECT a.name, SUM(b.amount) FROM sites a\nJOIN stocks b ON a.id = b.site_id\nWHERE a.open GROUP BY a.name\nORDER BY SUM(b.amount) DESC, a.name LIMIT 1;",
+      "example":"SELECT a.name, SUM(b.pages) FROM authors a\nJOIN books b ON a.id = b.author_id\nWHERE b.published GROUP BY a.name\nORDER BY SUM(b.pages) DESC, a.name LIMIT 1;",
+      "sql":"SELECT s.ship, SUM(h.free_kg)\nFROM ships s JOIN holds h ON s.ship_id = h.ship_id\nWHERE s.ready AND s.seats >= 6 GROUP BY s.ship\nORDER BY SUM(h.free_kg) DESC, s.ship LIMIT 1;"
     },
     {
       "id":"harvest","speaker":"reyes","topic":"JOIN · MIN · HAVING","focus":[],
@@ -61,6 +103,7 @@
     "sheltered":[["night","kim","nova"]],
     "storm":[["night","reyes","chen"]],
     "sprout":[["seed","reyes"]],
-    "home":[["dawn","chen","morgan"],["earth","nova","player"]]
+    "home":[["dawn","chen","morgan"],["earth","nova","player"],["launch","morgan","brown"],["fleet","nova","chen"],["city","reyes","player"]],
+    "workshop":[["workshop","miller","chen"]]
   }
 }

@@ -1,6 +1,6 @@
 # Mission Mars
 
-Mission Mars ist ein SQL-Adventure auf Englisch und Deutsch für den Informatikunterricht und ein Projekt von zwei Schülern eines Schweizer Gymnasiums. Im Jahr 2187 sind grosse Teile der Erde durch Umweltverschmutzung unbewohnbar geworden. Als Mission Systems Officer wählst du mit NOVA fünf weitere Personen aus 25 Bewerbungen für die erste dauerhafte Marskolonie von Project ARES aus. Kapitel 1 enthält eine interaktive Einführung und neun Aufgaben mit echten PostgreSQL-Abfragen. In Kapitel 2 baust du mit Alex Chen in zwölf weiteren Missionen das Raumschiff. In Kapitel 3 bringst du ARES in sieben Missionen bis in die Marsumlaufbahn. In den letzten neun Missionen landest du auf dem Mars und sicherst die Versorgung der Kolonie.
+Mission Mars ist ein SQL-Adventure auf Englisch und Deutsch für den Informatikunterricht und ein Projekt von zwei Schülern eines Schweizer Gymnasiums. Im Jahr 2187 sind grosse Teile der Erde durch Umweltverschmutzung unbewohnbar geworden. Als Mission Systems Officer wählst du mit NOVA fünf weitere Personen aus 25 Bewerbungen für die erste dauerhafte Marskolonie von Project ARES aus. Kapitel 1 enthält eine interaktive Einführung und neun Aufgaben mit echten PostgreSQL-Abfragen. In Kapitel 2 baust du mit Alex Chen in zwölf weiteren Missionen das Raumschiff. In Kapitel 3 bringst du ARES in sieben Missionen bis in die Marsumlaufbahn. In den letzten 16 Missionen landest du auf dem Mars und sicherst die Versorgung der Kolonie.
 
 ## Sofort spielen
 
@@ -43,9 +43,11 @@ Nach der bestätigten Startfreigabe wählst du **Kapitel 3 starten**. Du ordnest
 
 ## Der rote Planet und Ein neuer Anfang
 
-In Kapitel 4 verknüpfst du die Karte mit Messungen der Sonde, wählst einen Landeplatz und findest eine Unterkunft für alle sechs Crewmitglieder. Fünf Missionen führen von Primär- und Fremdschlüsseln über `INNER JOIN`, `ON` und `AS` zu `LEFT JOIN`, `IS NULL` und gruppierten Frachtberichten. Die Bodenstation zeigt deine bisherigen Ergebnisse an.
+Kapitel 4 hat acht Missionen. Mit `INNER JOIN`, `ON` und `AS` verbindest du die Karte mit den Messungen der Sonde. Mit `LEFT JOIN` und `IS NULL` suchst du fehlende Fracht. Du birgst Ersatzteile, baust ein Ladegerät für den Rover und wählst eine sichere Route. Vor Sonnenuntergang braucht die ganze Crew eine Unterkunft.
 
-Kapitel 5 verbindet vier Aufgaben. Du verteilst die Nachtwache, prüfst die Batteriereserve und gibst geeignete Wasserkreisläufe für Tests frei. Die letzte Entscheidung berücksichtigt den Ertrag selbst am schlechtesten Tag. Du brauchst dafür keine neue Syntax. Die Kapitel enden mit einer Rückmeldung an die Erde.
+In den acht Missionen von Kapitel 5 organisierst du die Nachtwache und prüfst die Batteriereserve. Du fertigst zwei Rohrdichtungen, testest die Wasserkreisläufe und versorgst die Beete mit Licht. Nach der Schiffswahl entscheidest du anhand der Ernte, ob die nächste Crew starten kann. Der letzte Film zeigt, was zwanzig Jahre nach der Landung aus der Basis geworden ist.
+
+Die Werkstatt auf dem Mars verwendet die Fertigungsablage und das Rezeptbuch aus Kapitel 2. Ihr eigener Bestand stammt aus den geborgenen Kisten und bleibt über den Kapitelwechsel erhalten. Du kannst Zutaten mit `INSERT` einzeln oder gemeinsam einfügen und mit `UPDATE` oder `DELETE` korrigieren. Der fertige Auftrag verbraucht die Zutaten automatisch. Eine Übung hat ihren eigenen Lagerbestand.
 
 ## Bedienung
 
@@ -87,7 +89,7 @@ Auf Linux lassen sich fehlende Systembibliotheken mit `npx playwright install --
 
 ## Entwicklermodus zum Spieltesten
 
-Mit `npm run dev:playtest` öffnet sich die Entwicklungsfassung. **DEV MODE** oben im Spiel öffnet die Auswahl für fünf Kapitel und alle 37 Missionen. Ein Missionsname lädt den Anfang dieses Auftrags. **Restart current mission** verwirft den aktuellen Versuch. Die fünf **Replay chapter … introduction**-Schaltflächen spielen das jeweilige Intro ab und kehren anschliessend zum vorherigen Bildschirm zurück. [Missionsauswahl auf dem Smartphone](docs/screenshots/developer-mission-picker.webp)
+Mit `npm run dev:playtest` öffnet sich die Entwicklungsfassung. **DEV MODE** oben im Spiel öffnet die Auswahl für fünf Kapitel und alle 44 Missionen. Ein Missionsname lädt den Anfang dieses Auftrags. **Restart current mission** verwirft den aktuellen Versuch. Die fünf **Replay chapter … introduction**-Schaltflächen spielen das jeweilige Intro ab und kehren anschliessend zum vorherigen Bildschirm zurück. [Missionsauswahl auf dem Smartphone](docs/screenshots/developer-mission-picker.webp)
 
 **Exit Developer Mode** wechselt zum regulären Spielstand. Die normale Spieladresse öffnet bei jedem Aufruf den Entwicklermodus. Testfortschritt, Datenbanksperre und Exporte sind getrennt. **Reset playtest save** leert nur den Testspielstand.
 
